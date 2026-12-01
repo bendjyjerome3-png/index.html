@@ -4614,6 +4614,262 @@
       stopAmbientGameMusic();
       _origReturnFromDominoGame();
     };
+
+       // --- KASE AN FÒM L AVÈK ESPAS PWÒP + REMET PYES NAN PIL LA ---
+    window.addEventListener('pointerup', function(ev) {
+      if (!dragState) return;
+      var st = dragState;
+      dragState = null;
+      if (st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) {
+        renderDominoChainCanvas();
+        return;
+      }
+
+      // Si jwè a lage pyès la tounen nan zòn men li (#domino-hand) oswa anba tab la -> remèt li nan pil li
+      var handEl = document.getElementById('domino-hand');
+      var handRect = handEl ? handEl.getBoundingClientRect() : null;
+      var overHand = handRect &&
+        ev.clientX >= handRect.left - 12 &&
+        ev.clientX <= handRect.right + 12 &&
+        ev.clientY >= handRect.top - 16 &&
+        ev.clientY <= handRect.bottom + 12;
+
+      var canvas = document.getElementById('domino-canvas');
+      var rect = canvas ? canvas.getBoundingClientRect() : null;
+      var insideCanvas = rect &&
+        ev.clientX >= rect.left &&
+        ev.clientX <= rect.right &&
+        ev.clientY >= rect.top &&
+        ev.clientY <= rect.bottom;
+
+      if (overHand || !insideCanvas) {
+        renderDominoChainCanvas();
+        return;
+      }
+
+      var canL = canTilePlayLeft(st.tile);
+      var canR = canTilePlayRight(st.tile);
+      if (!canL && !canR) {
+        playDominoErrorSound();
+        renderDominoChainCanvas();
+        return;
+      }
+
+      var px = ev.clientX - rect.left;
+      var py = ev.clientY - rect.top;
+
+      function distToTarget(tgt) {
+        if (!tgt) return Infinity;
+        return Math.hypot(px - tgt.x, py - tgt.y);
+      }
+
+      var chosenSide = null;
+      if (st.moved) {
+        if (canL && canR) {
+          chosenSide = (distToTarget(lastDropTargets.left) <= distToTarget(lastDropTargets.right)) ? 'left' : 'right';
+        } else if (canL) {
+          chosenSide = 'left';
+        } else if (canR) {
+          chosenSide = 'right';
+        }
+      } else {
+        if (canR) chosenSide = 'right';
+        else if (canL) chosenSide = 'left';
+      }
+
+      if (chosenSide) {
+        playTileOnSide(st.tileIndex, chosenSide);
+      } else {
+        renderDominoChainCanvas();
+      }
+    }, true);
+
+    function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) return;
+
+      var centerIdx = 0;
+      for (var c = 0; c < chain.length; c++) {
+        if (chain[c]._side === 'center') {
+          centerIdx = c;
+          break;
+        }
+      }
+
+      var uLong = 48;
+      var uShort = 24;
+      var placements = [];
+
+      // Adapte kantite pyès pa ranje selon lajè ekran jwè a pou pa janm depase tab la
+      var maxPerRow = (cssW < 250) ? 3 : 4;
+      var lineGap = uLong + 16; // espas klè ant 2 liy pou yo pa mele
+
+      function addRect(x, y, w, h, a, b, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: a, b: b, vertical: vertical });
+      }
+
+      // 1. Pyès santral
+      var ct = chain[centerIdx];
+      var cDouble = (ct[0] === ct[1]);
+      var cw = cDouble ? uShort : uLong;
+      var ch = cDouble ? uLong : uShort;
+      addRect(-cw / 2, -ch / 2, cw, ch, ct[0], ct[1], cDouble);
+
+      // 2. Branch ADWAT (kase an fòm L desann ak espas pwòp)
+      var rCursorX = cw / 2;
+      var rRowY = 0;
+      var rDir = 1; // 1: agòch->adwat, -1: adwat->agòch
+      var rInRow = 1;
+
+      for (var r = centerIdx + 1; r < chain.length; r++) {
+        var rt = chain[r];
+        var rDouble = (rt[0] === rt[1]);
+        var rMatch = rt[0];
+        var rOpen = rt[1];
+
+        if (rInRow >= maxPerRow) {
+          // Kwen an fòm L (vètikal): kole sou bò ranje aktyèl la epi desann
+          var rTurnX = (rDir > 0) ? (rCursorX - uShort) : rCursorX;
+          var rTurnY = rRowY - uShort / 2;
+          addRect(rTurnX, rTurnY, uShort, uLong, rMatch, rOpen, true);
+
+          // Nouvo liy pi ba avèk espas lineGap pou 2 liy pa mele
+          rRowY = rTurnY + uLong + lineGap - uShort / 2;
+          rDir = -rDir;
+          rCursorX = (rDir < 0) ? (rTurnX + uShort) : rTurnX;
+          rInRow = 1;
+          continue;
+        }
+
+        var rw = rDouble ? uShort : uLong;
+        var rh = rDouble ? uLong : uShort;
+        var rx = (rDir > 0) ? rCursorX : (rCursorX - rw);
+        var ry = rRowY - rh / 2;
+
+        var rLeftPip = (rDir > 0) ? rMatch : rOpen;
+        var rRightPip = (rDir > 0) ? rOpen : rMatch;
+        addRect(rx, ry, rw, rh, rLeftPip, rRightPip, rDouble);
+
+        rCursorX = (rDir > 0) ? (rx + rw) : rx;
+        rInRow++;
+      }
+
+      // 3. Branch AGÒCH (kase an fòm L monte ak espas pwòp)
+      var lCursorX = -cw / 2;
+      var lRowY = 0;
+      var lDir = -1; // -1: adwat->agòch, 1: agòch->adwat
+      var lInRow = 1;
+
+      for (var l = centerIdx - 1; l >= 0; l--) {
+        var lt = chain[l];
+        var lDouble = (lt[0] === lt[1]);
+        var lMatch = lt[1];
+        var lOpen = lt[0];
+
+        if (lInRow >= maxPerRow) {
+          var lTurnX = (lDir < 0) ? lCursorX : (lCursorX - uShort);
+          var lTurnY = lRowY + uShort / 2 - uLong;
+          addRect(lTurnX, lTurnY, uShort, uLong, lOpen, lMatch, true);
+
+          // Nouvo liy pi wo avèk espas lineGap pou 2 liy pa mele
+          lRowY = lTurnY - lineGap + uShort / 2;
+          lDir = -lDir;
+          lCursorX = (lDir > 0) ? (lTurnX + uShort) : lTurnX;
+          lInRow = 1;
+          continue;
+        }
+
+        var lw = lDouble ? uShort : uLong;
+        var lh = lDouble ? uLong : uShort;
+        var lx = (lDir < 0) ? (lCursorX - lw) : lCursorX;
+        var ly = lRowY - lh / 2;
+
+        var lLeftPip = (lDir < 0) ? lOpen : lMatch;
+        var lRightPip = (lDir < 0) ? lMatch : lOpen;
+        addRect(lx, ly, lw, lh, lLeftPip, lRightPip, lDouble);
+
+        lCursorX = (lDir < 0) ? lx : (lx + lw);
+        lInRow++;
+      }
+
+      // 4. Kalkile echèl pou tout chèn nan rete anndan tab la
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var p = 0; p < placements.length; p++) {
+        var pl = placements[p];
+        if (pl.x < minX) minX = pl.x;
+        if (pl.x + pl.w > maxX) maxX = pl.x + pl.w;
+        if (pl.y < minY) minY = pl.y;
+        if (pl.y + pl.h > maxY) maxY = pl.y + pl.h;
+      }
+
+      var spanW = Math.max(1, maxX - minX);
+      var spanH = Math.max(1, maxY - minY);
+      var pad = 16;
+      var scale = Math.min(1.05, (cssW - pad) / spanW, (cssH - pad) / spanH);
+
+      var centerX = (minX + maxX) / 2;
+      var centerY = (minY + maxY) / 2;
+      var drawCenterX = cssW / 2 + dominoPanOffsetX;
+      var drawCenterY = cssH / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: drawCenterX + (wx - centerX) * scale,
+          y: drawCenterY + (wy - centerY) * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(lCursorX, lRowY);
+      lastDropTargets.right = toCanvasPt(rCursorX, rRowY);
+
+      ctx.save();
+      ctx.translate(drawCenterX, drawCenterY);
+      ctx.scale(scale, scale);
+      ctx.translate(-centerX, -centerY);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lCursorX, lRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rCursorX, rRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
  
     refreshAuthState(true);
   </script>
