@@ -218,3 +218,219 @@ window.renderDominoChainCanvas = function() {
 
   ctx.restore();
 };
+
+    window.renderDominoChainCanvas = function() {
+  var canvas = document.getElementById('domino-canvas');
+  if (!canvas || typeof dominoMatch === 'undefined' || !dominoMatch) return;
+
+  var stage = canvas.parentElement;
+  var cssW = (stage && stage.clientWidth) ? stage.clientWidth : 240;
+  var cssH = (stage && stage.clientHeight) ? stage.clientHeight : 245;
+  var dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.max(1, Math.round(cssW * dpr));
+  canvas.height = Math.max(1, Math.round(cssH * dpr));
+
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  var endsEl = document.getElementById('domino-ends-badge');
+  if (endsEl && !dominoMatch.finished) {
+    var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
+    var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
+    var deckLen = (dominoMatch.deck && typeof dominoMatch.deck.length === 'number') ? dominoMatch.deck.length : 0;
+    endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + deckLen;
+  }
+
+  var chain = dominoMatch.chain || [];
+  if (typeof lastDropTargets !== 'undefined' && chain.length === 0) {
+    lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
+    lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
+    return;
+  }
+  if (chain.length === 0) return;
+
+  var centerIdx = 0;
+  for (var c = 0; c < chain.length; c++) {
+    if (chain[c] && chain[c]._side === 'center') {
+      centerIdx = c;
+      break;
+    }
+  }
+
+  // Dimansyon baz pyès yo (orizontal = uLong x uShort)
+  var uLong = 42;
+  var uShort = 21;
+  var rowGap = 10; // Espas klè ant ranje yo pou pyès pa janm pile youn sou lòt
+  var maxPerRow = (cssW < 230) ? 2 : 3;
+  var items = [];
+
+  // 1. Pyès santral la: toujou kòmanse orizontal (liysantral)
+  var ct = chain[centerIdx];
+  var cw = uLong;
+  var ch = uShort;
+  items.push({
+    x: -cw / 2,
+    y: -ch / 2,
+    w: cw,
+    h: ch,
+    a: ct[0],
+    b: ct[1],
+    vert: false
+  });
+
+  // 2. Bò dwat: kòmanse orizontal adwat, vire desann vètikal, epi kontinye orizontal agoch
+  var rx = cw / 2;
+  var ry = 0;
+  var rDir = 1; // +1 = ale adwat, -1 = ale agoch
+  var rCountInRow = 1;
+
+  for (var r = centerIdx + 1; r < chain.length; r++) {
+    var rt = chain[r];
+    if (rCountInRow >= maxPerRow) {
+      // Pyès viraj ki desann vètikal sou bò kote ranje a fini
+      var turnX = (rDir > 0) ? rx : (rx - uShort);
+      var turnY = ry - uShort / 2;
+      items.push({
+        x: turnX,
+        y: turnY,
+        w: uShort,
+        h: uLong,
+        a: rt[0],
+        b: rt[1],
+        vert: true
+      });
+
+      // Mete pwen koneksyon anba pyès viraj la avèk espas rowGap
+      ry = turnY + uLong + rowGap + uShort / 2;
+      rx = (rDir > 0) ? (turnX + uShort) : turnX;
+      rDir = -rDir;
+      rCountInRow = 0;
+    } else {
+      var px = (rDir > 0) ? rx : (rx - uLong);
+      var py = ry - uShort / 2;
+      var pLeft = (rDir > 0) ? rt[0] : rt[1];
+      var pRight = (rDir > 0) ? rt[1] : rt[0];
+      items.push({
+        x: px,
+        y: py,
+        w: uLong,
+        h: uShort,
+        a: pLeft,
+        b: pRight,
+        vert: false
+      });
+      rx = (rDir > 0) ? (px + uLong) : px;
+      rCountInRow++;
+    }
+  }
+
+  // 3. Bò goch: kòmanse orizontal agoch, vire monte vètikal, epi kontinye orizontal adwat
+  var lx = -cw / 2;
+  var ly = 0;
+  var lDir = -1; // -1 = ale agoch, +1 = ale adwat
+  var lCountInRow = 1;
+
+  for (var l = centerIdx - 1; l >= 0; l--) {
+    var lt = chain[l];
+    if (lCountInRow >= maxPerRow) {
+      var lTurnX = (lDir < 0) ? (lx - uShort) : lx;
+      var lTurnY = ly + uShort / 2 - uLong;
+      items.push({
+        x: lTurnX,
+        y: lTurnY,
+        w: uShort,
+        h: uLong,
+        a: lt[0],
+        b: lt[1],
+        vert: true
+      });
+
+      // Mete pwen koneksyon anwo pyès viraj la avèk espas rowGap
+      ly = lTurnY - rowGap - uShort / 2;
+      lx = (lDir < 0) ? lTurnX : (lTurnX + uShort);
+      lDir = -lDir;
+      lCountInRow = 0;
+    } else {
+      var lpx = (lDir < 0) ? (lx - uLong) : lx;
+      var lpy = ly - uShort / 2;
+      var lLeft = (lDir < 0) ? lt[1] : lt[0];
+      var lRight = (lDir < 0) ? lt[0] : lt[1];
+      items.push({
+        x: lpx,
+        y: lpy,
+        w: uLong,
+        h: uShort,
+        a: lLeft,
+        b: lRight,
+        vert: false
+      });
+      lx = (lDir < 0) ? lpx : (lpx + uLong);
+      lCountInRow++;
+    }
+  }
+
+  // 4. Kalkile kad global pou santre chèn nan san l pa depase tab la
+  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it.x < minX) minX = it.x;
+    if (it.x + it.w > maxX) maxX = it.x + it.w;
+    if (it.y < minY) minY = it.y;
+    if (it.y + it.h > maxY) maxY = it.y + it.h;
+  }
+
+  var spanW = Math.max(1, maxX - minX);
+  var spanH = Math.max(1, maxY - minY);
+  var scale = Math.min(1.0, (cssW - 14) / spanW, (cssH - 14) / spanH);
+  var midX = (minX + maxX) / 2;
+  var midY = (minY + maxY) / 2;
+  var panX = (typeof panOffsetX === 'number') ? panOffsetX : 0;
+  var cxDraw = cssW / 2 + panX;
+  var cyDraw = cssH / 2;
+
+  if (typeof lastDropTargets !== 'undefined') {
+    lastDropTargets.left = {
+      x: cxDraw + (lx - midX) * scale,
+      y: cyDraw + (ly - midY) * scale
+    };
+    lastDropTargets.right = {
+      x: cxDraw + (rx - midX) * scale,
+      y: cyDraw + (ry - midY) * scale
+    };
+  }
+
+  ctx.save();
+  ctx.translate(cxDraw, cyDraw);
+  ctx.scale(scale, scale);
+  ctx.translate(-midX, -midY);
+
+  for (var k = 0; k < items.length; k++) {
+    var q = items[k];
+    if (typeof drawRoundTile === 'function') {
+      drawRoundTile(ctx, q.x, q.y, q.w, q.h, q.a, q.b, q.vert);
+    }
+  }
+
+  if (
+    typeof dragState !== 'undefined' &&
+    dragState &&
+    !dominoMatch.finished &&
+    dominoMatch.turnIndex === 0 &&
+    typeof canPlayTile === 'function' &&
+    canPlayTile(dragState.tile)
+  ) {
+    ctx.beginPath();
+    ctx.arc(lx, ly, 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.92)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.92)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+};
