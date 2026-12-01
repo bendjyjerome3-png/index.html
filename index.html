@@ -152,20 +152,25 @@
       gap: 10px;
     }
 
-    .top-left { display: flex; align-items: center; gap: 10px; }
+    .top-left { display: flex; align-items: center; gap: 8px; }
 
-    .hamburger-btn {
-      width: 40px;
-      height: 40px;
+    .icon-nav-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       border: 1px solid var(--gold-soft);
       background: var(--bg-2);
       color: var(--gold);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
       display: grid;
       place-items: center;
+    }
+
+    .icon-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
 
     .top-brand { font-weight: 900; font-size: 15px; color: var(--gold); }
@@ -388,6 +393,7 @@
 
     .status-pending { color: var(--amber); font-weight: 700; font-size: 11px; }
     .status-approved { color: var(--green); font-weight: 700; font-size: 11px; }
+    .status-rejected { color: var(--rose); font-weight: 700; font-size: 11px; }
 
     .online-dot {
       display: inline-block;
@@ -524,7 +530,8 @@
   <div id="app-screen" class="app-shell">
     <header class="topbar">
       <div class="top-left">
-        <button id="btn-menu" class="hamburger-btn" type="button" aria-label="Meni">☰</button>
+        <button id="btn-back-step" class="icon-nav-btn" type="button" aria-label="Retou" disabled>←</button>
+        <button id="btn-menu" class="icon-nav-btn" type="button" aria-label="Meni">☰</button>
         <div>
           <div class="top-brand">JB-WORLD</div>
           <div id="top-page-label" class="top-page">Bouk</div>
@@ -554,7 +561,7 @@
         <button class="menu-item" data-page="video" type="button">🎬 Video</button>
         <button class="menu-item" data-page="foto" type="button">🖼️ Foto</button>
         <button class="menu-item" data-page="mizik" type="button">🎵 Mizik</button>
-        <button class="menu-item" data-page="profil" type="button">👤 Profil</button>
+        <button class="menu-item" data-page="profil" type="button">👤 Profil &amp; KYC</button>
         <button class="menu-item" data-page="paramet" type="button">⚙️ Paramèt</button>
       </nav>
     </aside>
@@ -575,7 +582,7 @@
         <div id="bouk-feed" class="form-col"></div>
       </section>
 
-      <!-- 2. BOUS -->
+      <!-- 2. BOUS (BALANS LA SE LA LI YE + ADMIN VALIDATION RECHAJ & RETRE) -->
       <section id="page-bous" class="page-section">
         <div class="card">
           <h2 class="card-title">Bous JB-WORLD</h2>
@@ -591,20 +598,21 @@
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="font-size:14px;">Rechaj An Atant / Validasyon</h3>
-          <p class="muted">Rechaj yo pa otomatik. Apre w fin verifye peman NatCash / MonCash la, klike sou <strong>Validasyon</strong> pou balans Bous la monte.</p>
+          <h3 class="card-title" style="font-size:14px;">Rechaj &amp; Retre (Validasyon Admin Sit La)</h3>
+          <p class="muted">Pa gen validasyon otomatik. Se Admin sit la sèlman ki valide rechaj ak retrè yo apre verifikasyon.</p>
           <div id="bous-topups-list" class="form-col"></div>
+          <div id="bous-withdrawals-list" class="form-col"></div>
         </div>
       </section>
 
-      <!-- 3. RECHAJ -->
+      <!-- 3. RECHAJ (NATCASH 43387405 / MONCASH 34576668 — SAN AJOUTE OTOMATIK) -->
       <section id="page-rechaj" class="page-section">
         <div class="card">
           <h2 class="card-title">Rechaj Kont</h2>
           <div class="pay-numbers-box">
             <div><span class="pay-badge">NatCash:</span> <strong>43387405</strong></div>
             <div><span class="pay-badge">MonCash:</span> <strong>34576668</strong></div>
-            <p class="muted">Fè peman an sou youn nan nimewo sa yo dabò, epi soumèt fòm nan. Lajan an pap ajoute otomatikman — li ap tann validasyon apre verifikasyon.</p>
+            <p class="muted">Fè peman an sou youn nan nimewo sa yo dabò, epi soumèt fòm nan. Lajan an pap ajoute otomatikman — se Admin sit la ki valide li.</p>
           </div>
           <form id="rechaj-form" class="form-col">
             <div class="grid-2">
@@ -621,18 +629,19 @@
               </div>
             </div>
             <div class="field">
-              <label for="rec-ref">Nimewo ki voye oswa ID tranzaksyon</label>
-              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa referans peman an" required />
+              <label for="rec-ref">Nimewo ki voye oswa referans tranzaksyon</label>
+              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa ID peman an" required />
             </div>
             <button class="btn-gold" type="submit">Voye Demand Rechaj</button>
           </form>
         </div>
       </section>
 
-      <!-- 4. RETRE -->
+      <!-- 4. RETRE (PASE AN ATANT — SE ADMIN SIT LA KI VALIDE) -->
       <section id="page-retre" class="page-section">
         <div class="card">
           <h2 class="card-title">Retre Bous</h2>
+          <p class="muted">Demand retrè a mete an atant jiskaske Admin sit la valide l.</p>
           <form id="retre-form" class="form-col">
             <div class="grid-2">
               <div class="field">
@@ -645,7 +654,7 @@
               </div>
             </div>
             <div id="ret-err" class="err-text"></div>
-            <button class="btn-gold" type="submit">Soumèt Retre</button>
+            <button class="btn-gold" type="submit">Soumèt Demand Retre</button>
           </form>
         </div>
       </section>
@@ -666,7 +675,7 @@
         </div>
       </section>
 
-      <!-- 7. ZANMI (ANLIY: KONT PWO FESYONÈL = ABÒNE | PA PWO FESYONÈL = MANDE ZANMI) -->
+      <!-- 7. ZANMI -->
       <section id="page-zanmi" class="page-section">
         <div class="card">
           <h2 class="card-title">Moun Anliy</h2>
@@ -706,7 +715,7 @@
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
-              <input id="live-verified" type="checkbox" /> Kont verifye
+              <input id="live-verified" type="checkbox" /> Kont verifye (KYC)
             </label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btn-go-video-live" class="icon-only-btn" type="button">🎥</button>
@@ -788,13 +797,37 @@
         <div id="music-feed" class="form-col"></div>
       </section>
 
-      <!-- 12. PROFIL (TCHEKE VERIFYE + RANPLI FÒMILÈ ADRÈS) -->
+      <!-- 12. PROFIL & VERIFIKASYON KYC + FÒMILÈ ADRÈS -->
       <section id="page-profil" class="page-section">
         <div class="card">
-          <h2 class="card-title">Profil &amp; Verifikasyon Adrès</h2>
+          <h2 class="card-title">Profil &amp; Verifikasyon KYC</h2>
           <div id="profile-summary" class="live-stream-card"></div>
 
-          <form id="address-verify-form" class="form-col">
+          <form id="kyc-address-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="kyc-fullname">Non konplè (KYC)</label>
+                <input id="kyc-fullname" type="text" placeholder="Non ak siyati legal" required />
+              </div>
+              <div class="field">
+                <label for="kyc-dob">Dat nesans</label>
+                <input id="kyc-dob" type="date" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="kyc-doctype">Kalite pyès idantite</label>
+                <select id="kyc-doctype">
+                  <option value="CIN">CIN</option>
+                  <option value="Paspò">Paspò</option>
+                  <option value="Lisans">Lisans</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kyc-docnum">Nimewo pyès idantite</label>
+                <input id="kyc-docnum" type="text" placeholder="Nimewo dokiman KYC" required />
+              </div>
+            </div>
             <div class="grid-2">
               <div class="field">
                 <label for="addr-country">Peyi</label>
@@ -815,13 +848,22 @@
                 <input id="addr-street" type="text" placeholder="Adrès egzak ou" required />
               </div>
             </div>
-            <div id="addr-msg" class="muted" style="color:#6ee7b7;"></div>
-            <button class="btn-gold" type="submit">Verifye Adrès &amp; Kont</button>
+            <div id="kyc-msg" class="muted" style="color:#6ee7b7;"></div>
+            <button class="btn-gold" type="submit">Soumèt Verifikasyon KYC &amp; Adrès</button>
           </form>
+
+          <div id="kyc-admin-box" class="live-stream-card" style="display:none;">
+            <strong style="font-size:13px;color:var(--gold);">Validasyon KYC (Admin Sit La)</strong>
+            <div id="kyc-admin-status" class="muted"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-kyc-approve" type="button" class="mini-btn" style="background:#10b981;color:#05130d;border:none;">Apwouve KYC</button>
+              <button id="btn-kyc-reject" type="button" class="mini-btn" style="background:#ef4444;color:#fff;border:none;">Rejte KYC</button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 13. PARAMÈT (SIYATI + KONT PWOFESYONÈL OUBYEN PÈSONÈL) -->
+      <!-- 13. PARAMÈT (SIYATI + KONT PWOFESYONÈL / PÈSONÈL + MÒD ADMIN) -->
       <section id="page-paramet" class="page-section">
         <div class="card">
           <h2 class="card-title">Paramèt Kont</h2>
@@ -852,6 +894,9 @@
                 <input id="set-pass" type="password" placeholder="Mete nouvo kòd sekrè" />
               </div>
             </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+              <input id="set-admin-mode" type="checkbox" /> Admin sit la (valide rechaj, retrè ak KYC)
+            </label>
             <div id="set-msg" class="muted" style="color:#6ee7b7;"></div>
             <button class="btn-gold" type="submit">Anrejistre Paramèt</button>
           </form>
@@ -871,10 +916,12 @@
 
       var EMOJI_SET = ['❤️', '😂', '😮', '😢', '🔥', '👏'];
       var currentUser = null;
+      var navStack = [];
 
       var appState = {
         balance: 0,
         pendingTopups: [],
+        pendingWithdrawals: [],
         history: [],
         friends: ['Alex', 'Nadia'],
         subscribedTo: [],
@@ -887,14 +934,9 @@
         ],
         boukPosts: [
           {
-            id: 'b1',
-            author: 'JB-WORLD',
+            id: 'b1', author: 'JB-WORLD',
             text: 'Byenvini sou JB-WORLD! Kenbe logo reyaksyon an peze 2 segond pou lòt emoji.',
-            reaction: '❤️',
-            reacted: false,
-            likes: 3,
-            shares: 1,
-            saved: false,
+            reaction: '❤️', reacted: false, likes: 3, shares: 1, saved: false,
             comments: [{ author: 'Alex', text: 'Bèl baz sit!' }]
           }
         ],
@@ -956,6 +998,7 @@
           }
         } catch (e) {}
         if (!Array.isArray(appState.pendingTopups)) appState.pendingTopups = [];
+        if (!Array.isArray(appState.pendingWithdrawals)) appState.pendingWithdrawals = [];
         if (!Array.isArray(appState.history)) appState.history = [];
         if (!Array.isArray(appState.friends)) appState.friends = [];
         if (!Array.isArray(appState.subscribedTo)) appState.subscribedTo = [];
@@ -984,14 +1027,29 @@
         return ((u.firstName || '') + ' ' + (u.lastName || '')).trim() || u.email;
       }
 
+      function isSiteAdmin(u) {
+        if (!u) return false;
+        if (u.isAdmin === true) return true;
+        return (u.email || '').toLowerCase() === 'bendjyjerome3@gmail.com';
+      }
+
       var pageTitles = {
         bouk: 'Bouk', bous: 'Bous', rechaj: 'Rechaj', retre: 'Retre',
         istorik: 'Istorik', games: 'Games', zanmi: 'Zanmi', live: 'Live',
-        video: 'Video', foto: 'Foto', mizik: 'Mizik', profil: 'Profil',
+        video: 'Video', foto: 'Foto', mizik: 'Mizik', profil: 'Profil & KYC',
         paramet: 'Paramèt'
       };
 
-      function navigateTo(targetPage) {
+      function getCurrentPageId() {
+        var activeSec = document.querySelector('.page-section.active');
+        return activeSec ? activeSec.id.replace('page-', '') : 'bouk';
+      }
+
+      function updateBackButton() {
+        document.getElementById('btn-back-step').disabled = (navStack.length === 0);
+      }
+
+      function applyPageView(targetPage) {
         var menuButtons = document.querySelectorAll('.menu-item');
         for (var j = 0; j < menuButtons.length; j++) {
           menuButtons[j].classList.toggle('active', menuButtons[j].getAttribute('data-page') === targetPage);
@@ -1001,39 +1059,69 @@
         var sec = document.getElementById('page-' + targetPage);
         if (sec) sec.classList.add('active');
         document.getElementById('top-page-label').textContent = pageTitles[targetPage] || targetPage;
+        updateBackButton();
         closeDrawer();
       }
 
+      function navigateTo(targetPage) {
+        var cur = getCurrentPageId();
+        if (cur && cur !== targetPage) {
+          navStack.push(cur);
+        }
+        applyPageView(targetPage);
+      }
+
+      document.getElementById('btn-back-step').addEventListener('click', function() {
+        if (navStack.length === 0) return;
+        var prev = navStack.pop();
+        applyPageView(prev);
+      });
+
       function syncUserForms(user) {
         var cVal = (user.country === 'Ayiti') ? 'Ayiti' : 'Lòt peyi';
+        var isAdm = isSiteAdmin(user);
+        if (isAdm && user.isAdmin !== true) {
+          user.isAdmin = true;
+        }
+
         document.getElementById('live-country').value = cVal;
         document.getElementById('live-verified').checked = Boolean(user.verified);
         document.getElementById('set-country').value = cVal;
         document.getElementById('set-signature').value = user.signature || '';
         document.getElementById('set-acc-type').value = user.isPro ? 'professional' : 'personal';
+        document.getElementById('set-admin-mode').checked = isAdm;
 
+        var kyc = user.kyc || {};
         var addr = user.address || {};
+        document.getElementById('kyc-fullname').value = kyc.fullName || fullUserName(user);
+        document.getElementById('kyc-dob').value = kyc.dob || '';
+        document.getElementById('kyc-doctype').value = kyc.docType || 'CIN';
+        document.getElementById('kyc-docnum').value = kyc.docNumber || '';
         document.getElementById('addr-country').value = addr.country || cVal;
         document.getElementById('addr-region').value = addr.region || '';
         document.getElementById('addr-city').value = addr.city || '';
         document.getElementById('addr-street').value = addr.street || '';
 
         var proBadge = user.isPro ? ' • Pwofesyonèl' : ' • Pèsonèl';
+        var admBadge = isAdm ? ' • Admin' : '';
         document.getElementById('d-name').textContent = fullUserName(user) + (user.signature ? ' (' + user.signature + ')' : '');
-        document.getElementById('d-meta').textContent = cVal + proBadge + ' • ' + user.email;
+        document.getElementById('d-meta').textContent = cVal + proBadge + admBadge + ' • ' + user.email;
       }
 
       function enterPlatform(user) {
         currentUser = user;
+        navStack = [];
         try { localStorage.setItem(SESSION_KEY, user.email.toLowerCase()); } catch (e) {}
         syncUserForms(user);
         document.getElementById('auth-screen').style.display = 'none';
         document.getElementById('app-screen').classList.add('active');
+        updateBackButton();
         renderAllPages();
       }
 
       function logoutPlatform() {
         currentUser = null;
+        navStack = [];
         try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
         closeDrawer();
         document.getElementById('app-screen').classList.remove('active');
@@ -1092,15 +1180,10 @@
         }
 
         var newUser = {
-          email: email,
-          firstName: firstName,
-          lastName: lastName,
-          phone: phone,
-          country: country,
-          secret: pass1,
-          verified: false,
-          isPro: false,
-          signature: '',
+          email: email, firstName: firstName, lastName: lastName,
+          phone: phone, country: country, secret: pass1,
+          verified: false, isPro: false, isAdmin: (email === 'bendjyjerome3@gmail.com'),
+          signature: '', kyc: { status: 'none' },
           address: { country: country, region: '', city: '', street: '' }
         };
         users[email] = newUser;
@@ -1289,7 +1372,7 @@
         return box;
       }
 
-      // Rechaj pa otomatik — se ou ki valide nan Bous pou balans lan monte
+      // Rechaj pa otomatik — se Admin sit la ki valide
       document.getElementById('rechaj-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var method = document.getElementById('rec-method').value;
@@ -1306,54 +1389,15 @@
           status: 'pending'
         };
         appState.pendingTopups.unshift(topup);
-        addHistory('Rechaj ' + amt + ' HTG (' + method + ') — An atant validasyon');
+        addHistory('Rechaj ' + amt + ' HTG (' + method + ') — An atant Admin');
         saveState();
         this.reset();
         renderAllPages();
         navigateTo('bous');
-        showToast('An atant validasyon ou nan Bous');
+        showToast('An atant validasyon Admin');
       });
 
-      function renderBousTopups() {
-        var wrap = document.getElementById('bous-topups-list');
-        wrap.innerHTML = '';
-        if (!appState.pendingTopups || appState.pendingTopups.length === 0) {
-          wrap.innerHTML = '<p class="muted">Poko gen demand rechaj.</p>';
-          return;
-        }
-        for (var i = 0; i < appState.pendingTopups.length; i++) {
-          (function(item) {
-            var row = document.createElement('div');
-            row.className = 'live-stream-card';
-            var isApp = (item.status === 'approved');
-            row.innerHTML =
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-                '<strong>' + item.amount + ' HTG • ' + item.method + '</strong>' +
-                '<span class="' + (isApp ? 'status-approved' : 'status-pending') + '">' + (isApp ? 'Valide' : 'An atant') + '</span>' +
-              '</div>' +
-              '<div class="muted">Kont: ' + item.user + ' • Ref: ' + item.ref + '</div>' +
-              (!isApp
-                ? '<div style="display:flex;gap:8px;margin-top:4px;">' +
-                    '<button type="button" class="mini-btn js-approve" style="background:#10b981;color:#05130d;border:none;">Validasyon</button>' +
-                  '</div>'
-                : '');
-
-            var appBtn = row.querySelector('.js-approve');
-            if (appBtn) {
-              appBtn.addEventListener('click', function() {
-                item.status = 'approved';
-                appState.balance += item.amount;
-                addHistory('Validasyon rechaj +' + item.amount + ' HTG (' + item.ref + ')');
-                saveState();
-                renderAllPages();
-                showToast('+' + item.amount + ' HTG valide nan Bous');
-              });
-            }
-            wrap.appendChild(row);
-          })(appState.pendingTopups[i]);
-        }
-      }
-
+      // Retre pa otomatik — se Admin sit la ki valide
       document.getElementById('retre-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var err = document.getElementById('ret-err');
@@ -1365,14 +1409,116 @@
           err.textContent = 'Balans Bous ou pa sifi.';
           return;
         }
-        appState.balance -= amt;
-        addHistory('Retre -' + amt + ' HTG -> ' + dest);
+        var wd = {
+          id: 'wd_' + Date.now(),
+          user: currentUser ? fullUserName(currentUser) : 'Manm',
+          amount: amt,
+          dest: dest,
+          status: 'pending'
+        };
+        appState.pendingWithdrawals.unshift(wd);
+        addHistory('Demand retrè ' + amt + ' HTG -> ' + dest + ' — An atant Admin');
         saveState();
         this.reset();
         renderAllPages();
         navigateTo('bous');
-        showToast('Retre soumèt');
+        showToast('Retre an atant validasyon Admin');
       });
+
+      function renderBousOperations() {
+        var topWrap = document.getElementById('bous-topups-list');
+        var wdWrap = document.getElementById('bous-withdrawals-list');
+        var canAdmin = isSiteAdmin(currentUser);
+        topWrap.innerHTML = '';
+        wdWrap.innerHTML = '';
+
+        for (var i = 0; i < appState.pendingTopups.length; i++) {
+          (function(item) {
+            var row = document.createElement('div');
+            row.className = 'live-stream-card';
+            var isApp = (item.status === 'approved');
+            row.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong>Rechaj ' + item.amount + ' HTG • ' + item.method + '</strong>' +
+                '<span class="' + (isApp ? 'status-approved' : 'status-pending') + '">' + (isApp ? 'Valide' : 'An atant') + '</span>' +
+              '</div>' +
+              '<div class="muted">Kont: ' + item.user + ' • Ref: ' + item.ref + '</div>' +
+              (!isApp
+                ? (canAdmin
+                    ? '<div style="display:flex;gap:8px;margin-top:4px;"><button type="button" class="mini-btn js-app-top" style="background:#10b981;color:#05130d;border:none;">Validasyon</button></div>'
+                    : '<div class="muted" style="color:var(--amber);">Se Admin sit la sèlman ki ka valide rechaj sa a.</div>')
+                : '');
+
+            var btn = row.querySelector('.js-app-top');
+            if (btn) {
+              btn.addEventListener('click', function() {
+                item.status = 'approved';
+                appState.balance += item.amount;
+                addHistory('Admin valide rechaj +' + item.amount + ' HTG (' + item.ref + ')');
+                saveState();
+                renderAllPages();
+                showToast('Rechaj valide: +' + item.amount + ' HTG');
+              });
+            }
+            topWrap.appendChild(row);
+          })(appState.pendingTopups[i]);
+        }
+
+        for (var w = 0; w < appState.pendingWithdrawals.length; w++) {
+          (function(wd) {
+            var wRow = document.createElement('div');
+            wRow.className = 'live-stream-card';
+            var isApp = (wd.status === 'approved');
+            var isRej = (wd.status === 'rejected');
+            var stCls = isApp ? 'status-approved' : (isRej ? 'status-rejected' : 'status-pending');
+            var stLbl = isApp ? 'Valide' : (isRej ? 'Rejte' : 'An atant');
+
+            wRow.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong>Retre ' + wd.amount + ' HTG → ' + wd.dest + '</strong>' +
+                '<span class="' + stCls + '">' + stLbl + '</span>' +
+              '</div>' +
+              '<div class="muted">Kont: ' + wd.user + '</div>' +
+              (wd.status === 'pending'
+                ? (canAdmin
+                    ? '<div style="display:flex;gap:8px;margin-top:4px;">' +
+                        '<button type="button" class="mini-btn js-app-wd" style="background:#10b981;color:#05130d;border:none;">Validasyon</button>' +
+                        '<button type="button" class="mini-btn js-rej-wd" style="background:#ef4444;color:#fff;border:none;">Rejte</button>' +
+                      '</div>'
+                    : '<div class="muted" style="color:var(--amber);">Se Admin sit la sèlman ki ka valide retrè sa a.</div>')
+                : '');
+
+            var appWdBtn = wRow.querySelector('.js-app-wd');
+            if (appWdBtn) {
+              appWdBtn.addEventListener('click', function() {
+                if (wd.amount > appState.balance) {
+                  showToast('Balans pa sifi pou valide retrè a');
+                  return;
+                }
+                wd.status = 'approved';
+                appState.balance -= wd.amount;
+                addHistory('Admin valide retrè -' + wd.amount + ' HTG → ' + wd.dest);
+                saveState();
+                renderAllPages();
+                showToast('Retre valide: -' + wd.amount + ' HTG');
+              });
+            }
+
+            var rejWdBtn = wRow.querySelector('.js-rej-wd');
+            if (rejWdBtn) {
+              rejWdBtn.addEventListener('click', function() {
+                wd.status = 'rejected';
+                addHistory('Admin rejte retrè ' + wd.amount + ' HTG → ' + wd.dest);
+                saveState();
+                renderAllPages();
+                showToast('Retre rejte');
+              });
+            }
+
+            wdWrap.appendChild(wRow);
+          })(appState.pendingWithdrawals[w]);
+        }
+      }
 
       function checkLiveEligibility() {
         var country = document.getElementById('live-country').value;
@@ -1382,7 +1528,7 @@
 
         if (!verified) {
           msgEl.style.color = '#fda4af';
-          msgEl.textContent = 'Kont pa verifye — ou pa ka pase live.';
+          msgEl.textContent = 'Kont pa verifye (KYC) — ou pa ka pase live.';
           return false;
         }
         if (country === 'Ayiti') {
@@ -1514,7 +1660,6 @@
         } else { pushAudio(''); }
       });
 
-      // Moun anliy: Pwofesyonèl = Abòne | Pa pwofesyonèl = Mande zanmi
       function renderOnlinePeople() {
         var wrap = document.getElementById('online-people-list');
         wrap.innerHTML = '';
@@ -1522,7 +1667,6 @@
           (function(person) {
             var row = document.createElement('div');
             row.className = 'live-stream-card';
-
             var isSub = appState.subscribedTo.indexOf(person.name) !== -1;
             var isReq = appState.friendRequestsSent.indexOf(person.name) !== -1;
 
@@ -1550,11 +1694,8 @@
                   showToast('Demann zanmi voye bay ' + person.name);
                 }
               }
-              saveState();
-              renderOnlinePeople();
-              renderHistory();
+              saveState(); renderOnlinePeople(); renderHistory();
             });
-
             wrap.appendChild(row);
           })(appState.onlinePeople[i]);
         }
@@ -1567,14 +1708,11 @@
         if (!name) return;
         appState.friends.unshift(name);
         addHistory('Envite zanmi: ' + name);
-        inp.value = '';
-        saveState();
-        renderFriends();
-        showToast('👥 ✓');
+        inp.value = ''; saveState(); renderFriends(); showToast('👥 ✓');
       });
 
-      // Profil: ranpli adrès epi verifye kont lan
-      document.getElementById('address-verify-form').addEventListener('submit', function(e) {
+      // Profil: soumèt KYC + adrès
+      document.getElementById('kyc-address-form').addEventListener('submit', function(e) {
         e.preventDefault();
         if (!currentUser) return;
         var addr = {
@@ -1583,8 +1721,14 @@
           city: document.getElementById('addr-city').value.trim(),
           street: document.getElementById('addr-street').value.trim()
         };
+        currentUser.kyc = {
+          fullName: document.getElementById('kyc-fullname').value.trim(),
+          dob: document.getElementById('kyc-dob').value,
+          docType: document.getElementById('kyc-doctype').value,
+          docNumber: document.getElementById('kyc-docnum').value.trim(),
+          status: 'pending'
+        };
         currentUser.address = addr;
-        currentUser.verified = true;
         if (addr.country === 'Ayiti' || addr.country === 'Lòt peyi') {
           currentUser.country = addr.country;
         }
@@ -1592,14 +1736,43 @@
         users[currentUser.email.toLowerCase()] = currentUser;
         saveUsers(users);
         syncUserForms(currentUser);
-        document.getElementById('addr-msg').textContent = 'Adrès anrejistre epi kont lan verifye.';
-        addHistory('Verifye adrès & kont');
+        document.getElementById('kyc-msg').textContent = 'Dosye KYC ak adrès soumèt (An atant validasyon Admin).';
+        addHistory('Soumèt KYC & adrès');
         renderProfile();
-        checkLiveEligibility();
-        showToast('✓ Verifye');
+        showToast('KYC soumèt');
       });
 
-      // Paramèt: siyati + kont pwofesyonèl oswa pèsonèl
+      document.getElementById('btn-kyc-approve').addEventListener('click', function() {
+        if (!currentUser || !isSiteAdmin(currentUser)) return;
+        currentUser.kyc = currentUser.kyc || {};
+        currentUser.kyc.status = 'approved';
+        currentUser.verified = true;
+        var users = getUsers();
+        users[currentUser.email.toLowerCase()] = currentUser;
+        saveUsers(users);
+        syncUserForms(currentUser);
+        addHistory('Admin apwouve KYC');
+        renderProfile();
+        checkLiveEligibility();
+        showToast('KYC apwouve');
+      });
+
+      document.getElementById('btn-kyc-reject').addEventListener('click', function() {
+        if (!currentUser || !isSiteAdmin(currentUser)) return;
+        currentUser.kyc = currentUser.kyc || {};
+        currentUser.kyc.status = 'rejected';
+        currentUser.verified = false;
+        var users = getUsers();
+        users[currentUser.email.toLowerCase()] = currentUser;
+        saveUsers(users);
+        syncUserForms(currentUser);
+        addHistory('Admin rejte KYC');
+        renderProfile();
+        checkLiveEligibility();
+        showToast('KYC rejte');
+      });
+
+      // Paramèt: siyati + kont pwofesyonèl/pèsonèl + mòd admin
       document.getElementById('settings-form').addEventListener('submit', function(e) {
         e.preventDefault();
         if (!currentUser) return;
@@ -1607,10 +1780,12 @@
         var accType = document.getElementById('set-acc-type').value;
         var cVal = document.getElementById('set-country').value;
         var newPass = document.getElementById('set-pass').value;
+        var admChecked = document.getElementById('set-admin-mode').checked;
 
         currentUser.signature = sig;
         currentUser.isPro = (accType === 'professional');
         currentUser.country = cVal;
+        currentUser.isAdmin = admChecked || ((currentUser.email || '').toLowerCase() === 'bendjyjerome3@gmail.com');
         if (newPass && newPass.length >= 4) currentUser.secret = newPass;
 
         var users = getUsers();
@@ -1620,7 +1795,7 @@
         document.getElementById('set-pass').value = '';
         document.getElementById('set-msg').textContent = 'Paramèt anrejistre.';
         addHistory('Mizajou paramèt (' + (currentUser.isPro ? 'Pwofesyonèl' : 'Pèsonèl') + ')');
-        renderProfile();
+        renderAllPages();
         showToast('⚙️ ✓');
       });
 
@@ -1699,20 +1874,34 @@
         var wrap = document.getElementById('profile-summary');
         if (!wrap) return;
         var u = currentUser || {};
+        var kyc = u.kyc || {};
         var addr = u.address || {};
         var addrText = [addr.street, addr.city, addr.region, addr.country].filter(Boolean).join(', ') || 'Poko ranpli';
+        var kycSt = kyc.status || (u.verified ? 'approved' : 'none');
+        var kycCls = (kycSt === 'approved') ? 'status-approved' : ((kycSt === 'rejected') ? 'status-rejected' : 'status-pending');
+        var kycLbl = (kycSt === 'approved') ? 'Apwouve / Verifye' : ((kycSt === 'rejected') ? 'Rejte' : ((kycSt === 'pending') ? 'An atant KYC' : 'Poko soumèt'));
+
         wrap.innerHTML =
           '<div><strong>Non:</strong> ' + fullUserName(u) + '</div>' +
           '<div><strong>Siyati:</strong> ' + (u.signature || '-') + '</div>' +
           '<div><strong>Kalite kont:</strong> ' + (u.isPro ? 'Pwofesyonèl' : 'Pèsonèl') + '</div>' +
-          '<div><strong>Verifye:</strong> <span class="' + (u.verified ? 'status-approved' : 'status-pending') + '">' + (u.verified ? 'Wi (Verifye)' : 'Non (Poko verifye)') + '</span></div>' +
+          '<div><strong>KYC:</strong> <span class="' + kycCls + '">' + kycLbl + '</span></div>' +
+          '<div><strong>Pyès ID:</strong> ' + (kyc.docType ? kyc.docType + ' • ' + (kyc.docNumber || '-') : '-') + '</div>' +
           '<div><strong>Adrès:</strong> ' + addrText + '</div>';
+
+        var admBox = document.getElementById('kyc-admin-box');
+        if (isSiteAdmin(u)) {
+          admBox.style.display = 'flex';
+          document.getElementById('kyc-admin-status').textContent = 'Estati aktyèl: ' + kycLbl;
+        } else {
+          admBox.style.display = 'none';
+        }
       }
 
       function renderAllPages() {
         document.getElementById('bous-balance').textContent = appState.balance + ' HTG';
         renderBouk();
-        renderBousTopups();
+        renderBousOperations();
         renderHistory();
         renderOnlinePeople();
         renderFriends();
