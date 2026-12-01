@@ -28,6 +28,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .brand-title { font-weight: 800; color: #f5b700; }
     button {
@@ -59,6 +61,8 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .stage {
       width: 100%;
@@ -94,6 +98,7 @@
       align-items: center;
       justify-content: space-around;
       padding: 4px 0;
+      cursor: pointer;
     }
     .tile-btn.can-play {
       border-color: #10b981;
@@ -448,13 +453,11 @@
         var maxPerRow = (cssW < 230) ? 2 : 3;
         var items = [];
 
-        // 1. Pyès santral la: toujou kòmanse orizontal
         var ct = chain[centerIdx];
         var cw = uLong;
         var ch = uShort;
         items.push({ x: -cw / 2, y: -ch / 2, w: cw, h: ch, a: ct[0], b: ct[1], vert: false });
 
-        // 2. Bò dwat: orizontal adwat, vire desann vètikal, kontinye orizontal agoch san pile
         var rx = cw / 2;
         var ry = 0;
         var rDir = 1;
@@ -482,7 +485,6 @@
           }
         }
 
-        // 3. Bò goch: orizontal agoch, vire monte vètikal, kontinye orizontal adwat san pile
         var lx = -cw / 2;
         var ly = 0;
         var lDir = -1;
