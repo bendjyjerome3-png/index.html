@@ -1,729 +1,220 @@
-<!DOCTYPE html>
-<html lang="ht">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JB-WORLD | Gaming & Top-up</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(160deg, #090e1f 0%, #131c38 55%, #1d1236 100%);
-      color: #f4f7ff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.45;
-    }
-    .topbar {
-      background: rgba(8, 12, 26, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      gap: 8px;
-    }
-    .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand h1 { font-size: 1.15rem; color: #38bdf8; }
-    .badge {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-    }
-    .wallet-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(22, 163, 74, 0.2);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      border-radius: 999px;
-      padding: 2px 4px 2px 10px;
-    }
-    .balance-text { color: #86efac; font-size: 0.78rem; font-weight: 700; }
-    .plus-btn {
-      background: #22c55e;
-      color: #052e16;
-      border: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .topbar-right { display: inline-flex; align-items: center; gap: 8px; }
-    .back-step-btn {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 5px 11px;
-      cursor: pointer;
-      line-height: 1.2;
-    }
-    .back-step-btn:hover { background: #334155; }
-    .menu-btn {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1.2rem;
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 275px;
-      max-width: 84vw;
-      height: 100%;
-      background: #0f172e;
-      border-left: 1px solid rgba(255, 255, 255, 0.15);
-      z-index: 500;
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .close-drawer-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .drawer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .drawer-links button {
-      width: 100%;
-      text-align: left;
-      background: #1b284b;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.94rem;
-      cursor: pointer;
-    }
-    .container {
-      flex: 1;
-      width: 100%;
-      max-width: 780px;
-      margin: 18px auto;
-      padding: 0 12px;
-    }
-    .card {
-      background: rgba(18, 28, 54, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-    .center-box { text-align: center; padding: 36px 20px; }
-    .subtitle { color: #cbd5e1; margin-top: 8px; margin-bottom: 22px; }
-    .landing-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    h2 { font-size: 1.25rem; margin-bottom: 10px; color: #f8fafc; }
-    h3 { font-size: 1.02rem; margin-bottom: 8px; color: #7dd3fc; }
-    .info-text { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 10px; }
-    .err-text { color: #fca5a5; font-size: 0.88rem; margin-bottom: 8px; }
-    .ok-text { color: #86efac; font-size: 0.88rem; margin-bottom: 8px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 11px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b1224;
-      color: #fff;
-      font-size: 0.94rem;
-    }
-    label { display: block; margin-bottom: 5px; font-size: 0.88rem; color: #e2e8f0; }
-    button { font-family: inherit; font-weight: 600; border-radius: 8px; cursor: pointer; }
-    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 14px; }
-    .btn-secondary { background: #7c3aed; color: #fff; border: none; padding: 10px 14px; }
-    .btn-success { background: #16a34a; color: #fff; border: none; padding: 10px 14px; }
-    .btn-warning { background: #d97706; color: #fff; border: none; padding: 10px 14px; }
-    .btn-danger { background: #dc2626 !important; color: #fff !important; border: none; padding: 10px 14px; }
-    .btn-ghost { background: #334155; color: #f1f5f9; border: none; padding: 10px 14px; }
-    .btn-game { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 12px 14px; }
-    .btn-practice { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border: none; padding: 12px 14px; }
-    .btn-item { background: #1e293b; color: #f8fafc; border: 1px solid #38bdf8; padding: 11px 14px; text-align: left; }
-    .btn-natcash { background: #0d9488; color: #fff; border: none; padding: 10px 14px; }
-    .btn-moncash { background: #e11d48; color: #fff; border: none; padding: 10px 14px; }
-    .btn-balance { background: #4f46e5; color: #fff; border: none; padding: 10px 14px; }
-    .full-width { width: 100%; margin-top: 8px; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .stack-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .grid-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    .sub-box {
-      background: rgba(11, 18, 36, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 13px;
-      margin-top: 12px;
-    }
-    .profile-header-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(11, 18, 36, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid #38bdf8;
-      background: #1e293b;
-      color: #e0f2fe;
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .profile-avatar-lg {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 2px solid #38bdf8;
-      background: #1e293b;
-      color: #38bdf8;
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
-    .wallet-hero {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(37, 99, 235, 0.22));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .wallet-amount-big { font-size: 1.5rem; font-weight: 800; color: #4ade80; }
-    .online-pill {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .offline-pill {
-      display: inline-block;
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .pending-pill {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .timer-pill {
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.5);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-    .row-between {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+window.renderDominoChainCanvas = function() {
+  var canvas = document.getElementById('domino-canvas');
+  if (!canvas || typeof dominoMatch === 'undefined' || !dominoMatch) return;
 
-    .unified-domino-table {
-      position: relative;
-      background: radial-gradient(circle at center, #115835 0%, #07331d 72%, #042112 100%);
-      border: 3px solid #16a34a;
-      border-radius: 16px;
-      padding: 10px;
-      margin-top: 8px;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65), 0 10px 22px rgba(0, 0, 0, 0.45);
-    }
-    .table-hud-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: #bbf7d0;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .seat-zone-top {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 0;
-    }
-    .seat-zone-mid {
-      display: grid;
-      grid-template-columns: 38px 1fr 38px;
-      align-items: center;
-      gap: 4px;
-      min-height: 245px;
-    }
-    .seat-zone-side {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .seat-tap-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(4, 24, 14, 0.72);
-      border: 1.5px solid rgba(187, 247, 208, 0.35);
-      border-radius: 999px;
-      padding: 2px 8px 2px 2px;
-      color: #f0fdf4;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .seat-tap-btn.vertical-badge {
-      flex-direction: column;
-      padding: 3px;
-      border-radius: 14px;
-    }
-    .seat-tap-btn.active-turn {
-      border-color: #facc15;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-    }
-    .seat-mini-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #1e293b;
-      border: 1.5px solid #38bdf8;
-      color: #e0f2fe;
-      font-size: 0.68rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .seat-mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .count-chip {
-      background: rgba(15, 23, 42, 0.85);
-      color: #fde047;
-      border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.7rem;
-      font-weight: 800;
-    }
-    .speech-bubble {
-      position: relative;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 10px;
-      padding: 3px 9px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-      max-width: 145px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      z-index: 35;
-      pointer-events: none;
-    }
-    .backs-row-h {
-      display: flex;
-      gap: 3px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .backs-col-v {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      align-items: center;
-    }
-    .d-back-v {
-      width: 12px;
-      height: 19px;
-      border-radius: 2.5px;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid #cbd5e1;
-    }
-    .d-back-h {
-      width: 19px;
-      height: 12px;
-      border-radius: 2.5px;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid #cbd5e1;
-    }
+  var stage = canvas.parentElement;
+  var cssW = (stage && stage.clientWidth) ? stage.clientWidth : 240;
+  var cssH = (stage && stage.clientHeight) ? stage.clientHeight : 245;
+  var dpr = window.devicePixelRatio || 1;
 
-    .open-table-canvas-wrap {
-      width: 100%;
-      height: 245px;
-      position: relative;
-    }
-    #domino-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-    }
+  canvas.width = Math.max(1, Math.round(cssW * dpr));
+  canvas.height = Math.max(1, Math.round(cssH * dpr));
 
-    .bottom-player-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-      position: relative;
-    }
-    .quick-msg-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 7px;
-      flex-wrap: wrap;
-    }
-    .quick-msg-composer {
-      display: none;
-      flex: 1;
-      min-width: 140px;
-      align-items: center;
-      gap: 6px;
-    }
-    .quick-msg-composer.open { display: flex; }
-    .quick-msg-input {
-      flex: 1;
-      min-width: 90px;
-      margin-bottom: 0 !important;
-      padding: 7px 10px !important;
-      font-size: 0.86rem !important;
-    }
-    .icon-action-btn {
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
-      line-height: 1;
-    }
-    .emoji-strip {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .emoji-chip {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 0.92rem;
-      line-height: 1.2;
-    }
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
 
-    .domino-hand {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding: 6px 4px;
-      align-items: center;
-    }
-    .real-domino.hand-tile {
-      background: linear-gradient(155deg, #fffdf8, #e8e0cf);
-      border: 1.5px solid #d5cab6;
-      border-bottom: 4px solid #8a7c62;
-      border-radius: 10px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 52px;
-      height: 96px;
-      padding: 4px 3px;
-      user-select: none;
-      touch-action: none;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .real-domino.hand-tile:hover {
-      transform: translateY(-5px);
-      border-color: #38bdf8;
-      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.65);
-    }
-    .real-domino.hand-tile.dragging-tile {
-      position: fixed;
-      z-index: 950;
-      pointer-events: none;
-      transform: scale(1.06);
-      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.72);
-    }
-    .domino-half {
-      flex: 1;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      place-items: center;
-      padding: 2px;
-    }
-    .domino-half.six-grid {
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      padding: 3px 2px;
-    }
-    .domino-divider-h {
-      width: 78%;
-      height: 2px;
-      margin: 1px auto;
-      background: #475569;
-      border-radius: 2px;
-    }
-    .pip {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #111827;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-    }
-    .pip.red-pip { background: #dc2626; }
+  var endsEl = document.getElementById('domino-ends-badge');
+  if (endsEl && !dominoMatch.finished) {
+    var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
+    var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
+    var deckLen = (dominoMatch.deck && typeof dominoMatch.deck.length === 'number') ? dominoMatch.deck.length : 0;
+    endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + deckLen;
+  }
 
-    .winner-banner {
-      background: rgba(9, 24, 17, 0.94);
-      border: 2px solid #4ade80;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 12px;
-      text-align: center;
-    }
-    .winner-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #4ade80;
-      margin-bottom: 10px;
-    }
+  var chain = dominoMatch.chain || [];
+  if (typeof lastDropTargets !== 'undefined' && chain.length === 0) {
+    lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
+    lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
+    return;
+  }
+  if (chain.length === 0) return;
 
-    .proof-preview {
-      max-width: 100%;
-      max-height: 180px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.2);
-      margin-top: 8px;
-      display: block;
+  var centerIdx = 0;
+  for (var c = 0; c < chain.length; c++) {
+    if (chain[c] && chain[c]._side === 'center') {
+      centerIdx = c;
+      break;
     }
+  }
 
-    .boutik-ordered { padding-left: 20px; display: flex; flex-direction: column; gap: 18px; margin-top: 10px; }
-    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .clean-list li {
-      background: rgba(11, 18, 36, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .total-line { font-size: 1.05rem; margin-bottom: 12px; }
-    .chat-box {
-      background: #090e1c;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 12px;
-      height: 230px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .chat-msg {
-      background: #172342;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .chat-msg strong { color: #38bdf8; }
-    .chat-input-row { display: flex; gap: 8px; }
-    .chat-input-row input { margin-bottom: 0; flex: 1; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 900;
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .modal-card {
-      background: #131c36;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 18px;
-      max-width: 380px;
-      margin: 14% auto;
-    }
-    .pay-number { font-size: 1.35rem; color: #4ade80; margin: 8px 0 12px; }
-    .game-showcase-hero {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 14px;
-    }
-    .hero-svg-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    .hero-overlay { position: relative; z-index: 2; padding: 16px; background: rgba(8, 13, 26, 0.45); }
-    .game-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .game-photo-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      height: 112px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
-    }
-    .game-photo-card svg { width: 100%; height: 100%; display: block; }
-    .photo-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 7px 10px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-    }
-    .photo-caption strong { color: #fff; }
-    .photo-caption span { color: #38bdf8; font-weight: 700; font-size: 0.78rem; }
-    .check-inline { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.9rem; }
-    .check-inline input { width: auto; margin-bottom: 0; }
-    .invite-link-box {
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px dashed rgba(56, 189, 248, 0.5);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      color: #bae6fd;
-      word-break: break-all;
-      margin-bottom: 8px;
-    }
-    .footer {
-      background: rgba(8, 12, 24, 0.95);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-      padding: 16px 12px;
-      margin-top: 30px;
-    }
-    .footer p { font-size: 0.92rem; color: #e2e8f0; }
-    .footer-sub { font-size: 0.82rem !important; color: #94a3b8 !important; margin-top: 4px; }
-  </style>
-</head>
-<body>
+  var uLong = 42;
+  var uShort = 21;
+  var rowGap = 6;
+  var maxPerRow = (cssW < 230) ? 2 : 3;
+  var items = [];
 
-  <header class="topbar">
-    <div class="brand">
-      <h1>JB-WORLD</h1>
-      <span id="user-status" class="badge">Vizitè</span>
+  // 1. Pyès santral la: kòmanse orizontal (oubyen vètikal si se yon doub)
+  var ct = chain[centerIdx];
+  var cDbl = (ct[0] === ct[1]);
+  var cw = cDbl ? uShort : uLong;
+  var ch = cDbl ? uLong : uShort;
+  items.push({
+    x: -cw / 2,
+    y: -ch / 2,
+    w: cw,
+    h: ch,
+    a: ct[0],
+    b: ct[1],
+    vert: cDbl
+  });
 
-      <div id="user-wallet-bar" class="wallet-bar" style="display: none;">
-        <span id="user-balance-text" class="balance-text">0 JB</span>
-        <button type="button" class="plus-btn" onclick="openWalletPage('deposit')">+</button>
-      </div>
-    </div>
+  // 2. Bò dwat: ale orizontal adwat, vire desann vètikal san pile, epi kontinye orizontal agoch
+  var rx = cw / 2;
+  var ry = 0;
+  var rDir = 1; // +1 = adwat, -1 = agoch
+  var rHorizCount = 1;
 
-    <div class="topbar-right">
-      <button id="step-back-btn" type="button" class="back-step-btn" onclick="goStepBack()">←</button>
-      <button id="menu-toggle-btn" type="button" class="menu-btn" onclick="toggleDrawer()" style="display: none;">☰</button>
-    </div>
-  </header>
+  for (var r = centerIdx + 1; r < chain.length; r++) {
+    var rt = chain[r];
+    if (rHorizCount >= maxPerRow) {
+      var turnX = (rDir > 0) ? rx : (rx - uShort);
+      var turnY = ry - uShort / 2;
+      items.push({
+        x: turnX,
+        y: turnY,
+        w: uShort,
+        h: uLong,
+        a: rt[0],
+        b: rt[1],
+        vert: true
+      });
 
-  <aside id="side-drawer" class="drawer" style="display: none;">
-    <div class="drawer-header">
-      <h3>Meni</h3>
-      <button type="button" class="close-drawer-btn" onclick="toggleDrawer()">✕</button>
-    </div>
-    <ul class="drawer-links">
-      <li><button type="button" onclick="navigateTo('home')">Jwèt (Top-up)</button></li>
-      <li><button type="button" onclick="navigateTo('boutik')">Boutik</button></li>
-      <li><button type="button" onclick="navigateTo('games')">Games (Domino & Kadino)</button></li>
-      <li><button type="button" onclick="openWalletPage('deposit')">Ajoute / Retire JB</button></li>
-      <li><button type="button" onclick="navigateTo('panye')">Panye (<span id="drawer-cart-count">0</span>)</button></li>
-      <li><button type="button" onclick="navigateTo('resan')">Resan</button></li>
-      <li><button type="button" onclick="navigateTo('istorik')">Istorik</button></li>
-      <li><button type="button" onclick="navigateTo('competition')">Konpetisyon</button></li>
-      <li><button type="button" onclick="navigateTo('abonman')">Abònman</button></li>
-      <li><button type="button" onclick="navigateTo('transfe')">Transfè</button></li>
-      <li><button type="button" onclick="navigateTo('zanmi')">Zanmi & Chat Prive</button></li>
-      <li><button type="button" onclick="navigateTo('livechat')">Live Chat</button></li>
-      <li><button type="button" onclick="navigateTo('verifikasyon')">Verifye Kont (ID)</button></li>
-      <li><button type="button" onclick="navigateTo('paramet')">Paramèt & Pwofil</button></li>
-      <li id="drawer-admin-item" style="display: none;"><button type="button" onclick="navigateTo('admin')">Espas Admin / Ajan</button></li>
-      <li><button type="button" class="btn-danger" onclick="logout()">Dekonekte</button></li>
-    </ul>
-  </aside>
+      // Desann anba pyès viraj la avèk espas pou pwochen ranje orizontal la pa pile sou pyès anvan yo
+      ry = turnY + uLong + rowGap + uShort / 2;
+      rx = (rDir > 0) ? (turnX + uShort) : turnX;
+      rDir = -rDir;
+      rHorizCount = 0;
+    } else {
+      var rDbl = (rt[0] === rt[1]);
+      var tw = rDbl ? uShort : uLong;
+      var th = rDbl ? uLong : uShort;
+      var px = (rDir > 0) ? rx : (rx - tw);
+      var py = ry - th / 2;
+      var pLeft = (rDir > 0) ? rt[0] : rt[1];
+      var pRight = (rDir > 0) ? rt[1] : rt[0];
+      items.push({
+        x: px,
+        y: py,
+        w: tw,
+        h: th,
+        a: pLeft,
+        b: pRight,
+        vert: rDbl
+      });
+      rx = (rDir > 0) ? (px + tw) : px;
+      rHorizCount++;
+    }
+  }
 
-  <main class="container">
+  // 3. Bò goch: ale orizontal agoch, vire monte vètikal san pile, epi kontinye orizontal adwat
+  var lx = -cw / 2;
+  var ly = 0;
+  var lDir = -1; // -1 = agoch, +1 = adwat
+  var lHorizCount = 1;
 
-    <section id
+  for (var l = centerIdx - 1; l >= 0; l--) {
+    var lt = chain[l];
+    if (lHorizCount >= maxPerRow) {
+      var lTurnX = (lDir < 0) ? (lx - uShort) : lx;
+      var lTurnY = ly + uShort / 2 - uLong;
+      items.push({
+        x: lTurnX,
+        y: lTurnY,
+        w: uShort,
+        h: uLong,
+        a: lt[0],
+        b: lt[1],
+        vert: true
+      });
+
+      // Monte anwo pyès viraj la avèk espas pou pwochen ranje orizontal la pa pile
+      ly = lTurnY - rowGap - uShort / 2;
+      lx = (lDir < 0) ? lTurnX : (lTurnX + uShort);
+      lDir = -lDir;
+      lHorizCount = 0;
+    } else {
+      var lDbl = (lt[0] === lt[1]);
+      var ltw = lDbl ? uShort : uLong;
+      var lth = lDbl ? uLong : uShort;
+      var lpx = (lDir < 0) ? (lx - ltw) : lx;
+      var lpy = ly - lth / 2;
+      var lLeft = (lDir < 0) ? lt[1] : lt[0];
+      var lRight = (lDir < 0) ? lt[0] : lt[1];
+      items.push({
+        x: lpx,
+        y: lpy,
+        w: ltw,
+        h: lth,
+        a: lLeft,
+        b: lRight,
+        vert: lDbl
+      });
+      lx = (lDir < 0) ? lpx : (lpx + ltw);
+      lHorizCount++;
+    }
+  }
+
+  // 4. Kalkile kad global pou santre chèn nan epi adapte echèl la san l pa depase tab la
+  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it.x < minX) minX = it.x;
+    if (it.x + it.w > maxX) maxX = it.x + it.w;
+    if (it.y < minY) minY = it.y;
+    if (it.y + it.h > maxY) maxY = it.y + it.h;
+  }
+
+  var spanW = Math.max(1, maxX - minX);
+  var spanH = Math.max(1, maxY - minY);
+  var scale = Math.min(1.0, (cssW - 14) / spanW, (cssH - 14) / spanH);
+  var midX = (minX + maxX) / 2;
+  var midY = (minY + maxY) / 2;
+  var panX = (typeof panOffsetX === 'number') ? panOffsetX : 0;
+  var cxDraw = cssW / 2 + panX;
+  var cyDraw = cssH / 2;
+
+  if (typeof lastDropTargets !== 'undefined') {
+    lastDropTargets.left = {
+      x: cxDraw + (lx - midX) * scale,
+      y: cyDraw + (ly - midY) * scale
+    };
+    lastDropTargets.right = {
+      x: cxDraw + (rx - midX) * scale,
+      y: cyDraw + (ry - midY) * scale
+    };
+  }
+
+  ctx.save();
+  ctx.translate(cxDraw, cyDraw);
+  ctx.scale(scale, scale);
+  ctx.translate(-midX, -midY);
+
+  for (var k = 0; k < items.length; k++) {
+    var q = items[k];
+    if (typeof drawRoundTile === 'function') {
+      drawRoundTile(ctx, q.x, q.y, q.w, q.h, q.a, q.b, q.vert);
+    }
+  }
+
+  if (
+    typeof dragState !== 'undefined' &&
+    dragState &&
+    !dominoMatch.finished &&
+    dominoMatch.turnIndex === 0 &&
+    typeof canPlayTile === 'function' &&
+    canPlayTile(dragState.tile)
+  ) {
+    ctx.beginPath();
+    ctx.arc(lx, ly, 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.92)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.92)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+};
