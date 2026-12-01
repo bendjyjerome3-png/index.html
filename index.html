@@ -6018,9 +6018,1077 @@
         for (var i = 1; i < dominoMatch.seats.length; i++) {
           showSeatBubble(dominoMatch.seats[i].id, '7 bout');
         }
+      };
+    
+
+  
+        // =========================================================================
+    // JB-WORLD DOMINO ENGINE — VÈSYON PWÒP SAN BLOKAJ NI DEZÒD VIZYÈL
+    // =========================================================================
+    (function() {
+      var audioCtx = null;
+      var musicInterval = null;
+      var musicNoteIdx = 0;
+      var endSummaryTimer = null;
+      var endCountInterval = null;
+      var panOffsetX = 0;
+      var panStartX = null;
+
+      function getSoundPrefs() {
+        var sfxRaw = localStorage.getItem('jb_sfx_enabled');
+        var musRaw = localStorage.getItem('jb_music_enabled');
+        return {
+          sfx: (sfxRaw === null) ? true : (sfxRaw === 'true'),
+          music: (musRaw === null) ? true : (musRaw === 'true')
+        };
       }
-    };
- 
+
+      function getCtx() {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        if (!audioCtx) audioCtx = new C();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function() {});
+        }
+        return audioCtx;
+      }
+
+      function tone(freq, dur, kind, vol, delay) {
+        var prefs = getSoundPrefs();
+        if (!prefs.sfx) return;
+        var ctx = getCtx();
+        if (!ctx) return;
+        var t0 = ctx.currentTime + (delay || 0);
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = kind || 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol || 0.08), t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      function sfxTouch() { tone(560, 0.06, 'triangle', 0.09, 0); }
+      function sfxPlace() { tone(175, 0.11, 'sine', 0.16, 0); tone(330, 0.05, 'triangle', 0.06, 0.01); }
+      function sfxError() { tone(210, 0.13, 'sawtooth', 0.08, 0); tone(150, 0.16, 'sawtooth', 0.08, 0.1); }
+      function sfxWin() {
+        tone(523.25, 0.14, 'triangle', 0.11, 0);
+        tone(659.25, 0.14, 'triangle', 0.11, 0.13);
+        tone(783.99, 0.28, 'triangle', 0.13, 0.26);
+      }
+
+      function startBgMusic() {
+        stopBgMusic();
+        var prefs = getSoundPrefs();
+        if (!prefs.music) return;
+        var scale = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+        musicNoteIdx = 0;
+        musicInterval = setInterval(function() {
+          var p = getSoundPrefs();
+          if (!p.music || !dominoMatch || dominoMatch.finished) {
+            stopBgMusic();
+            return;
+          }
+          var ctx = getCtx();
+          if (!ctx) return;
+          var f = scale[musicNoteIdx % scale.length];
+          musicNoteIdx++;
+          var now = ctx.currentTime;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.0008, now);
+          g.gain.exponentialRampToValueAtTime(0.02, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + 0.42);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }, 500);
+      }
+
+      function stopBgMusic() {
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+      }
+
+      function injectProfileSoundControls() {
+        var form = document.getElementById('profile-settings-form');
+        if (!form || document.getElementById('jb-sound-prefs-panel')) return;
+        var prefs = getSoundPrefs();
+        var div = document.createElement('div');
+        div.id = 'jb-sound-prefs-panel';
+        div.className = 'sub-box';
+        div.style.marginTop = '12px';
+        div.innerHTML =
+          '<h3>Son & Mizik Jwèt</h3>' +
+          '<label class="check-inline"><input type="checkbox" id="jb-toggle-sfx" ' + (prefs.sfx ? 'checked' : '') + '> Son Efè (Touche, Poze, Erè, Ganyan)</label>' +
+          '<label class="check-inline"><input type="checkbox" id="jb-toggle-music" ' + (prefs.music ? 'checked' : '') + '> Mizik Fon Jwèt</label>';
+        form.parentNode.insertBefore(div, form.nextSibling);
+
+        document.getElementById('jb-toggle-sfx').addEventListener('change', function(e) {
+          localStorage.setItem('jb_sfx_enabled', e.target.checked ? 'true' : 'false');
+          if (e.target.checked) sfxTouch();
+        });
+        document.getElementById('jb-toggle-music').addEventListener('change', function(e) {
+          localStorage.setItem('jb_music_enabled', e.target.checked ? 'true' : 'false');
+          if (e.target.checked && dominoMatch && !dominoMatch.finished) {
+            startBgMusic();
+          } else {
+            stopBgMusic();
+          }
+        });
+      }
+
+      var baseRenderProfile = window.renderProfile;
+      window.renderProfile = function() {
+        if (typeof baseRenderProfile === 'function') baseRenderProfile();
+        injectProfileSoundControls();
+        var prefs = getSoundPrefs();
+        var sEl = document.getElementById('jb-toggle-sfx');
+        var mEl = document.getElementById('jb-toggle-music');
+        if (sEl) sEl.checked = prefs.sfx;
+        if (mEl) mEl.checked = prefs.music;
+      };
+
+      function canPlayTile(tile) {
+        if (!dominoMatch || !tile || dominoMatch.finished) return false;
+        if (dominoMatch.chain.length === 0) {
+          var curSeat = dominoMatch.seats[dominoMatch.turnIndex];
+          var hasDoubleSix = false;
+          if (curSeat && curSeat.hand) {
+            for (var i = 0; i < curSeat.hand.length; i++) {
+              if (curSeat.hand[i][0] === 6 && curSeat.hand[i][1] === 6) {
+                hasDoubleSix = true;
+                break;
+              }
+            }
+          }
+          if (hasDoubleSix) return (tile[0] === 6 && tile[1] === 6);
+          return true;
+        }
+        var L = dominoMatch.leftEnd;
+        var R = dominoMatch.rightEnd;
+        return (tile[0] === L || tile[1] === L || tile[0] === R || tile[1] === R);
+      }
+
+      window.canTilePlayLeft = function(tile) { return canPlayTile(tile); };
+      window.canTilePlayRight = function(tile) { return canPlayTile(tile); };
+
+      function placeTileOnBoard(seatIdx, tileIndex, preferredSide) {
+        if (!dominoMatch || dominoMatch.finished) return false;
+        var seat = dominoMatch.seats[seatIdx];
+        if (!seat || !seat.hand || !seat.hand[tileIndex]) return false;
+        var tile = seat.hand[tileIndex];
+        if (!canPlayTile(tile)) return false;
+
+        var a = tile[0], b = tile[1];
+        if (dominoMatch.chain.length === 0) {
+          dominoMatch.chain.push({ 0: a, 1: b, _side: 'center' });
+          dominoMatch.leftEnd = a;
+          dominoMatch.rightEnd = b;
+        } else {
+          var L = dominoMatch.leftEnd;
+          var R = dominoMatch.rightEnd;
+          var fitsL = (a === L || b === L);
+          var fitsR = (a === R || b === R);
+
+          var side = preferredSide;
+          if (side === 'left' && !fitsL) side = fitsR ? 'right' : null;
+          if (side === 'right' && !fitsR) side = fitsL ? 'left' : null;
+          if (!side) side = fitsR ? 'right' : (fitsL ? 'left' : null);
+          if (!side) return false;
+
+          if (side === 'right') {
+            var rOut = (a === R) ? b : a;
+            dominoMatch.chain.push({ 0: R, 1: rOut, _side: 'right' });
+            dominoMatch.rightEnd = rOut;
+          } else {
+            var lOut = (a === L) ? b : a;
+            dominoMatch.chain.unshift({ 0: lOut, 1: L, _side: 'left' });
+            dominoMatch.leftEnd = lOut;
+          }
+        }
+
+        seat.hand.splice(tileIndex, 1);
+        dominoMatch.consecutivePasses = 0;
+        dominoMatch.lastPlaySeatIndex = seatIdx;
+
+        // Kalkil bèl jwèt (doub, jwe pyès, fè pwochen jwè pase)
+        seat.tilesPlayed = (seat.tilesPlayed || 0) + 1;
+        seat.niceMoves = (seat.niceMoves || 0) + 1 + (a === b ? 1.2 : 0);
+
+        var nextIdx = (seatIdx + 1) % dominoMatch.seats.length;
+        var nextSeat = dominoMatch.seats[nextIdx];
+        if (nextSeat && nextSeat.hand && dominoMatch.leftEnd !== null) {
+          var nextCanPlay = false;
+          for (var h = 0; h < nextSeat.hand.length; h++) {
+            if (canPlayTile(nextSeat.hand[h])) {
+              nextCanPlay = true;
+              break;
+            }
+          }
+          if (!nextCanPlay) {
+            seat.passesCaused = (seat.passesCaused || 0) + 1;
+            seat.niceMoves += 1.5;
+          }
+        }
+
+        sfxPlace();
+
+        if (seat.hand.length === 0) {
+          concludeMatch(seat.isHuman ? 'player' : 'opponent', seat.name);
+          return true;
+        }
+        return true;
+      }
+
+      function hasAnyPlayableInHand(hand) {
+        if (!hand) return false;
+        for (var i = 0; i < hand.length; i++) {
+          if (canPlayTile(hand[i])) return true;
+        }
+        return false;
+      }
+
+      function stepToNextSeat() {
+        if (!dominoMatch || dominoMatch.finished) return;
+        var n = dominoMatch.seats.length;
+        var next = (dominoMatch.turnIndex + 1) % n;
+        var guard = 0;
+        while (!dominoMatch.seats[next].active && guard < n) {
+          next = (next + 1) % n;
+          guard++;
+        }
+        dominoMatch.turnIndex = next;
+        runTurnLoop();
+      }
+
+      function runTurnLoop() {
+        clearAllDominoTimers();
+        if (!dominoMatch || dominoMatch.finished) return;
+        var seat = dominoMatch.seats[dominoMatch.turnIndex];
+        if (!seat) return;
+
+        renderBoardNow();
+
+        if (seat.isHuman) {
+          humanTurnStartedAt = Date.now();
+          setPlayerControlsEnabled(true);
+          turnSecondsLeft = 10;
+          updateTimerBadge();
+          turnTimerInterval = setInterval(function() {
+            if (!dominoMatch || dominoMatch.finished) {
+              clearAllDominoTimers();
+              return;
+            }
+            turnSecondsLeft -= 1;
+            updateTimerBadge();
+            if (turnSecondsLeft <= 0) {
+              clearAllDominoTimers();
+              // Jwe otomatikman yon pyès valab si genyen, oswa rale / pase
+              var played = false;
+              for (var i = 0; i < seat.hand.length; i++) {
+                if (canPlayTile(seat.hand[i])) {
+                  played = placeTileOnBoard(0, i, 'right');
+                  break;
+                }
+              }
+              if (!played) {
+                window.drawOrPassTurn();
+              } else if (dominoMatch && !dominoMatch.finished) {
+                stepToNextSeat();
+              }
+            }
+          }, 1000);
+        } else {
+          setPlayerControlsEnabled(false);
+          turnTimeout = setTimeout(function() {
+            if (!dominoMatch || dominoMatch.finished) return;
+            var botIdx = dominoMatch.turnIndex;
+            var bot = dominoMatch.seats[botIdx];
+            var moveIdx = -1;
+            for (var k = 0; k < bot.hand.length; k++) {
+              if (canPlayTile(bot.hand[k])) {
+                moveIdx = k;
+                break;
+              }
+            }
+            if (moveIdx !== -1) {
+              var ok = placeTileOnBoard(botIdx, moveIdx, 'right');
+              if (ok && dominoMatch && !dominoMatch.finished) {
+                stepToNextSeat();
+              }
+            } else if (dominoMatch.totalPlayers === 2 && dominoMatch.deck.length > 0) {
+              var drawnBot = dominoMatch.deck.shift();
+              bot.hand.push(drawnBot);
+              dominoMatch.consecutivePasses = 0;
+              runTurnLoop();
+            } else {
+              dominoMatch.consecutivePasses += 1;
+              if (!checkAndResolveBlockedDomino()) {
+                stepToNextSeat();
+              }
+            }
+          }, 1800);
+        }
+      }
+
+      window.playTileOnSide = function(index, side) {
+        if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) {
+          sfxError();
+          return;
+        }
+        var ok = placeTileOnBoard(0, index, side);
+        if (!ok) {
+          sfxError();
+          renderBoardNow();
+          return;
+        }
+        if (dominoMatch && !dominoMatch.finished) {
+          stepToNextSeat();
+        }
+      };
+
+      window.drawOrPassTurn = function() {
+        if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+        clearAllDominoTimers();
+        var seat = dominoMatch.seats[0];
+
+        if (dominoMatch.totalPlayers === 2) {
+          if (hasAnyPlayableInHand(seat.hand)) {
+            sfxError();
+            runTurnLoop();
+            return;
+          }
+          if (dominoMatch.deck.length > 0) {
+            var drawn = dominoMatch.deck.shift();
+            seat.hand.push(drawn);
+            dominoMatch.consecutivePasses = 0;
+            sfxTouch();
+            if (canPlayTile(drawn)) {
+              runTurnLoop();
+            } else {
+              runTurnLoop();
+            }
+            return;
+          }
+        } else if (dominoMatch.deck.length > 0) {
+          seat.hand.push(dominoMatch.deck.shift());
+          dominoMatch.consecutivePasses = 0;
+          sfxTouch();
+          runTurnLoop();
+          return;
+        }
+
+        dominoMatch.consecutivePasses += 1;
+        triggerHumanPassWithMessageIfAfter3s();
+        if (!checkAndResolveBlockedDomino()) {
+          stepToNextSeat();
+        }
+      };
+
+      // Drag & Drop ak retou nan men jwè a san bloke
+      window.beginTileDrag = function(tileIndex, tile, sourceEl, clientX, clientY) {
+        sfxTouch();
+        var ghost = document.createElement('div');
+        ghost.className = 'real-domino hand-tile dragging-tile';
+        ghost.appendChild(buildPipHalf(tile[0]));
+        var divLine = document.createElement('div');
+        divLine.className = 'domino-divider-h';
+        ghost.appendChild(divLine);
+        ghost.appendChild(buildPipHalf(tile[1]));
+        ghost.style.left = (clientX - 21) + 'px';
+        ghost.style.top = (clientY - 39) + 'px';
+        document.body.appendChild(ghost);
+
+        dragState = {
+          tileIndex: tileIndex,
+          tile: tile,
+          sourceEl: sourceEl,
+          ghost: ghost,
+          startX: clientX,
+          startY: clientY,
+          moved: false,
+          x: clientX,
+          y: clientY
+        };
+        renderBoardNow();
+      };
+
+      window.addEventListener('pointerup', function(ev) {
+        if (!dragState) return;
+        var st = dragState;
+        dragState = null;
+        if (st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+
+        if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) {
+          renderBoardNow();
+          return;
+        }
+
+        // Si jwè a lage l sou zòn men l oswa deyò tab la -> retounen nan pil/men l san erè
+        var handBox = document.getElementById('domino-hand');
+        var handRect = handBox ? handBox.getBoundingClientRect() : null;
+        var overHand = handRect &&
+          ev.clientX >= handRect.left - 14 &&
+          ev.clientX <= handRect.right + 14 &&
+          ev.clientY >= handRect.top - 18 &&
+          ev.clientY <= handRect.bottom + 14;
+
+        var canvas = document.getElementById('domino-canvas');
+        var rect = canvas ? canvas.getBoundingClientRect() : null;
+        var insideCanvas = rect &&
+          ev.clientX >= rect.left &&
+          ev.clientX <= rect.right &&
+          ev.clientY >= rect.top &&
+          ev.clientY <= rect.bottom;
+
+        if (overHand || !insideCanvas) {
+          renderBoardNow();
+          return;
+        }
+
+        if (!canPlayTile(st.tile)) {
+          sfxError();
+          renderBoardNow();
+          return;
+        }
+
+        var px = ev.clientX - rect.left;
+        var py = ev.clientY - rect.top;
+        var distL = lastDropTargets.left ? Math.hypot(px - lastDropTargets.left.x, py - lastDropTargets.left.y) : Infinity;
+        var distR = lastDropTargets.right ? Math.hypot(px - lastDropTargets.right.x, py - lastDropTargets.right.y) : Infinity;
+        var side = (st.moved && distL < distR) ? 'left' : 'right';
+
+        window.playTileOnSide(st.tileIndex, side);
+      }, true);
+
+      function drawRoundTile(ctx, x, y, w, h, v1, v2, vertical) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.fillRect(x + 1.5, y + 2.5, w, h);
+
+        var grad = ctx.createLinearGradient(x, y, x + w, y + h);
+        grad.addColorStop(0, '#fffdf8');
+        grad.addColorStop(1, '#e6dfd0');
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = '#9c8f78';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.5;
+        if (!vertical) {
+          var mx = x + w / 2;
+          ctx.beginPath();
+          ctx.moveTo(mx, y + 3);
+          ctx.lineTo(mx, y + h - 3);
+          ctx.stroke();
+          drawCanvasPips(ctx, x + w * 0.25, y + h * 0.5, Math.min(w * 0.42, h * 0.82), v1);
+          drawCanvasPips(ctx, x + w * 0.75, y + h * 0.5, Math.min(w * 0.42, h * 0.82), v2);
+        } else {
+          var my = y + h / 2;
+          ctx.beginPath();
+          ctx.moveTo(x + 3, my);
+          ctx.lineTo(x + w - 3, my);
+          ctx.stroke();
+          drawCanvasPips(ctx, x + w * 0.5, y + h * 0.25, Math.min(w * 0.82, h * 0.42), v1);
+          drawCanvasPips(ctx, x + w * 0.5, y + h * 0.75, Math.min(w * 0.82, h * 0.42), v2);
+        }
+        ctx.restore();
+      }
+
+      // Tras chèn pwòp: pa gen flote ni jwenti kase
+      window.renderDominoChainCanvas = function() {
+        var canvas = document.getElementById('domino-canvas');
+        if (!canvas || !dominoMatch) return;
+        var stage = canvas.parentElement;
+        var cssW = stage.clientWidth || 240;
+        var cssH = stage.clientHeight || 230;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = cssW * dpr;
+        canvas.height = cssH * dpr;
+
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        var endsEl = document.getElementById('domino-ends-badge');
+        if (endsEl && !dominoMatch.finished) {
+          var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
+          var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
+          endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + dominoMatch.deck.length;
+        }
+
+        var chain = dominoMatch.chain || [];
+        if (chain.length === 0) {
+          lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
+          lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
+          return;
+        }
+
+        var centerIdx = 0;
+        for (var c = 0; c < chain.length; c++) {
+          if (chain[c]._side === 'center') {
+            centerIdx = c;
+            break;
+          }
+        }
+
+        var uLong = 44;
+        var uShort = 22;
+        var maxPerRow = (cssW < 250) ? 3 : 4;
+        var rowStepY = uLong + 14;
+        var items = [];
+
+        function pushTile(x, y, w, h, a, b, vert) {
+          items.push({ x: x, y: y, w: w, h: h, a: a, b: b, vert: vert });
+        }
+
+        var ct = chain[centerIdx];
+        var cDbl = (ct[0] === ct[1]);
+        var cw = cDbl ? uShort : uLong;
+        var ch = cDbl ? uLong : uShort;
+        pushTile(-cw / 2, -ch / 2, cw, ch, ct[0], ct[1], cDbl);
+
+        // Branch adwat
+        var rx = cw / 2;
+        var ry = 0;
+        var rDir = 1;
+        var rCount = 1;
+        for (var r = centerIdx + 1; r < chain.length; r++) {
+          var rt = chain[r];
+          var rDbl = (rt[0] === rt[1]);
+          if (rCount >= maxPerRow) {
+            var turnX = (rDir > 0) ? (rx - uShort) : rx;
+            pushTile(turnX, ry - uShort / 2, uShort, uLong, rt[0], rt[1], true);
+            ry += rowStepY;
+            rDir = -rDir;
+            rx = (rDir < 0) ? (turnX + uShort) : turnX;
+            rCount = 1;
+            continue;
+          }
+          var tw = rDbl ? uShort : uLong;
+          var th = rDbl ? uLong : uShort;
+          var px = (rDir > 0) ? rx : (rx - tw);
+          var leftPip = (rDir > 0) ? rt[0] : rt[1];
+          var rightPip = (rDir > 0) ? rt[1] : rt[0];
+          pushTile(px, ry - th / 2, tw, th, leftPip, rightPip, rDbl);
+          rx = (rDir > 0) ? (px + tw) : px;
+          rCount++;
+        }
+
+        // Branch agòch
+        var lx = -cw / 2;
+        var ly = 0;
+        var lDir = -1;
+        var lCount = 1;
+        for (var l = centerIdx - 1; l >= 0; l--) {
+          var lt = chain[l];
+          var lDbl = (lt[0] === lt[1]);
+          if (lCount >= maxPerRow) {
+            var lTurnX = (lDir < 0) ? lx : (lx - uShort);
+            pushTile(lTurnX, ly - uShort / 2, uShort, uLong, lt[0], lt[1], true);
+            ly -= rowStepY;
+            lDir = -lDir;
+            lx = (lDir > 0) ? (lTurnX + uShort) : lTurnX;
+            lCount = 1;
+            continue;
+          }
+          var ltw = lDbl ? uShort : uLong;
+          var lth = lDbl ? uLong : uShort;
+          var lpx = (lDir < 0) ? (lx - ltw) : lx;
+          var lLeftPip = (lDir < 0) ? lt[0] : lt[1];
+          var lRightPip = (lDir < 0) ? lt[1] : lt[0];
+          pushTile(lpx, ly - lth / 2, ltw, lth, lLeftPip, lRightPip, lDbl);
+          lx = (lDir < 0) ? lpx : (lpx + ltw);
+          lCount++;
+        }
+
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          if (it.x < minX) minX = it.x;
+          if (it.x + it.w > maxX) maxX = it.x + it.w;
+          if (it.y < minY) minY = it.y;
+          if (it.y + it.h > maxY) maxY = it.y + it.h;
+        }
+
+        var spanW = Math.max(1, maxX - minX);
+        var spanH = Math.max(1, maxY - minY);
+        var scale = Math.min(1.0, (cssW - 14) / spanW, (cssH - 14) / spanH);
+        var midX = (minX + maxX) / 2;
+        var midY = (minY + maxY) / 2;
+        var cxDraw = cssW / 2 + panOffsetX;
+        var cyDraw = cssH / 2;
+
+        lastDropTargets.left = { x: cxDraw + (lx - midX) * scale, y: cyDraw + (ly - midY) * scale };
+        lastDropTargets.right = { x: cxDraw + (rx - midX) * scale, y: cyDraw + (ry - midY) * scale };
+
+        ctx.save();
+        ctx.translate(cxDraw, cyDraw);
+        ctx.scale(scale, scale);
+        ctx.translate(-midX, -midY);
+
+        for (var k = 0; k < items.length; k++) {
+          var q = items[k];
+          drawRoundTile(ctx, q.x, q.y, q.w, q.h, q.a, q.b, q.vert);
+        }
+
+        if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0 && canPlayTile(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lx, ly, 9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(rx, ry, 9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fill();
+        }
+
+        ctx.restore();
+      };
+
+      function renderBoardNow() {
+        if (!dominoMatch) return;
+        var curSeat = dominoMatch.seats[dominoMatch.turnIndex];
+        document.getElementById('domino-pot-display').textContent = dominoMatch.practice ? '0 JB' : fmtJB(dominoMatch.pot);
+        updateTimerBadge();
+
+        var topSeat = null, leftSeat = null, rightSeat = null;
+        var bottomSeat = dominoMatch.seats[0];
+        for (var s = 0; s < dominoMatch.seats.length; s++) {
+          if (dominoMatch.seats[s].id === 'top') topSeat = dominoMatch.seats[s];
+          if (dominoMatch.seats[s].id === 'left') leftSeat = dominoMatch.seats[s];
+          if (dominoMatch.seats[s].id === 'right') rightSeat = dominoMatch.seats[s];
+        }
+
+        var zTop = document.getElementById('seat-zone-top');
+        if (topSeat) {
+          zTop.style.display = 'flex';
+          document.getElementById('seat-btn-top').className = 'seat-tap-btn' + ((curSeat && curSeat.id === 'top' && !dominoMatch.finished) ? ' active-turn' : '');
+          fillAvatarContainer(document.getElementById('avatar-top'), topSeat.name, topSeat.avatarDataUrl);
+          document.getElementById('name-top').textContent = topSeat.name;
+          document.getElementById('count-top').textContent = topSeat.hand.length;
+          renderBacksInto('backs-top', topSeat.hand.length, 'v');
+        } else {
+          zTop.style.display = 'none';
+        }
+
+        var zLeft = document.getElementById('seat-zone-left');
+        if (leftSeat) {
+          zLeft.style.display = 'flex';
+          document.getElementById('seat-btn-left').className = 'seat-tap-btn vertical-badge' + ((curSeat && curSeat.id === 'left' && !dominoMatch.finished) ? ' active-turn' : '');
+          fillAvatarContainer(document.getElementById('avatar-left'), leftSeat.name, leftSeat.avatarDataUrl);
+          document.getElementById('count-left').textContent = leftSeat.hand.length;
+          renderBacksInto('backs-left', leftSeat.hand.length, 'h');
+        } else {
+          zLeft.style.display = 'none';
+        }
+
+        var zRight = document.getElementById('seat-zone-right');
+        if (rightSeat) {
+          zRight.style.display = 'flex';
+          document.getElementById('seat-btn-right').className = 'seat-tap-btn vertical-badge' + ((curSeat && curSeat.id === 'right' && !dominoMatch.finished) ? ' active-turn' : '');
+          fillAvatarContainer(document.getElementById('avatar-right'), rightSeat.name, rightSeat.avatarDataUrl);
+          document.getElementById('count-right').textContent = rightSeat.hand.length;
+          renderBacksInto('backs-right', rightSeat.hand.length, 'h');
+        } else {
+          zRight.style.display = 'none';
+        }
+
+        document.getElementById('seat-btn-bottom').className = 'seat-tap-btn' + ((curSeat && curSeat.id === 'bottom' && !dominoMatch.finished) ? ' active-turn' : '');
+        fillAvatarContainer(document.getElementById('avatar-bottom'), bottomSeat.name, bottomSeat.avatarDataUrl);
+        document.getElementById('name-bottom').textContent = bottomSeat.name;
+
+        // Pil do anlè si se 2 jwè
+        var oldDeck = document.getElementById('jb-2p-deck');
+        if (oldDeck && oldDeck.parentNode) oldDeck.parentNode.removeChild(oldDeck);
+        if (dominoMatch.totalPlayers === 2 && zTop) {
+          var dBox = document.createElement('div');
+          dBox.id = 'jb-2p-deck';
+          dBox.style.display = 'flex';
+          dBox.style.gap = '3px';
+          dBox.style.marginTop = '3px';
+          dBox.style.flexWrap = 'wrap';
+          dBox.style.justifyContent = 'center';
+          var showN = Math.min(dominoMatch.deck.length, 10);
+          for (var d = 0; d < showN; d++) {
+            var bSp = document.createElement('span');
+            bSp.className = 'd-back-v';
+            dBox.appendChild(bSp);
+          }
+          zTop.appendChild(dBox);
+        }
+
+        window.renderDominoChainCanvas();
+
+        var handEl = document.getElementById('domino-hand');
+        handEl.innerHTML = '';
+        for (var h = 0; h < bottomSeat.hand.length; h++) {
+          handEl.appendChild(createHandTileElement(bottomSeat.hand[h], h));
+        }
+
+        if (dominoMatch.finished) {
+          showRevealedHandsAndScores();
+        }
+      }
+
+      window.renderDominoBoard = renderBoardNow;
+
+      function showRevealedHandsAndScores() {
+        var scoreParts = [];
+        for (var s = 0; s < dominoMatch.seats.length; s++) {
+          var st = dominoMatch.seats[s];
+          var pts = sumHandPoints(st.hand || []);
+          scoreParts.push(st.name + ': ' + pts + 'pt');
+
+          var backsId = (st.id === 'top') ? 'backs-top' : (st.id === 'left' ? 'backs-left' : (st.id === 'right' ? 'backs-right' : null));
+          if (backsId) {
+            var box = document.getElementById(backsId);
+            if (box) {
+              box.innerHTML = '';
+              for (var h = 0; h < st.hand.length; h++) {
+                var t = st.hand[h];
+                var chip = document.createElement('span');
+                chip.style.background = '#fffdf8';
+                chip.style.color = '#0f172a';
+                chip.style.borderRadius = '3px';
+                chip.style.padding = '1px 3px';
+                chip.style.fontSize = '0.66rem';
+                chip.style.fontWeight = '800';
+                chip.textContent = t[0] + '|' + t[1];
+                box.appendChild(chip);
+              }
+            }
+          }
+        }
+        var endsBadge = document.getElementById('domino-ends-badge');
+        if (endsBadge && scoreParts.length) {
+          endsBadge.textContent = scoreParts.join(' • ');
+        }
+      }
+
+      function buildAndShowCenterModal(winnerType, winnerName) {
+        var modal = document.getElementById('jb-match-summary-modal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'jb-match-summary-modal';
+          modal.className = 'modal-backdrop';
+          modal.style.zIndex = '980';
+          modal.innerHTML =
+            '<div class="modal-card" style="max-width: 430px; margin: 7% auto; max-height: 86vh; overflow-y: auto;">' +
+              '<h3 id="jb-modal-congrats-title" style="color: #4ade80; text-align: center; font-size: 1.2rem; margin-bottom: 4px;"></h3>' +
+              '<p id="jb-modal-pot-line" style="text-align: center; color: #fde047; font-weight: 800; margin-bottom: 12px;"></p>' +
+              '<div id="jb-modal-leaderboard-list" class="clean-list" style="margin-bottom: 14px;"></div>' +
+              '<div class="btn-row" style="justify-content: center;">' +
+                '<button type="button" class="btn-success" onclick="closeCenterSummaryAndReplay()">Rejwe</button>' +
+                '<button type="button" class="btn-ghost" onclick="closeCenterSummaryAndBack()">←</button>' +
+              '</div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var grossPot = dominoMatch.practice ? 0 : (dominoMatch.pot || 0);
+        var fee = dominoMatch.practice ? 0 : Math.round(grossPot * 0.10);
+        var payout = dominoMatch.practice ? 0 : (grossPot - fee);
+
+        document.getElementById('jb-modal-congrats-title').textContent = 'Felisitasyon! ' + winnerName + ' genyen!';
+        document.getElementById('jb-modal-pot-line').textContent = 'Revni pati a: ' + fmtJB(payout);
+
+        var rows = [];
+        var wLow = (winnerName || '').toLowerCase();
+        for (var i = 0; i < dominoMatch.seats.length; i++) {
+          var st = dominoMatch.seats[i];
+          var leftPts = sumHandPoints(st.hand || []);
+          var isWin = (dominoMatch.teamMode === '2v2')
+            ? ((winnerType === 'player') ? (st.team === 'A') : (st.team !== 'A'))
+            : (((st.name || '').toLowerCase() === wLow) || (winnerType === 'player' && st.isHuman));
+
+          var scoreVal = 6.2 + ((st.niceMoves || 0) * 0.55) + ((st.passesCaused || 0) * 0.7) + (isWin ? 1.2 : 0) - (leftPts * 0.04);
+          var rating = Math.max(4.5, Math.min(9.9, Number(scoreVal.toFixed(1))));
+          var earned = (!dominoMatch.practice && isWin)
+            ? ((dominoMatch.teamMode === '2v2') ? Math.round(payout / 2) : payout)
+            : 0;
+
+          rows.push({
+            name: st.name,
+            avatarDataUrl: st.avatarDataUrl || '',
+            isWinner: isWin,
+            earnedJB: earned,
+            rating: rating,
+            passesCaused: st.passesCaused || 0,
+            leftPts: leftPts
+          });
+        }
+
+        rows.sort(function(a, b) {
+          if (a.isWinner !== b.isWinner) return a.isWinner ? -1 : 1;
+          if (b.rating !== a.rating) return b.rating - a.rating;
+          return a.leftPts - b.leftPts;
+        });
+
+        var bestIdx = 0;
+        for (var m = 1; m < rows.length; m++) {
+          if (rows[m].rating > rows[bestIdx].rating) bestIdx = m;
+        }
+        if (rows[bestIdx]) rows[bestIdx].isMvp = true;
+
+        var listEl = document.getElementById('jb-modal-leaderboard-list');
+        listEl.innerHTML = '';
+
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var li = document.createElement('li');
+          li.className = 'row-between';
+
+          var left = document.createElement('div');
+          left.className = 'btn-row';
+
+          var rank = document.createElement('strong');
+          rank.style.color = '#94a3b8';
+          rank.textContent = '#' + (r + 1);
+
+          var av = document.createElement('span');
+          av.className = 'avatar-circle';
+          fillAvatarContainer(av, row.name, row.avatarDataUrl);
+
+          var info = document.createElement('div');
+          var nm = document.createElement('div');
+          nm.style.fontWeight = '700';
+          nm.textContent = row.name + (row.isWinner ? ' • Ganyan' : '');
+
+          var sub = document.createElement('div');
+          sub.style.fontSize = '0.78rem';
+          sub.style.color = '#fde047';
+          sub.textContent = row.rating.toFixed(1) + ' VIP' + (row.isMvp ? ' • Meyè Jwè' : '') + ' • Pas/Blok: ' + row.passesCaused;
+
+          info.appendChild(nm);
+          info.appendChild(sub);
+          left.appendChild(rank);
+          left.appendChild(av);
+          left.appendChild(info);
+
+          var right = document.createElement('div');
+          right.style.fontWeight = '800';
+          right.style.color = row.earnedJB > 0 ? '#4ade80' : '#cbd5e1';
+          right.textContent = (row.earnedJB > 0 ? '+' : '') + fmtJB(row.earnedJB);
+
+          li.appendChild(left);
+          li.appendChild(right);
+          listEl.appendChild(li);
+        }
+
+        modal.style.display = 'block';
+      }
+
+      function concludeMatch(winnerType, winnerDisplayName) {
+        if (!dominoMatch || dominoMatch.finished) return;
+        clearAllDominoTimers();
+        stopBgMusic();
+        setPlayerControlsEnabled(false);
+        dominoMatch.finished = true;
+        sfxWin();
+
+        if (!dominoMatch.practice) {
+          var grossPot = dominoMatch.pot || 0;
+          var fee = Math.round(grossPot * 0.10);
+          var winnerPayout = grossPot - fee;
+          adminRevenue.gameFees = (adminRevenue.gameFees || 0) + fee;
+          saveAdminRevenue();
+
+          if (winnerType === 'player') {
+            var user = getCurrentUser();
+            if (user) {
+              user.balance = (user.balance || 0) + winnerPayout;
+              setCurrentUser(user);
+              refreshAuthState(false);
+            }
+            addHistory('Genyen Domino • Miz ' + fmtJB(dominoMatch.stake) + ' (+' + fmtJB(winnerPayout) + ')');
+          } else {
+            addHistory('Pèdi Domino • Miz ' + fmtJB(dominoMatch.stake) + ' (' + winnerDisplayName + ')');
+          }
+        } else {
+          addHistory('Antrenman Domino • ' + winnerDisplayName + ' genyen');
+        }
+
+        var bottomBanner = document.getElementById('domino-winner-panel');
+        if (bottomBanner) bottomBanner.style.display = 'none';
+        document.getElementById('domino-draw-btn').style.display = 'none';
+
+        renderBoardNow();
+
+        if (endSummaryTimer) clearTimeout(endSummaryTimer);
+        if (endCountInterval) clearInterval(endCountInterval);
+
+        var sec = 5;
+        var tBadge = document.getElementById('domino-timer-badge');
+        if (tBadge) tBadge.textContent = sec + 's';
+        endCountInterval = setInterval(function() {
+          sec -= 1;
+          if (tBadge) tBadge.textContent = Math.max(0, sec) + 's';
+          if (sec <= 0) clearInterval(endCountInterval);
+        }, 1000);
+
+        endSummaryTimer = setTimeout(function() {
+          clearInterval(endCountInterval);
+          if (dominoMatch && dominoMatch.finished) {
+            buildAndShowCenterModal(winnerType, winnerDisplayName);
+          }
+        }, 5000);
+      }
+
+      window.finishDominoWithWinner = concludeMatch;
+
+      window.startDominoMatch = function() {
+        var user = getCurrentUser();
+        if (!user) return;
+        if (endSummaryTimer) { clearTimeout(endSummaryTimer); endSummaryTimer = null; }
+        if (endCountInterval) { clearInterval(endCountInterval); endCountInterval = null; }
+        var sumModal = document.getElementById('jb-match-summary-modal');
+        if (sumModal) sumModal.style.display = 'none';
+
+        var fmtVal = document.getElementById('domino-player-count').value;
+        var totalPlayers = (fmtVal === '2') ? 2 : 4;
+        var teamMode = (fmtVal === '4_2v2') ? '2v2' : (fmtVal === '4_1v4' ? '1v4' : '1v1');
+        var stake = isPracticeMode ? 0 : Number(document.getElementById('domino-stake-input').value);
+
+        if (!isPracticeMode) {
+          if (!stake || stake < 10) return;
+          var bal = user.balance || 0;
+          if (bal < stake) return;
+          user.balance = bal - stake;
+          setCurrentUser(user);
+          refreshAuthState(false);
+        }
+
+        if (matchedLineup.length === 0) searchOnlinePlayers();
+        var oppNames = matchedLineup.slice(0, totalPlayers - 1);
+        var defaults = ['#1', '#2', '#3'];
+        while (oppNames.length < totalPlayers - 1) {
+          oppNames.push(defaults[oppNames.length] || ('#' + (oppNames.length + 1)));
+        }
+
+        var deck = createUniqueDominoSet();
+        var myNick = user.nickname || user.name || 'JB';
+        var myPhoto = user.avatarDataUrl || '';
+
+        var seats = [{
+          id: 'bottom',
+          posLabel: 'Anba',
+          name: myNick,
+          avatarDataUrl: myPhoto,
+          isHuman: true,
+          team: 'A',
+          hand: deck.splice(0, 7),
+          active: true,
+          niceMoves: 0,
+          passesCaused: 0,
+          tilesPlayed: 0
+        }];
+
+        function makeBot(id, posLabel, oppName, team) {
+          var acc = findAccountByNameOrNick(oppName);
+          return {
+            id: id,
+            posLabel: posLabel,
+            name: oppName,
+            avatarDataUrl: acc ? (acc.avatarDataUrl || '') : '',
+            isHuman: false,
+            team: team,
+            hand: deck.splice(0, 7),
+            active: true,
+            niceMoves: 0,
+            passesCaused: 0,
+            tilesPlayed: 0
+          };
+        }
+
+        if (totalPlayers === 2) {
+          seats.push(makeBot('top', 'Anfas', oppNames[0], 'B'));
+        } else {
+          seats.push(makeBot('right', 'Adwat', oppNames[0], 'B'));
+          seats.push(makeBot('top', 'Anfas', oppNames[1], teamMode === '2v2' ? 'A' : 'C'));
+          seats.push(makeBot('left', 'Agòch', oppNames[2], 'B'));
+        }
+
+        var starter = 0;
+        var hasD6 = false;
+        for (var s = 0; s < seats.length; s++) {
+          for (var t = 0; t < seats[s].hand.length; t++) {
+            if (seats[s].hand[t][0] === 6 && seats[s].hand[t][1] === 6) {
+              starter = s;
+              hasD6 = true;
+              break;
+            }
+          }
+          if (hasD6) break;
+        }
+
+        panOffsetX = 0;
+        dominoMatch = {
+          mode: document.getElementById('domino-mode-label').textContent,
+          practice: isPracticeMode,
+          teamMode: teamMode,
+          totalPlayers: totalPlayers,
+          stake: stake,
+          pot: isPracticeMode ? 0 : (stake * totalPlayers),
+          leftEnd: null,
+          rightEnd: null,
+          chain: [],
+          deck: deck,
+          seats: seats,
+          turnIndex: starter,
+          lastPlaySeatIndex: starter,
+          consecutivePasses: 0,
+          finished: false
+        };
+
+        if (!isPracticeMode) {
+          addHistory('Match Domino • Miz ' + fmtJB(stake));
+        }
+
+        document.getElementById('kadino-box').style.display = 'none';
+        document.getElementById('domino-setup-box').style.display = 'none';
+        document.getElementById('domino-play-box').style.display = 'block';
+        document.getElementById('domino-winner-panel').style.display = 'none';
+        document.getElementById('domino-draw-btn').style.display = 'inline-block';
+
+        if (seats[starter] && seats[starter].isHuman) {
+          showSeatBubble('bottom', hasD6 ? 'Se tou w • Poze Doub 6!' : 'Se tou w!');
+        }
+
+        startBgMusic();
+        runTurnLoop();
+      };
+
+      var cnv = document.getElementById('domino-canvas');
+      if (cnv) {
+        cnv.addEventListener('pointerdown', function(ev) {
+          if (dragState) return;
+          panStartX = ev.clientX - panOffsetX;
+        });
+        window.addEventListener('pointermove', function(ev) {
+          if (panStartX === null || dragState) return;
+          panOffsetX = ev.clientX - panStartX;
+          window.renderDominoChainCanvas();
+        });
+        window.addEventListener('pointerup', function() {
+          panStartX = null;
+        });
+      }
+    })();
+
     refreshAuthState(true);
   </script>
 </body>
