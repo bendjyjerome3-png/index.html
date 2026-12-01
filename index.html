@@ -3,1089 +3,1300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JB-WORLD | Domino Pro</title>
+  <title>JB-WORLD | Platfòm Sosyal, Live &amp; Jwèt</title>
   <style>
     :root {
-      --bg-dark: #060e15;
-      --panel: #0e1e2b;
-      --panel-2: #162e40;
+      --bg-0: #060d14;
+      --bg-1: #0c1b28;
+      --bg-2: #13293c;
+      --bg-input: #07121c;
       --gold: #f5b700;
       --gold-2: #eab308;
+      --gold-soft: rgba(245, 183, 0, 0.28);
       --emerald: #10b981;
       --cyan: #22d3ee;
+      --rose: #fb7185;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.11);
     }
 
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #132c40 0%, var(--bg-dark) 80%);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(245, 183, 0, 0.13), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.1), transparent 40%),
+        var(--bg-0);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px;
-      gap: 12px;
     }
 
-    /* Paj Login / Kreye Kont */
+    /* ================= PAJ AKÈY / KONEKTE / KREYE KONT ================= */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
     .auth-card {
       width: 100%;
-      max-width: 400px;
-      margin-top: 28px;
-      background: linear-gradient(180deg, #12283a 0%, #0a1722 100%);
-      border: 1px solid rgba(245, 183, 0, 0.35);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      max-width: 460px;
+      background: linear-gradient(180deg, rgba(16, 36, 54, 0.97), rgba(8, 19, 30, 0.99));
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .auth-top { text-align: center; }
+    .brand-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #060d14;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .auth-top h1 { margin: 0; font-size: 22px; }
+    .auth-top p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-2);
+      color: var(--gold);
+    }
+
+    .form-col { display: flex; flex-direction: column; gap: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .err-text { min-height: 18px; font-size: 12px; color: var(--rose); font-weight: 600; }
+
+    .btn-gold {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #060d14;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* ================= APLIKASYON PRENSIPAL ================= */
+    .app-shell { display: none; min-height: 100vh; flex-direction: column; }
+    .app-shell.active { display: flex; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 27, 40, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-left { display: flex; align-items: center; gap: 10px; }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-2);
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .top-brand { font-weight: 900; font-size: 15px; color: var(--gold); }
+    .top-page { font-size: 12px; color: var(--muted); }
+
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .bal-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .mini-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MENI TIWA 3 BA */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 45;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 270px;
+      max-width: 84vw;
+      background: #091520;
+      border-right: 1px solid var(--gold-soft);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .side-drawer.open { transform: translateX(0); }
+
+    .drawer-user {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .menu-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-item:hover { background: var(--bg-1); }
+    .menu-item.active {
+      background: rgba(245, 183, 0, 0.14);
+      border-color: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* KONTENI PAJ YO */
+    .main-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .auth-head { text-align: center; }
-    .auth-tag {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #060e15;
-      font-weight: 900;
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .auth-head h1 { margin: 0; font-size: 21px; }
-    .auth-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .page-section { display: none; flex-direction: column; gap: 14px; }
+    .page-section.active { display: flex; }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-dark);
-      padding: 4px;
-      border-radius: 10px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 8px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--panel-2);
-      color: var(--gold);
-    }
-
-    .input-box {
+    .card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 12px;
     }
 
-    .input-box label {
-      font-size: 12px;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
+    .card-title { margin: 0; font-size: 16px; color: var(--gold); }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
 
-    .input-box input {
+    .media-img {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: var(--bg-dark);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input-box input:focus { border-color: var(--gold); }
-
-    .err-msg {
-      color: #fca5a5;
-      font-size: 12px;
-      min-height: 16px;
-    }
-
-    /* Jwèt la */
-    .game-wrap {
-      width: 100%;
-      max-width: 780px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .game-wrap.active { display: flex; }
-
-    .topbar {
-      background: rgba(14, 30, 43, 0.95);
-      border: 1px solid rgba(245, 183, 0, 0.3);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .player-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #060e15;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-    }
-
-    button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:hover { background: #1e3f57; }
-
-    button.gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #060e15;
-      border: none;
-    }
-
-    button.green {
-      background: var(--emerald);
-      color: #04140e;
-      border: none;
-    }
-
-    .hud {
-      background: rgba(14, 30, 43, 0.9);
+      max-height: 290px;
+      object-fit: cover;
       border-radius: 12px;
-      padding: 8px 14px;
+      border: 1px solid var(--line);
+    }
+
+    .action-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 13px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
     }
 
-    .ends-chip {
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 4px 10px;
+    .act-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--text);
       border-radius: 8px;
-      font-family: monospace;
-      font-weight: 800;
-    }
-
-    .table-stage {
-      position: relative;
-      width: 100%;
-      height: 330px;
-      border-radius: 18px;
-      border: 6px solid #3f2313;
-      box-shadow:
-        inset 0 0 55px rgba(0, 0, 0, 0.72),
-        0 16px 36px rgba(0, 0, 0, 0.6);
-      background: radial-gradient(circle at center, #147043 0%, #07331d 100%);
-      overflow: hidden;
-    }
-
-    #domino-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .side-box {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(6, 14, 21, 0.92);
-      border: 1px solid rgba(245, 183, 0, 0.45);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: none;
-      align-items: center;
-      gap: 6px;
+      padding: 6px 11px;
       font-size: 12px;
-      z-index: 6;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .side-box.open { display: flex; }
+    .act-btn.liked {
+      border-color: var(--rose);
+      color: #fda4af;
+      background: rgba(251, 113, 133, 0.14);
+    }
 
-    .toast {
-      position: absolute;
+    .comments-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .comment-row { font-size: 12px; color: #e2e8f0; }
+    .comment-row span { color: var(--gold); font-weight: 700; }
+
+    .comment-form { display: flex; gap: 6px; margin-top: 4px; }
+    .comment-form input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .live-stream-card {
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .voice-pill {
+      display: inline-block;
+      background: rgba(34, 211, 238, 0.18);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toast-note {
+      position: fixed;
+      bottom: 16px;
       left: 50%;
-      bottom: 10px;
       transform: translateX(-50%);
-      background: rgba(6, 14, 21, 0.88);
-      border: 1px solid rgba(245, 183, 0, 0.32);
+      background: #0f293d;
+      border: 1px solid var(--gold-soft);
       color: #fef08a;
-      padding: 5px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
+      font-weight: 700;
+      z-index: 80;
+      display: none;
     }
-
-    .rack {
-      background: rgba(14, 30, 43, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rack-tiles {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 9px;
-      min-height: 78px;
-    }
-
-    .bone {
-      width: 44px;
-      height: 76px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #e6edf3 100%);
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 4px 0 #94a3b8, 0 8px 14px rgba(0, 0, 0, 0.42);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 4px;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .bone:hover { transform: translateY(-5px); }
-    .bone.can {
-      border-color: var(--emerald);
-      box-shadow: 0 4px 0 #059669, 0 0 12px rgba(16, 185, 129, 0.45);
-    }
-
-    .half-pips {
-      width: 100%;
-      height: 29px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      place-items: center;
-    }
-
-    .pip-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0f172a;
-    }
-
-    .pip-dot.red { background: #dc2626; }
-    .bone-mid { width: 82%; height: 2px; background: #64748b; }
+    .toast-note.show { display: block; }
   </style>
 </head>
 <body>
-  <!-- PAJ LOGIN / KREYE KONT -->
-  <section id="auth-view" class="auth-card">
-    <div class="auth-head">
-      <div class="auth-tag">JB-WORLD</div>
-      <h1>Domino Pro</h1>
-      <p>Kreye kont ou oswa konekte pou w antre jwe</p>
-    </div>
-
-    <div class="mode-switch">
-      <button id="mode-login" class="mode-btn active" type="button">Konekte</button>
-      <button id="mode-register" class="mode-btn" type="button">Kreye Kont</button>
-    </div>
-
-    <form id="auth-form" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="input-box">
-        <label for="login-user">Non itilizatè</label>
-        <input id="login-user" type="text" placeholder="Ex: bendjy" required autocomplete="username" />
+  <!-- ================= PAJ AKÈY: BYENVINI / KREYE KONT / KONEKTE ================= -->
+  <section id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-top">
+        <span class="brand-pill">JB-WORLD</span>
+        <h1>Byenvini sou JB-WORLD!</h1>
+        <p>Kreye kont ou oswa konekte ak imel ak kòd sekrè ou pou w antre sou platfòm nan.</p>
       </div>
 
-      <div class="input-box">
-        <label for="login-pass">Modpas</label>
-        <input id="login-pass" type="password" placeholder="Modpas ou" required autocomplete="current-password" />
+      <div class="auth-tabs">
+        <button id="tab-reg" class="auth-tab active" type="button">Kreye Kont</button>
+        <button id="tab-log" class="auth-tab" type="button">Konekte</button>
       </div>
 
-      <div id="auth-err" class="err-msg"></div>
-      <button id="auth-submit" class="gold" type="submit" style="padding:10px;font-size:14px;">Konekte</button>
-    </form>
+      <form id="form-reg" class="form-col">
+        <div class="field">
+          <label for="r-email">Imel</label>
+          <input id="r-email" type="email" placeholder="egzanp@imel.com" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-first">Non</label>
+            <input id="r-first" type="text" placeholder="Non w" required />
+          </div>
+          <div class="field">
+            <label for="r-last">Siyati</label>
+            <input id="r-last" type="text" placeholder="Siyati w" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-phone">Nimewo telefòn</label>
+            <input id="r-phone" type="tel" placeholder="+509 ..." required />
+          </div>
+          <div class="field">
+            <label for="r-country">Peyi</label>
+            <select id="r-country">
+              <option value="Ayiti">Ayiti</option>
+              <option value="Repiblik Dominikèn">Repiblik Dominikèn</option>
+              <option value="Etazini">Etazini</option>
+              <option value="Frans">Frans</option>
+              <option value="Kanada">Kanada</option>
+              <option value="Brezil">Brezil</option>
+              <option value="Lòt peyi">Lòt peyi</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-pass1">Kòd sekrè</label>
+            <input id="r-pass1" type="password" placeholder="Mete kòd sekrè" required />
+          </div>
+          <div class="field">
+            <label for="r-pass2">Konfime kòd sekrè</label>
+            <input id="r-pass2" type="password" placeholder="Mete l 2e fwa" required />
+          </div>
+        </div>
+        <div id="r-err" class="err-text"></div>
+        <button class="btn-gold" type="submit">Kreye Kont &amp; Konekte</button>
+      </form>
+
+      <form id="form-log" class="form-col" style="display:none;">
+        <div class="field">
+          <label for="l-email">Imel</label>
+          <input id="l-email" type="email" placeholder="egzanp@imel.com" required />
+        </div>
+        <div class="field">
+          <label for="l-pass">Kòd sekrè</label>
+          <input id="l-pass" type="password" placeholder="Kòd sekrè ou" required />
+        </div>
+        <div id="l-err" class="err-text"></div>
+        <button class="btn-gold" type="submit">Konekte</button>
+      </form>
+    </div>
   </section>
 
-  <!-- PAJ JWÈT DOMINO A -->
-  <main id="game-view" class="game-wrap">
+  <!-- ================= PLATFÒM JB-WORLD ================= -->
+  <div id="app-screen" class="app-shell">
     <header class="topbar">
-      <div class="player-badge">
-        <div class="avatar" id="ui-avatar">J</div>
+      <div class="top-left">
+        <button id="btn-menu" class="hamburger-btn" type="button" aria-label="Meni">☰</button>
         <div>
-          <div style="font-weight:800;font-size:14px;" id="ui-username">Jwè</div>
-          <div style="font-size:11px;color:#94a3b8;">JB-WORLD • Domino</div>
+          <div class="top-brand">JB-WORLD</div>
+          <div id="top-page-label" class="top-page">Bouk</div>
         </div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button id="btn-sound" type="button">🔊 Son: ON</button>
-        <button id="btn-draw" type="button">Pyòch / Pase</button>
-        <button id="btn-new" class="gold" type="button">Nouvo Match</button>
-        <button id="btn-logout" type="button">Dekonekte</button>
+      <div class="top-right">
+        <span id="top-balance" class="bal-chip">0 HTG</span>
+        <button id="btn-top-logout" class="mini-btn" type="button">Dekonekte</button>
       </div>
     </header>
 
-    <div class="hud">
-      <span class="ends-chip" id="domino-ends-badge">[-] • [-] • 0</span>
-      <span id="ui-score">Ou: 0 pt | Bot: 0 pt</span>
-      <span id="ui-turn" style="font-weight:700;color:#6ee7b7;">Tou pa w</span>
-    </div>
-
-    <div class="table-stage">
-      <canvas id="domino-canvas"></canvas>
-
-      <div id="side-box" class="side-box">
-        <span>Chwazi bò:</span>
-        <button id="pick-left" class="green" type="button">← Goch</button>
-        <button id="pick-right" class="gold" type="button">Dwat →</button>
-        <button id="pick-cancel" type="button">Anile</button>
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="side-drawer" class="side-drawer">
+      <div class="drawer-user">
+        <div id="d-name" style="font-weight:800;font-size:14px;">Manm</div>
+        <div id="d-meta" style="font-size:11px;color:#94a3b8;margin-top:2px;">Ayiti • Pa verifye</div>
       </div>
 
-      <div class="toast" id="ui-toast">Poze premye wòch domino a sou tab la</div>
-    </div>
+      <nav id="menu-list" class="menu-list">
+        <button class="menu-item active" data-page="bouk" type="button">🏠 Bouk</button>
+        <button class="menu-item" data-page="istorik" type="button">🕒 Istorik</button>
+        <button class="menu-item" data-page="rechaj" type="button">💳 Rechaj</button>
+        <button class="menu-item" data-page="retre" type="button">💸 Retre</button>
+        <button class="menu-item" data-page="games" type="button">🎮 Games</button>
+        <button class="menu-item" data-page="zanmi" type="button">👥 Zanmi</button>
+        <button class="menu-item" data-page="live" type="button">📡 Live</button>
+        <button class="menu-item" data-page="video" type="button">🎬 Video</button>
+        <button class="menu-item" data-page="foto" type="button">🖼️ Foto</button>
+        <button class="menu-item" data-page="mizik" type="button">🎵 Mizik</button>
+      </nav>
+    </aside>
 
-    <section class="rack">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;">
-        <span id="ui-hand-count">Men w (0 wòch)</span>
-        <span id="ui-bot-count">Bot gen 7 wòch</span>
-      </div>
-      <div id="ui-rack" class="rack-tiles"></div>
-    </section>
-  </main>
+    <main class="main-container">
+      <!-- 1. BOUK -->
+      <section id="page-bouk" class="page-section active">
+        <div class="card">
+          <h2 class="card-title">Bouk JB-WORLD</h2>
+          <p class="muted">Pataje yon nouvèl ak kominote a oswa entèaji ak pòs yo anba a.</p>
+          <form id="bouk-post-form" class="form-col">
+            <div class="field">
+              <textarea id="bouk-input" rows="2" placeholder="Kisa k ap pase nan bouk la?"></textarea>
+            </div>
+            <button class="btn-gold" type="submit">Pibliye nan Bouk</button>
+          </form>
+        </div>
+        <div id="bouk-feed" class="form-col"></div>
+      </section>
+
+      <!-- 2. ISTORIK -->
+      <section id="page-istorik" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Istorik Aktivite</h2>
+          <p class="muted">Tout rechaj, retrè, aksyon live, ak aktivite kont ou anrejistre isit la.</p>
+          <div id="history-list" class="form-col"></div>
+        </div>
+      </section>
+
+      <!-- 3. RECHAJ -->
+      <section id="page-rechaj" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Rechaj Balans</h2>
+          <p class="muted">Ajoute fon sou kont JB-WORLD ou an.</p>
+          <form id="rechaj-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="rec-amount">Montan (HTG)</label>
+                <input id="rec-amount" type="number" min="25" placeholder="Egz: 500" required />
+              </div>
+              <div class="field">
+                <label for="rec-method">Metòd</label>
+                <select id="rec-method">
+                  <option value="MonCash">MonCash</option>
+                  <option value="NatCash">NatCash</option>
+                  <option value="Kat / Lòt">Kat / Lòt</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-gold" type="submit">Konfime Rechaj</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. RETRE -->
+      <section id="page-retre" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Retre Balans</h2>
+          <p class="muted">Mande yon retrè sou balans ki disponib sou kont ou an.</p>
+          <form id="retre-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="ret-amount">Montan retrè (HTG)</label>
+                <input id="ret-amount" type="number" min="50" placeholder="Egz: 200" required />
+              </div>
+              <div class="field">
+                <label for="ret-dest">Nimewo / Kont destinasyon</label>
+                <input id="ret-dest" type="text" placeholder="Nimewo resepsyon" required />
+              </div>
+            </div>
+            <div id="ret-err" class="err-text"></div>
+            <button class="btn-gold" type="submit">Soumèt Demann Retre</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. GAMES -->
+      <section id="page-games" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Games JB-WORLD</h2>
+          <p class="muted">Baz seksyon jwèt la pare. Nou pral ajoute jwèt yo (tankou Domino ak lòt jwèt) sou baz sit la lè w di m sa w vle kòmanse.</p>
+          <div class="card" style="background:var(--bg-input);">
+            <div style="font-weight:800;font-size:14px;">Espas Jwèt Pare</div>
+            <p class="muted">Tout sistèm kont, meni, ak navigasyon an deja an plas pou resevwa jwèt yo pwòp.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ZANMI -->
+      <section id="page-zanmi" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Zanmi &amp; Envitasyon</h2>
+          <p class="muted">Envite zanmi vin jwenn ou sou JB-WORLD oswa jere lis zanmi w.</p>
+          <form id="invite-form" class="comment-form">
+            <input id="invite-input" type="text" placeholder="Non oswa imel zanmi pou envite..." required />
+            <button class="btn-gold" style="width:auto;" type="submit">Envite Zanmi</button>
+          </form>
+          <div id="friends-list" class="form-col"></div>
+        </div>
+      </section>
+
+      <!-- 7. LIVE (VIDEYO & VWA CHAT + KONDisyon PEYI / ABÒNE / VERIFIKASYON) -->
+      <section id="page-live" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Live Videyo &amp; Vwa Chat</h2>
+          <p class="muted">
+            Règ pase live: si kont ou nan <strong>Ayiti</strong> epi li <strong>verifye</strong>, ou ka pase live menm san 200 abòne. Si se <strong>lòt peyi</strong>, fòk ou gen omwen <strong>200 abòne</strong> ak kont verifye.
+          </p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="live-country">Peyi kont ou</label>
+              <select id="live-country">
+                <option value="Ayiti">Ayiti</option>
+                <option value="Lòt peyi">Lòt peyi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="live-subs">Kantite abòne ou genyen</label>
+              <input id="live-subs" type="number" min="0" value="0" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+              <input id="live-verified" type="checkbox" /> Kont mwen verifye
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-go-video-live" class="act-btn" type="button">🎥 Pase Live Videyo</button>
+              <button id="btn-go-voice-live" class="act-btn" type="button">🎙️ Pase Vwa Chat Live</button>
+            </div>
+          </div>
+          <div id="live-eligibility-msg" class="muted" style="color:#fef08a;"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="font-size:14px;">Moun k ap fè Live Kounye a (Videyo &amp; Vwa Chat)</h3>
+          <div id="live-streams-list" class="form-col"></div>
+        </div>
+      </section>
+
+      <!-- 8. VIDEO -->
+      <section id="page-video" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Video</h2>
+          <p class="muted">Gade videyo yo, bay like, pataje, oswa kite kòmantè.</p>
+          <div id="video-feed" class="form-col"></div>
+        </div>
+      </section>
+
+      <!-- 9. FOTO -->
+      <section id="page-foto" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Foto &amp; Imaj</h2>
+          <p class="muted">Chwazi yon foto/imaj sou aparèy ou oswa pibliye youn nan galri a, epi itilize Like, Pataj, ak Kòmantè.</p>
+          <form id="photo-upload-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="photo-file">Chwazi imaj / foto</label>
+                <input id="photo-file" type="file" accept="image/*" />
+              </div>
+              <div class="field">
+                <label for="photo-caption">Tit / Deskripsyon</label>
+                <input id="photo-caption" type="text" placeholder="Ekri yon ti mo sou foto a..." />
+              </div>
+            </div>
+            <button class="btn-gold" type="submit">Pibliye Foto</button>
+          </form>
+        </div>
+        <div id="photo-feed" class="form-col"></div>
+      </section>
+
+      <!-- 10. MIZIK -->
+      <section id="page-mizik" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Mizik</h2>
+          <p class="muted">Koute mòso mizik yo, like, pataje, epi komante.</p>
+          <div id="music-feed" class="form-col"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-note" class="toast-note"></div>
 
   <script>
     (function() {
-      var USERS_KEY = 'jbw_accounts_v1';
-      var SESSION_KEY = 'jbw_active_user_v1';
+      var USERS_KEY = 'jbw_plat_users_v1';
+      var SESSION_KEY = 'jbw_plat_session_v1';
+      var STATE_KEY = 'jbw_plat_state_v1';
 
-      var mode = 'login';
-      var activeUser = null;
-      var soundEnabled = true;
-      var panOffsetX = 0;
-      var dragState = null;
-      var lastDropTargets = { left: { x: 80, y: 120 }, right: { x: 180, y: 120 } };
-      var chosenIndex = null;
-
-      var PIP_LAYOUT = {
-        0: [],
-        1: [4],
-        2: [0, 8],
-        3: [0, 4, 8],
-        4: [0, 2, 6, 8],
-        5: [0, 2, 4, 6, 8],
-        6: [0, 2, 3, 5, 6, 8]
+      var currentUser = null;
+      var appState = {
+        balance: 250,
+        history: [],
+        friends: ['Alex', 'Nadia', 'Kervens'],
+        boukPosts: [
+          {
+            id: 'b1',
+            author: 'JB-WORLD',
+            text: 'Byenvini sou nouvo platfòm JB-WORLD la! Sèvi ak meni 3 ba anlè agoch pou w vizite tout paj yo.',
+            likes: 4,
+            liked: false,
+            shares: 1,
+            comments: [{ author: 'Alex', text: 'Bèl platfòm, ann avanse!' }]
+          }
+        ],
+        liveStreams: [
+          { id: 'ls1', host: 'DJ Bendjy', mode: 'Videyo Live', country: 'Ayiti', viewers: 48, active: true },
+          { id: 'ls2', host: 'Salon Kreyòl', mode: 'Vwa Chat', country: 'Ayiti', viewers: 27, active: true },
+          { id: 'ls3', host: 'Studio Nova', mode: 'Videyo Live', country: 'Lòt peyi', viewers: 112, active: true }
+        ],
+        videos: [
+          {
+            id: 'v1',
+            title: 'Prezantasyon JB-WORLD Studio',
+            desc: 'Dekouvri espas videyo, mizik, ak live sou JB-WORLD.',
+            likes: 9,
+            liked: false,
+            shares: 2,
+            comments: [{ author: 'Nadia', text: 'Sa pwòp anpil!' }]
+          }
+        ],
+        photos: [
+          {
+            id: 'p1',
+            author: 'JB-WORLD',
+            caption: 'Afiş ofisyèl kominote JB-WORLD',
+            src: '',
+            likes: 12,
+            liked: false,
+            shares: 3,
+            comments: []
+          }
+        ],
+        tracks: [
+          {
+            id: 'm1',
+            title: 'Kreyòl Pulse — Bendjy_Ben Mix',
+            artist: 'Bendjy_Ben',
+            likes: 15,
+            liked: false,
+            shares: 4,
+            comments: [{ author: 'Kervens', text: 'Bèt son!' }]
+          }
+        ]
       };
 
-      var audioCtx = null;
-      function playClickSound(freq, dur, type) {
-        if (!soundEnabled) return;
+      function showToast(msg) {
+        var el = document.getElementById('toast-note');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function() { el.classList.remove('show'); }, 2400);
+      }
+
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
+      }
+
+      function saveUsers(u) {
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+      }
+
+      function loadState() {
         try {
-          if (!audioCtx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
-          }
-          if (!audioCtx) return;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = type || 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + dur);
-        } catch (e) {}
-      }
-
-      function readAccounts() {
-        try {
-          return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function writeAccounts(data) {
-        try {
-          localStorage.setItem(USERS_KEY, JSON.stringify(data));
-        } catch (e) {}
-      }
-
-      function setToast(msg) {
-        var el = document.getElementById('ui-toast');
-        if (el) el.textContent = msg;
-      }
-
-      function enterGame(username) {
-        activeUser = username;
-        try { localStorage.setItem(SESSION_KEY, username); } catch (e) {}
-        document.getElementById('auth-view').style.display = 'none';
-        document.getElementById('game-view').classList.add('active');
-        document.getElementById('ui-username').textContent = username;
-        document.getElementById('ui-avatar').textContent = username.charAt(0).toUpperCase() || 'J';
-        initMatch(true);
-      }
-
-      function logoutUser() {
-        activeUser = null;
-        chosenIndex = null;
-        document.getElementById('side-box').classList.remove('open');
-        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-        document.getElementById('game-view').classList.remove('active');
-        document.getElementById('auth-view').style.display = 'flex';
-        document.getElementById('login-pass').value = '';
-        document.getElementById('auth-err').textContent = '';
-      }
-
-      document.getElementById('mode-login').addEventListener('click', function() {
-        mode = 'login';
-        this.classList.add('active');
-        document.getElementById('mode-register').classList.remove('active');
-        document.getElementById('auth-submit').textContent = 'Konekte';
-        document.getElementById('auth-err').textContent = '';
-      });
-
-      document.getElementById('mode-register').addEventListener('click', function() {
-        mode = 'register';
-        this.classList.add('active');
-        document.getElementById('mode-login').classList.remove('active');
-        document.getElementById('auth-submit').textContent = 'Kreye Kont';
-        document.getElementById('auth-err').textContent = '';
-      });
-
-      document.getElementById('auth-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        var u = document.getElementById('login-user').value.trim();
-        var p = document.getElementById('login-pass').value;
-        var err = document.getElementById('auth-err');
-
-        if (u.length < 2) {
-          err.textContent = 'Mete yon non itilizatè ki gen omwen 2 lèt.';
-          return;
-        }
-        if (p.length < 4) {
-          err.textContent = 'Modpas la dwe gen omwen 4 karaktè.';
-          return;
-        }
-
-        var accounts = readAccounts();
-        var key = u.toLowerCase();
-
-        if (mode === 'register') {
-          if (accounts[key]) {
-            err.textContent = 'Non itilizatè sa a deja egziste.';
-            return;
-          }
-          accounts[key] = { username: u, password: p };
-          writeAccounts(accounts);
-          enterGame(u);
-        } else {
-          if (!accounts[key] || accounts[key].password !== p) {
-            err.textContent = 'Non itilizatè oswa modpas pa kòrèk.';
-            return;
-          }
-          enterGame(accounts[key].username);
-        }
-      });
-
-      function buildDominoPack() {
-        var pack = [];
-        for (var a = 0; a <= 6; a++) {
-          for (var b = a; b <= 6; b++) {
-            pack.push([a, b]);
-          }
-        }
-        for (var i = pack.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = pack[i];
-          pack[i] = pack[j];
-          pack[j] = tmp;
-        }
-        return pack;
-      }
-
-      var dominoMatch = {
-        chain: [],
-        leftEnd: null,
-        rightEnd: null,
-        deck: [],
-        playerHand: [],
-        botHand: [],
-        turnIndex: 0,
-        playerScore: 0,
-        botScore: 0,
-        finished: false,
-        passesInRow: 0
-      };
-
-      function matchesLeft(tile) {
-        if (!tile) return false;
-        if (dominoMatch.chain.length === 0) return true;
-        return tile[0] === dominoMatch.leftEnd || tile[1] === dominoMatch.leftEnd;
-      }
-
-      function matchesRight(tile) {
-        if (!tile) return false;
-        if (dominoMatch.chain.length === 0) return true;
-        return tile[0] === dominoMatch.rightEnd || tile[1] === dominoMatch.rightEnd;
-      }
-
-      function canPlayTile(tile) {
-        if (!tile || dominoMatch.finished) return false;
-        return matchesLeft(tile) || matchesRight(tile);
-      }
-
-      function placeBone(tile, side) {
-        if (!tile || dominoMatch.finished) return false;
-        var a = tile[0];
-        var b = tile[1];
-
-        if (dominoMatch.chain.length === 0) {
-          var centerBone = [a, b];
-          centerBone._side = 'center';
-          dominoMatch.chain.push(centerBone);
-          dominoMatch.leftEnd = a;
-          dominoMatch.rightEnd = b;
-          dominoMatch.passesInRow = 0;
-          playClickSound(340, 0.08, 'triangle');
-          return true;
-        }
-
-        if (side === 'left') {
-          if (b === dominoMatch.leftEnd) {
-            dominoMatch.chain.unshift([a, b]);
-            dominoMatch.leftEnd = a;
-            dominoMatch.passesInRow = 0;
-            playClickSound(365, 0.08, 'triangle');
-            return true;
-          }
-          if (a === dominoMatch.leftEnd) {
-            dominoMatch.chain.unshift([b, a]);
-            dominoMatch.leftEnd = b;
-            dominoMatch.passesInRow = 0;
-            playClickSound(365, 0.08, 'triangle');
-            return true;
-          }
-        }
-
-        if (side === 'right') {
-          if (a === dominoMatch.rightEnd) {
-            dominoMatch.chain.push([a, b]);
-            dominoMatch.rightEnd = b;
-            dominoMatch.passesInRow = 0;
-            playClickSound(395, 0.08, 'triangle');
-            return true;
-          }
-          if (b === dominoMatch.rightEnd) {
-            dominoMatch.chain.push([b, a]);
-            dominoMatch.rightEnd = a;
-            dominoMatch.passesInRow = 0;
-            playClickSound(395, 0.08, 'triangle');
-            return true;
-          }
-        }
-
-        return false;
-      }
-
-      function handPoints(hand) {
-        var sum = 0;
-        for (var i = 0; i < hand.length; i++) {
-          sum += hand[i][0] + hand[i][1];
-        }
-        return sum;
-      }
-
-      function evaluateEnd() {
-        if (dominoMatch.playerHand.length === 0) {
-          dominoMatch.finished = true;
-          var pts = handPoints(dominoMatch.botHand);
-          dominoMatch.playerScore += pts;
-          setToast('Ou genyen manch lan! +' + pts + ' pt');
-          playClickSound(640, 0.18, 'triangle');
-          return;
-        }
-        if (dominoMatch.botHand.length === 0) {
-          dominoMatch.finished = true;
-          var bPts = handPoints(dominoMatch.playerHand);
-          dominoMatch.botScore += bPts;
-          setToast('Bot la genyen manch lan! +' + bPts + ' pt');
-          playClickSound(200, 0.22, 'sawtooth');
-          return;
-        }
-        if (dominoMatch.passesInRow >= 2 && dominoMatch.deck.length === 0) {
-          dominoMatch.finished = true;
-          var pS = handPoints(dominoMatch.playerHand);
-          var bS = handPoints(dominoMatch.botHand);
-          if (pS <= bS) {
-            dominoMatch.playerScore += 5;
-            setToast('Match bloke — Ou genyen (+5 pt)');
-          } else {
-            dominoMatch.botScore += 5;
-            setToast('Match bloke — Bot la genyen (+5 pt)');
-          }
-        }
-      }
-
-      function applyPlayerMove(idx, side) {
-        var bone = dominoMatch.playerHand[idx];
-        if (!bone) return;
-        if (placeBone(bone, side)) {
-          dominoMatch.playerHand.splice(idx, 1);
-          chosenIndex = null;
-          document.getElementById('side-box').classList.remove('open');
-          evaluateEnd();
-          if (!dominoMatch.finished) {
-            dominoMatch.turnIndex = 1;
-            refreshGame();
-            setTimeout(aiMove, 600);
-          } else {
-            refreshGame();
-          }
-        }
-      }
-
-      function onRackBoneClick(idx) {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
-        var bone = dominoMatch.playerHand[idx];
-        if (!bone || !canPlayTile(bone)) {
-          setToast('Wòch sa a pa koresponn ak bout ki ouvè yo');
-          playClickSound(170, 0.1, 'sawtooth');
-          return;
-        }
-
-        if (dominoMatch.chain.length === 0) {
-          applyPlayerMove(idx, 'right');
-          return;
-        }
-
-        var canL = matchesLeft(bone);
-        var canR = matchesRight(bone);
-        if (canL && canR && dominoMatch.leftEnd !== dominoMatch.rightEnd) {
-          chosenIndex = idx;
-          document.getElementById('side-box').classList.add('open');
-          setToast('Chwazi bò: Goch oswa Dwat');
-          return;
-        }
-
-        if (canR) applyPlayerMove(idx, 'right');
-        else applyPlayerMove(idx, 'left');
-      }
-
-      function aiMove() {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 1) return;
-        for (var i = 0; i < dominoMatch.botHand.length; i++) {
-          var t = dominoMatch.botHand[i];
-          if (canPlayTile(t)) {
-            if (placeBone(t, 'right') || placeBone(t, 'left')) {
-              dominoMatch.botHand.splice(i, 1);
-              setToast('Bot poze [' + t[0] + '|' + t[1] + ']');
-              evaluateEnd();
-              if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
-              refreshGame();
-              return;
+          var raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              for (var k in parsed) { appState[k] = parsed[k]; }
             }
           }
-        }
-        if (dominoMatch.deck.length > 0) {
-          dominoMatch.botHand.push(dominoMatch.deck.pop());
-          setToast('Bot ap pyoche...');
-          refreshGame();
-          setTimeout(aiMove, 480);
+        } catch (e) {}
+      }
+
+      function addHistory(label) {
+        appState.history.unshift({ label: label, time: new Date().toLocaleTimeString() });
+        saveState();
+      }
+
+      function fullUserName(u) {
+        return ((u.firstName || '') + ' ' + (u.lastName || '')).trim() || u.email;
+      }
+
+      function enterPlatform(user) {
+        currentUser = user;
+        try { localStorage.setItem(SESSION_KEY, user.email.toLowerCase()); } catch (e) {}
+
+        var isHaiti = (user.country === 'Ayiti');
+        document.getElementById('live-country').value = isHaiti ? 'Ayiti' : 'Lòt peyi';
+        document.getElementById('d-name').textContent = fullUserName(user);
+        document.getElementById('d-meta').textContent = (user.country || 'Ayiti') + ' • ' + user.email;
+
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('app-screen').classList.add('active');
+        renderAllPages();
+      }
+
+      function logoutPlatform() {
+        currentUser = null;
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        closeDrawer();
+        document.getElementById('app-screen').classList.remove('active');
+        document.getElementById('auth-screen').style.display = 'flex';
+        document.getElementById('l-pass').value = '';
+        document.getElementById('l-err').textContent = '';
+        document.getElementById('r-err').textContent = '';
+      }
+
+      // Onglet Kreye Kont / Konekte
+      document.getElementById('tab-reg').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tab-log').classList.remove('active');
+        document.getElementById('form-reg').style.display = 'flex';
+        document.getElementById('form-log').style.display = 'none';
+        document.getElementById('l-err').textContent = '';
+      });
+
+      document.getElementById('tab-log').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tab-reg').classList.remove('active');
+        document.getElementById('form-log').style.display = 'flex';
+        document.getElementById('form-reg').style.display = 'none';
+        document.getElementById('r-err').textContent = '';
+      });
+
+      document.getElementById('form-reg').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var err = document.getElementById('r-err');
+        err.textContent = '';
+
+        var email = document.getElementById('r-email').value.trim().toLowerCase();
+        var firstName = document.getElementById('r-first').value.trim();
+        var lastName = document.getElementById('r-last').value.trim();
+        var phone = document.getElementById('r-phone').value.trim();
+        var country = document.getElementById('r-country').value;
+        var pass1 = document.getElementById('r-pass1').value;
+        var pass2 = document.getElementById('r-pass2').value;
+
+        if (!email || !firstName || !lastName || !phone || !pass1) {
+          err.textContent = 'Tanpri ranpli tout chan ki nesesè yo.';
           return;
         }
-        dominoMatch.passesInRow++;
-        setToast('Bot pase tou a');
-        evaluateEnd();
-        if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
-        refreshGame();
-      }
-
-      function drawOrPass() {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
-        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
-          if (canPlayTile(dominoMatch.playerHand[i])) {
-            setToast('Ou gen wòch ou ka poze deja!');
-            return;
-          }
-        }
-        if (dominoMatch.deck.length > 0) {
-          dominoMatch.playerHand.push(dominoMatch.deck.pop());
-          setToast('Ou pyoche 1 wòch');
-          playClickSound(270, 0.08, 'sine');
-          refreshGame();
+        if (pass1.length < 4) {
+          err.textContent = 'Kòd sekrè a dwe gen omwen 4 karaktè.';
           return;
         }
-        dominoMatch.passesInRow++;
-        setToast('Ou pase tou a');
-        evaluateEnd();
-        if (!dominoMatch.finished) {
-          dominoMatch.turnIndex = 1;
-          refreshGame();
-          setTimeout(aiMove, 600);
-        } else {
-          refreshGame();
+        if (pass1 !== pass2) {
+          err.textContent = 'De kòd sekrè yo pa menm. Verifye epi mete yo ankò.';
+          return;
         }
+
+        var users = getUsers();
+        if (users[email]) {
+          err.textContent = 'Imel sa a gen yon kont deja. Ale sou Konekte.';
+          return;
+        }
+
+        var newUser = {
+          email: email,
+          firstName: firstName,
+          lastName: lastName,
+          phone: phone,
+          country: country,
+          secret: pass1
+        };
+        users[email] = newUser;
+        saveUsers(users);
+        addHistory('Kreye kont ' + email);
+        this.reset();
+        enterPlatform(newUser);
+      });
+
+      document.getElementById('form-log').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var err = document.getElementById('l-err');
+        err.textContent = '';
+
+        var email = document.getElementById('l-email').value.trim().toLowerCase();
+        var pass = document.getElementById('l-pass').value;
+        var users = getUsers();
+        var found = users[email];
+
+        if (!found || found.secret !== pass) {
+          err.textContent = 'Imel oswa kòd sekrè a pa menm ak sa w te anrejistre an.';
+          return;
+        }
+
+        addHistory('Konekte sou kont ' + email);
+        this.reset();
+        enterPlatform(found);
+      });
+
+      document.getElementById('btn-top-logout').addEventListener('click', logoutPlatform);
+
+      // Meni tiwa 3 ba
+      var drawer = document.getElementById('side-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
       }
 
-      function initMatch(resetScores) {
-        var pack = buildDominoPack();
-        dominoMatch.chain = [];
-        dominoMatch.leftEnd = null;
-        dominoMatch.rightEnd = null;
-        dominoMatch.playerHand = pack.splice(0, 7);
-        dominoMatch.botHand = pack.splice(0, 7);
-        dominoMatch.deck = pack;
-        dominoMatch.turnIndex = 0;
-        dominoMatch.finished = false;
-        dominoMatch.passesInRow = 0;
-        chosenIndex = null;
-        panOffsetX = 0;
-        if (resetScores) {
-          dominoMatch.playerScore = 0;
-          dominoMatch.botScore = 0;
-        }
-        document.getElementById('side-box').classList.remove('open');
-        setToast('Nouvo match — poze premye wòch ou a');
-        refreshGame();
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
       }
 
-      function drawCanvasPips(ctx, x, y, w, h, val) {
-        var dots = PIP_LAYOUT[val] || [];
-        var pad = Math.min(w, h) * 0.24;
-        var areaW = Math.max(4, w - pad * 2);
-        var areaH = Math.max(4, h - pad * 2);
-        var rad = Math.max(1.7, Math.min(w, h) * 0.12);
+      document.getElementById('btn-menu').addEventListener('click', openDrawer);
+      backdrop.addEventListener('click', closeDrawer);
 
-        for (var i = 0; i < dots.length; i++) {
-          var cell = dots[i];
-          var col = cell % 3;
-          var row = Math.floor(cell / 3);
-          var cx = x + pad + (col / 2) * areaW;
-          var cy = y + pad + (row / 2) * areaH;
-          ctx.beginPath();
-          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-          ctx.fillStyle = (val === 1 || val === 4) ? '#dc2626' : '#0f172a';
-          ctx.fill();
-        }
-      }
-
-      window.drawRoundTile = function(ctx, x, y, w, h, a, b, vert) {
-        var r = 4;
-        ctx.save();
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
-        ctx.beginPath();
-        ctx.roundRect(x + 1.5, y + 2, w, h, r);
-        ctx.fill();
-
-        var grad = ctx.createLinearGradient(x, y, x, y + h);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(1, '#e6edf3');
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h, r);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        if (vert) {
-          ctx.moveTo(x + 3, y + h / 2);
-          ctx.lineTo(x + w - 3, y + h / 2);
-          ctx.stroke();
-          drawCanvasPips(ctx, x, y, w, h / 2, a);
-          drawCanvasPips(ctx, x, y + h / 2, w, h / 2, b);
-        } else {
-          ctx.moveTo(x + w / 2, y + 3);
-          ctx.lineTo(x + w / 2, y + h - 3);
-          ctx.stroke();
-          drawCanvasPips(ctx, x, y, w / 2, h, a);
-          drawCanvasPips(ctx, x + w / 2, y, w / 2, h, b);
-        }
-
-        ctx.restore();
+      var pageTitles = {
+        bouk: 'Bouk',
+        istorik: 'Istorik',
+        rechaj: 'Rechaj',
+        retre: 'Retre',
+        games: 'Games',
+        zanmi: 'Zanmi',
+        live: 'Live',
+        video: 'Video',
+        foto: 'Foto',
+        mizik: 'Mizik'
       };
 
-      window.renderDominoChainCanvas = function() {
-        var canvas = document.getElementById('domino-canvas');
-        if (!canvas || typeof dominoMatch === 'undefined' || !dominoMatch) return;
-
-        var stage = canvas.parentElement;
-        var cssW = (stage && stage.clientWidth) ? stage.clientWidth : 240;
-        var cssH = (stage && stage.clientHeight) ? stage.clientHeight : 245;
-        var dpr = window.devicePixelRatio || 1;
-
-        canvas.width = Math.max(1, Math.round(cssW * dpr));
-        canvas.height = Math.max(1, Math.round(cssH * dpr));
-
-        var ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
-
-        var endsEl = document.getElementById('domino-ends-badge');
-        if (endsEl && !dominoMatch.finished) {
-          var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
-          var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
-          var deckLen = (dominoMatch.deck && typeof dominoMatch.deck.length === 'number') ? dominoMatch.deck.length : 0;
-          endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + deckLen;
-        }
-
-        var chain = dominoMatch.chain || [];
-        if (typeof lastDropTargets !== 'undefined' && chain.length === 0) {
-          lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
-          lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
-          return;
-        }
-        if (chain.length === 0) return;
-
-        var centerIdx = 0;
-        for (var c = 0; c < chain.length; c++) {
-          if (chain[c] && chain[c]._side === 'center') {
-            centerIdx = c;
-            break;
+      var menuButtons = document.querySelectorAll('.menu-item');
+      for (var i = 0; i < menuButtons.length; i++) {
+        menuButtons[i].addEventListener('click', function() {
+          var targetPage = this.getAttribute('data-page');
+          for (var j = 0; j < menuButtons.length; j++) {
+            menuButtons[j].classList.remove('active');
           }
-        }
+          this.classList.add('active');
 
-        var uLong = 42;
-        var uShort = 21;
-        var rowGap = 10;
-        var maxPerRow = (cssW < 230) ? 2 : 3;
-        var items = [];
-
-        var ct = chain[centerIdx];
-        var cw = uLong;
-        var ch = uShort;
-        items.push({ x: -cw / 2, y: -ch / 2, w: cw, h: ch, a: ct[0], b: ct[1], vert: false });
-
-        var rx = cw / 2;
-        var ry = 0;
-        var rDir = 1;
-        var rCountInRow = 1;
-
-        for (var r = centerIdx + 1; r < chain.length; r++) {
-          var rt = chain[r];
-          if (rCountInRow >= maxPerRow) {
-            var turnX = (rDir > 0) ? rx : (rx - uShort);
-            var turnY = ry - uShort / 2;
-            items.push({ x: turnX, y: turnY, w: uShort, h: uLong, a: rt[0], b: rt[1], vert: true });
-
-            ry = turnY + uLong + rowGap + uShort / 2;
-            rx = (rDir > 0) ? (turnX + uShort) : turnX;
-            rDir = -rDir;
-            rCountInRow = 0;
-          } else {
-            var px = (rDir > 0) ? rx : (rx - uLong);
-            var py = ry - uShort / 2;
-            var pLeft = (rDir > 0) ? rt[0] : rt[1];
-            var pRight = (rDir > 0) ? rt[1] : rt[0];
-            items.push({ x: px, y: py, w: uLong, h: uShort, a: pLeft, b: pRight, vert: false });
-            rx = (rDir > 0) ? (px + uLong) : px;
-            rCountInRow++;
+          var sections = document.querySelectorAll('.page-section');
+          for (var s = 0; s < sections.length; s++) {
+            sections[s].classList.remove('active');
           }
-        }
+          var activeSec = document.getElementById('page-' + targetPage);
+          if (activeSec) activeSec.classList.add('active');
+          document.getElementById('top-page-label').textContent = pageTitles[targetPage] || targetPage;
+          closeDrawer();
+        });
+      }
 
-        var lx = -cw / 2;
-        var ly = 0;
-        var lDir = -1;
-        var lCountInRow = 1;
+      // Egzanp imaj SVG lokal san depann sou lyen ekstèn ki ka bloke
+      function defaultBannerSVG() {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#0f293d"/><stop offset="100%" stop-color="#060d14"/></linearGradient></defs>' +
+          '<rect width="640" height="320" fill="url(#g)"/>' +
+          '<circle cx="520" cy="70" r="95" fill="rgba(245,183,0,0.14)"/>' +
+          '<text x="36" y="145" fill="#f5b700" font-family="sans-serif" font-size="34" font-weight="900">JB-WORLD</text>' +
+          '<text x="36" y="185" fill="#e2e8f0" font-family="sans-serif" font-size="18">Kominote • Live • Foto • Video • Mizik</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
 
-        for (var l = centerIdx - 1; l >= 0; l--) {
-          var lt = chain[l];
-          if (lCountInRow >= maxPerRow) {
-            var lTurnX = (lDir < 0) ? (lx - uShort) : lx;
-            var lTurnY = ly + uShort / 2 - uLong;
-            items.push({ x: lTurnX, y: lTurnY, w: uShort, h: uLong, a: lt[0], b: lt[1], vert: true });
-
-            ly = lTurnY - rowGap - uShort / 2;
-            lx = (lDir < 0) ? lTurnX : (lTurnX + uShort);
-            lDir = -lDir;
-            lCountInRow = 0;
-          } else {
-            var lpx = (lDir < 0) ? (lx - uLong) : lx;
-            var lpy = ly - uShort / 2;
-            var lLeft = (lDir < 0) ? lt[1] : lt[0];
-            var lRight = (lDir < 0) ? lt[0] : lt[1];
-            items.push({ x: lpx, y: lpy, w: uLong, h: uShort, a: lLeft, b: lRight, vert: false });
-            lx = (lDir < 0) ? lpx : (lpx + uLong);
-            lCountInRow++;
-          }
-        }
-
-        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        for (var i = 0; i < items.length; i++) {
-          var it = items[i];
-          if (it.x < minX) minX = it.x;
-          if (it.x + it.w > maxX) maxX = it.x + it.w;
-          if (it.y < minY) minY = it.y;
-          if (it.y + it.h > maxY) maxY = it.y + it.h;
-        }
-
-        var spanW = Math.max(1, maxX - minX);
-        var spanH = Math.max(1, maxY - minY);
-        var scale = Math.min(1.0, (cssW - 18) / spanW, (cssH - 18) / spanH);
-        var midX = (minX + maxX) / 2;
-        var midY = (minY + maxY) / 2;
-        var panX = (typeof panOffsetX === 'number') ? panOffsetX : 0;
-        var cxDraw = cssW / 2 + panX;
-        var cyDraw = cssH / 2;
-
-        if (typeof lastDropTargets !== 'undefined') {
-          lastDropTargets.left = { x: cxDraw + (lx - midX) * scale, y: cyDraw + (ly - midY) * scale };
-          lastDropTargets.right = { x: cxDraw + (rx - midX) * scale, y: cyDraw + (ry - midY) * scale };
-        }
-
-        ctx.save();
-        ctx.translate(cxDraw, cyDraw);
-        ctx.scale(scale, scale);
-        ctx.translate(-midX, -midY);
-
-        for (var k = 0; k < items.length; k++) {
-          var q = items[k];
-          if (typeof drawRoundTile === 'function') {
-            drawRoundTile(ctx, q.x, q.y, q.w, q.h, q.a, q.b, q.vert);
-          }
-        }
-
-        ctx.restore();
-      };
-
-      function createHalfPipsDOM(val) {
+      function renderSocialCard(item, extraHtml) {
         var box = document.createElement('div');
-        box.className = 'half-pips';
-        var dots = PIP_LAYOUT[val] || [];
-        for (var cell = 0; cell < 9; cell++) {
-          var dot = document.createElement('span');
-          if (dots.indexOf(cell) !== -1) {
-            dot.className = 'pip-dot' + ((val === 1 || val === 4) ? ' red' : '');
-          }
-          box.appendChild(dot);
+        box.className = 'card';
+
+        var html = '<div style="font-weight:800;font-size:14px;">' + (item.title || item.author || 'JB-WORLD') + '</div>';
+        if (item.text || item.desc || item.caption) {
+          html += '<p class="muted">' + (item.text || item.desc || item.caption) + '</p>';
         }
+        if (extraHtml) html += extraHtml;
+
+        html += '<div class="action-bar">' +
+          '<button type="button" class="act-btn js-like' + (item.liked ? ' liked' : '') + '">❤️ Like (' + item.likes + ')</button>' +
+          '<button type="button" class="act-btn js-share">↗️ Pataj (' + item.shares + ')</button>' +
+          '</div>';
+
+        html += '<div class="comments-box">';
+        if (!item.comments || item.comments.length === 0) {
+          html += '<div class="muted">Poko gen kòmantè.</div>';
+        } else {
+          for (var c = 0; c < item.comments.length; c++) {
+            html += '<div class="comment-row"><span>' + item.comments[c].author + ':</span> ' + item.comments[c].text + '</div>';
+          }
+        }
+        html += '<form class="comment-form js-comment-form">' +
+          '<input type="text" placeholder="Ekri yon kòmantè..." required />' +
+          '<button type="submit" class="mini-btn">Kòmante</button>' +
+          '</form></div>';
+
+        box.innerHTML = html;
+
+        box.querySelector('.js-like').addEventListener('click', function() {
+          item.liked = !item.liked;
+          item.likes += item.liked ? 1 : -1;
+          saveState();
+          renderAllPages();
+        });
+
+        box.querySelector('.js-share').addEventListener('click', function() {
+          item.shares++;
+          saveState();
+          renderAllPages();
+          showToast('Pataje anrejistre!');
+        });
+
+        box.querySelector('.js-comment-form').addEventListener('submit', function(ev) {
+          ev.preventDefault();
+          var inp = this.querySelector('input');
+          var val = inp.value.trim();
+          if (!val) return;
+          item.comments.push({ author: currentUser ? fullUserName(currentUser) : 'Manm', text: val });
+          inp.value = '';
+          saveState();
+          renderAllPages();
+        });
+
         return box;
       }
 
-      function renderRack() {
-        var rack = document.getElementById('ui-rack');
-        if (!rack) return;
-        rack.innerHTML = '';
+      function checkLiveEligibility() {
+        var country = document.getElementById('live-country').value;
+        var subs = parseInt(document.getElementById('live-subs').value || '0', 10) || 0;
+        var verified = document.getElementById('live-verified').checked;
+        var msgEl = document.getElementById('live-eligibility-msg');
 
-        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
-          (function(idx) {
-            var tile = dominoMatch.playerHand[idx];
-            var ok = (!dominoMatch.finished && dominoMatch.turnIndex === 0 && canPlayTile(tile));
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'bone' + (ok ? ' can' : '');
-            btn.appendChild(createHalfPipsDOM(tile[0]));
-            var mid = document.createElement('div');
-            mid.className = 'bone-mid';
-            btn.appendChild(mid);
-            btn.appendChild(createHalfPipsDOM(tile[1]));
-            btn.addEventListener('click', function() {
-              onRackBoneClick(idx);
+        if (!verified) {
+          msgEl.style.color = '#fda4af';
+          msgEl.textContent = 'Kont ou poko verifye. Tcheke "Kont mwen verifye" pou w ka pase live.';
+          return false;
+        }
+        if (country === 'Ayiti') {
+          msgEl.style.color = '#6ee7b7';
+          msgEl.textContent = 'Elijib pou pase live nan Ayiti (kont verifye — pa bezwen 200 abòne).';
+          return true;
+        }
+        if (subs >= 200) {
+          msgEl.style.color = '#6ee7b7';
+          msgEl.textContent = 'Elijib pou pase live (' + subs + ' abòne ak kont verifye).';
+          return true;
+        }
+        msgEl.style.color = '#fda4af';
+        msgEl.textContent = 'Pou lòt peyi, ou bezwen omwen 200 abòne (ou gen ' + subs + ').';
+        return false;
+      }
+
+      function startLiveSession(modeLabel) {
+        if (!checkLiveEligibility()) {
+          showToast('Ou poko elijib pou pase live kounye a');
+          return;
+        }
+        var hostName = currentUser ? fullUserName(currentUser) : 'Manm';
+        var country = document.getElementById('live-country').value;
+        appState.liveStreams.unshift({
+          id: 'ls_' + Date.now(),
+          host: hostName,
+          mode: modeLabel,
+          country: country,
+          viewers: 1,
+          active: true
+        });
+        addHistory('Kòmanse ' + modeLabel + ' (' + country + ')');
+        saveState();
+        renderLiveStreams();
+        showToast('Ou antre sou ' + modeLabel + '!');
+      }
+
+      document.getElementById('live-country').addEventListener('change', checkLiveEligibility);
+      document.getElementById('live-subs').addEventListener('input', checkLiveEligibility);
+      document.getElementById('live-verified').addEventListener('change', checkLiveEligibility);
+      document.getElementById('btn-go-video-live').addEventListener('click', function() { startLiveSession('Videyo Live'); });
+      document.getElementById('btn-go-voice-live').addEventListener('click', function() { startLiveSession('Vwa Chat'); });
+
+      function renderLiveStreams() {
+        checkLiveEligibility();
+        var wrap = document.getElementById('live-streams-list');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.liveStreams.length; i++) {
+          (function(st) {
+            var card = document.createElement('div');
+            card.className = 'live-stream-card';
+            var badgeClass = (st.mode === 'Vwa Chat') ? 'voice-pill' : 'live-pill';
+            card.innerHTML =
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<span class="' + badgeClass + '">' + st.mode + '</span>' +
+              '<span style="font-size:12px;color:#cbd5e1;">👁️ ' + st.viewers + ' moun</span>' +
+              '</div>' +
+              '<div style="font-weight:800;font-size:14px;">' + st.host + ' <span style="font-size:11px;color:#94a3b8;">(' + st.country + ')</span></div>' +
+              '<div style="display:flex;gap:8px;margin-top:4px;">' +
+              '<button type="button" class="mini-btn js-join-live">Antre gade / koute</button>' +
+              '</div>';
+            card.querySelector('.js-join-live').addEventListener('click', function() {
+              st.viewers++;
+              saveState();
+              renderLiveStreams();
+              showToast('Ou konekte sou ' + st.mode + ' ' + st.host + ' la');
             });
-            rack.appendChild(btn);
-          })(i);
+            wrap.appendChild(card);
+          })(appState.liveStreams[i]);
+        }
+      }
+
+      // Bouk pòs
+      document.getElementById('bouk-post-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var inp = document.getElementById('bouk-input');
+        var txt = inp.value.trim();
+        if (!txt) return;
+        appState.boukPosts.unshift({
+          id: 'b_' + Date.now(),
+          author: currentUser ? fullUserName(currentUser) : 'Manm',
+          text: txt,
+          likes: 0,
+          liked: false,
+          shares: 0,
+          comments: []
+        });
+        inp.value = '';
+        addHistory('Pibliye nan Bouk');
+        saveState();
+        renderBouk();
+      });
+
+      // Foto upload
+      document.getElementById('photo-upload-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var fileInput = document.getElementById('photo-file');
+        var capInput = document.getElementById('photo-caption');
+        var cap = capInput.value.trim() || 'Nouvo foto sou JB-WORLD';
+        var author = currentUser ? fullUserName(currentUser) : 'Manm';
+
+        function pushPhoto(imgSrc) {
+          appState.photos.unshift({
+            id: 'p_' + Date.now(),
+            author: author,
+            caption: cap,
+            src: imgSrc || defaultBannerSVG(),
+            likes: 0,
+            liked: false,
+            shares: 0,
+            comments: []
+          });
+          capInput.value = '';
+          fileInput.value = '';
+          addHistory('Pibliye yon foto');
+          saveState();
+          renderPhotos();
+          showToast('Foto pibliye!');
         }
 
-        document.getElementById('ui-hand-count').textContent = 'Men w (' + dominoMatch.playerHand.length + ' wòch)';
-        document.getElementById('ui-bot-count').textContent = 'Bot gen ' + dominoMatch.botHand.length + ' wòch';
-        document.getElementById('ui-score').textContent =
-          'Ou: ' + dominoMatch.playerScore + ' pt | Bot: ' + dominoMatch.botScore + ' pt';
-
-        var turnEl = document.getElementById('ui-turn');
-        if (dominoMatch.finished) {
-          turnEl.textContent = 'Manch fini';
-          turnEl.style.color = '#fbbf24';
-        } else if (dominoMatch.turnIndex === 0) {
-          turnEl.textContent = 'Tou pa w';
-          turnEl.style.color = '#6ee7b7';
+        if (fileInput.files && fileInput.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function(ev) { pushPhoto(ev.target.result); };
+          reader.readAsDataURL(fileInput.files[0]);
         } else {
-          turnEl.textContent = 'Bot ap jwe...';
-          turnEl.style.color = '#94a3b8';
+          pushPhoto(defaultBannerSVG());
+        }
+      });
+
+      // Rechaj & Retre
+      document.getElementById('rechaj-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var amt = parseInt(document.getElementById('rec-amount').value || '0', 10);
+        var method = document.getElementById('rec-method').value;
+        if (!amt || amt <= 0) return;
+        appState.balance += amt;
+        addHistory('Rechaj +' + amt + ' HTG via ' + method);
+        saveState();
+        this.reset();
+        renderAllPages();
+        showToast('Rechaj +' + amt + ' HTG ajoute!');
+      });
+
+      document.getElementById('retre-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var err = document.getElementById('ret-err');
+        err.textContent = '';
+        var amt = parseInt(document.getElementById('ret-amount').value || '0', 10);
+        var dest = document.getElementById('ret-dest').value.trim();
+        if (!amt || amt <= 0 || !dest) return;
+        if (amt > appState.balance) {
+          err.textContent = 'Balans ou pa sifi pou retrè sa a.';
+          return;
+        }
+        appState.balance -= amt;
+        addHistory('Retre -' + amt + ' HTG -> ' + dest);
+        saveState();
+        this.reset();
+        renderAllPages();
+        showToast('Demann retrè -' + amt + ' HTG anrejistre!');
+      });
+
+      // Zanmi
+      document.getElementById('invite-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var inp = document.getElementById('invite-input');
+        var name = inp.value.trim();
+        if (!name) return;
+        appState.friends.unshift(name);
+        addHistory('Envite zanmi: ' + name);
+        inp.value = '';
+        saveState();
+        renderFriends();
+        showToast('Envitasyon voye bay ' + name);
+      });
+
+      function renderBouk() {
+        var wrap = document.getElementById('bouk-feed');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.boukPosts.length; i++) {
+          wrap.appendChild(renderSocialCard(appState.boukPosts[i]));
         }
       }
 
-      function refreshGame() {
-        renderRack();
-        window.renderDominoChainCanvas();
+      function renderVideos() {
+        var wrap = document.getElementById('video-feed');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.videos.length; i++) {
+          var vExtra = '<div style="background:#07121c;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12px;color:#cbd5e1;">▶ Video Player — ' + appState.videos[i].title + '</div>';
+          wrap.appendChild(renderSocialCard(appState.videos[i], vExtra));
+        }
       }
 
-      document.getElementById('btn-new').addEventListener('click', function() { initMatch(false); });
-      document.getElementById('btn-draw').addEventListener('click', drawOrPass);
-      document.getElementById('btn-logout').addEventListener('click', logoutUser);
-      document.getElementById('btn-sound').addEventListener('click', function() {
-        soundEnabled = !soundEnabled;
-        this.textContent = soundEnabled ? '🔊 Son: ON' : '🔇 Son: OFF';
-      });
+      function renderPhotos() {
+        var wrap = document.getElementById('photo-feed');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.photos.length; i++) {
+          var p = appState.photos[i];
+          var src = p.src || defaultBannerSVG();
+          var pExtra = '<img class="media-img" src="' + src + '" alt="' + (p.caption || 'Foto') + '" />';
+          wrap.appendChild(renderSocialCard({
+            title: p.author,
+            caption: p.caption,
+            likes: p.likes,
+            liked: p.liked,
+            shares: p.shares,
+            comments: p.comments
+          }, pExtra));
+        }
+      }
 
-      document.getElementById('pick-left').addEventListener('click', function() {
-        if (chosenIndex !== null) applyPlayerMove(chosenIndex, 'left');
-      });
-      document.getElementById('pick-right').addEventListener('click', function() {
-        if (chosenIndex !== null) applyPlayerMove(chosenIndex, 'right');
-      });
-      document.getElementById('pick-cancel').addEventListener('click', function() {
-        chosenIndex = null;
-        document.getElementById('side-box').classList.remove('open');
-      });
+      function renderMusic() {
+        var wrap = document.getElementById('music-feed');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.tracks.length; i++) {
+          var t = appState.tracks[i];
+          var mExtra = '<div style="background:#07121c;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:#6ee7b7;">🎵 Atis: ' + t.artist + '</div>';
+          wrap.appendChild(renderSocialCard(t, mExtra));
+        }
+      }
 
-      window.addEventListener('resize', function() {
-        if (activeUser) window.renderDominoChainCanvas();
-      });
+      function renderFriends() {
+        var wrap = document.getElementById('friends-list');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.friends.length; i++) {
+          var row = document.createElement('div');
+          row.className = 'card';
+          row.style.padding = '10px 12px';
+          row.innerHTML = '<div style="font-weight:700;font-size:13px;">👤 ' + appState.friends[i] + '</div>';
+          wrap.appendChild(row);
+        }
+      }
 
-      var saved = '';
-      try { saved = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
-      if (saved) {
-        enterGame(saved);
+      function renderHistory() {
+        var wrap = document.getElementById('history-list');
+        wrap.innerHTML = '';
+        if (appState.history.length === 0) {
+          wrap.innerHTML = '<p class="muted">Poko gen aktivite nan istorik la.</p>';
+          return;
+        }
+        for (var i = 0; i < appState.history.length; i++) {
+          var h = appState.history[i];
+          var row = document.createElement('div');
+          row.style.fontSize = '12px';
+          row.style.padding = '8px 10px';
+          row.style.background = 'var(--bg-input)';
+          row.style.borderRadius = '8px';
+          row.textContent = '[' + h.time + '] ' + h.label;
+          wrap.appendChild(row);
+        }
+      }
+
+      function renderAllPages() {
+        document.getElementById('top-balance').textContent = appState.balance + ' HTG';
+        renderBouk();
+        renderHistory();
+        renderFriends();
+        renderLiveStreams();
+        renderVideos();
+        renderPhotos();
+        renderMusic();
+      }
+
+      loadState();
+      var savedEmail = '';
+      try { savedEmail = (localStorage.getItem(SESSION_KEY) || '').toLowerCase(); } catch (e) {}
+      if (savedEmail) {
+        var u = getUsers()[savedEmail];
+        if (u) enterPlatform(u);
       }
     })();
   </script>
