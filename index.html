@@ -389,6 +389,15 @@
     .status-pending { color: var(--amber); font-weight: 700; font-size: 11px; }
     .status-approved { color: var(--green); font-weight: 700; font-size: 11px; }
 
+    .online-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 5px;
+    }
+
     .live-stream-card {
       background: var(--bg-input);
       border: 1px solid var(--line);
@@ -566,7 +575,7 @@
         <div id="bouk-feed" class="form-col"></div>
       </section>
 
-      <!-- 2. BOUS (BALANS LA SE LA LI YE + JERE RECHAJ / RETRE / VALIDASYON) -->
+      <!-- 2. BOUS -->
       <section id="page-bous" class="page-section">
         <div class="card">
           <h2 class="card-title">Bous JB-WORLD</h2>
@@ -588,14 +597,14 @@
         </div>
       </section>
 
-      <!-- 3. RECHAJ (NATCASH 43387405 / MONCASH 34576668 — SAN AJOUTE OTOMATIK) -->
+      <!-- 3. RECHAJ -->
       <section id="page-rechaj" class="page-section">
         <div class="card">
-          <h2 class="card-title">Rechaj Bous</h2>
+          <h2 class="card-title">Rechaj Kont</h2>
           <div class="pay-numbers-box">
             <div><span class="pay-badge">NatCash:</span> <strong>43387405</strong></div>
             <div><span class="pay-badge">MonCash:</span> <strong>34576668</strong></div>
-            <p class="muted">Peye sou youn nan nimewo sa yo dabò. Lajan an pap ajoute otomatikman — li ap rete an atant jiskaske w valide l apre verifikasyon.</p>
+            <p class="muted">Fè peman an sou youn nan nimewo sa yo dabò, epi soumèt fòm nan. Lajan an pap ajoute otomatikman — li ap tann validasyon apre verifikasyon.</p>
           </div>
           <form id="rechaj-form" class="form-col">
             <div class="grid-2">
@@ -612,8 +621,8 @@
               </div>
             </div>
             <div class="field">
-              <label for="rec-ref">Nimewo ki voye oswa referans tranzaksyon</label>
-              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa ID peman an" required />
+              <label for="rec-ref">Nimewo ki voye oswa ID tranzaksyon</label>
+              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa referans peman an" required />
             </div>
             <button class="btn-gold" type="submit">Voye Demand Rechaj</button>
           </form>
@@ -657,12 +666,18 @@
         </div>
       </section>
 
-      <!-- 7. ZANMI -->
+      <!-- 7. ZANMI (ANLIY: KONT PWO FESYONÈL = ABÒNE | PA PWO FESYONÈL = MANDE ZANMI) -->
       <section id="page-zanmi" class="page-section">
         <div class="card">
-          <h2 class="card-title">Zanmi &amp; Envitasyon</h2>
+          <h2 class="card-title">Moun Anliy</h2>
+          <p class="muted">Si moun nan mete kont li an <strong>Pwofesyonèl</strong>, ou ka <strong>Abòne</strong> avè l. Si l pa pwofesyonèl, ou ka <strong>Mande zanmi</strong>.</p>
+          <div id="online-people-list" class="form-col"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="font-size:14px;">Zanmi &amp; Abònman Ou</h3>
           <form id="invite-form" class="comment-form">
-            <input id="invite-input" type="text" placeholder="Non oswa imel zanmi pou envite..." required />
+            <input id="invite-input" type="text" placeholder="Non oswa imel pou envite..." required />
             <button class="btn-gold" style="width:auto;" type="submit">Envite</button>
           </form>
           <div id="friends-list" class="form-col"></div>
@@ -707,7 +722,7 @@
         </div>
       </section>
 
-      <!-- 9. VIDEO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 9. VIDEO -->
       <section id="page-video" class="page-section">
         <div class="card">
           <h2 class="card-title">Video</h2>
@@ -729,7 +744,7 @@
         <div id="video-feed" class="form-col"></div>
       </section>
 
-      <!-- 10. FOTO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 10. FOTO -->
       <section id="page-foto" class="page-section">
         <div class="card">
           <h2 class="card-title">Foto</h2>
@@ -751,7 +766,7 @@
         <div id="photo-feed" class="form-col"></div>
       </section>
 
-      <!-- 11. MIZIK (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 11. MIZIK -->
       <section id="page-mizik" class="page-section">
         <div class="card">
           <h2 class="card-title">Mizik</h2>
@@ -773,19 +788,57 @@
         <div id="music-feed" class="form-col"></div>
       </section>
 
-      <!-- 12. PROFIL -->
+      <!-- 12. PROFIL (TCHEKE VERIFYE + RANPLI FÒMILÈ ADRÈS) -->
       <section id="page-profil" class="page-section">
         <div class="card">
-          <h2 class="card-title">Profil</h2>
-          <div id="profile-details" class="form-col"></div>
+          <h2 class="card-title">Profil &amp; Verifikasyon Adrès</h2>
+          <div id="profile-summary" class="live-stream-card"></div>
+
+          <form id="address-verify-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="addr-country">Peyi</label>
+                <input id="addr-country" type="text" placeholder="Egz: Ayiti" required />
+              </div>
+              <div class="field">
+                <label for="addr-region">Depatman / Rejyon</label>
+                <input id="addr-region" type="text" placeholder="Egz: Nòdès" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="addr-city">Vil / Komin</label>
+                <input id="addr-city" type="text" placeholder="Egz: Wanament" required />
+              </div>
+              <div class="field">
+                <label for="addr-street">Lari / Katye</label>
+                <input id="addr-street" type="text" placeholder="Adrès egzak ou" required />
+              </div>
+            </div>
+            <div id="addr-msg" class="muted" style="color:#6ee7b7;"></div>
+            <button class="btn-gold" type="submit">Verifye Adrès &amp; Kont</button>
+          </form>
         </div>
       </section>
 
-      <!-- 13. PARAMÈT -->
+      <!-- 13. PARAMÈT (SIYATI + KONT PWOFESYONÈL OUBYEN PÈSONÈL) -->
       <section id="page-paramet" class="page-section">
         <div class="card">
-          <h2 class="card-title">Paramèt</h2>
+          <h2 class="card-title">Paramèt Kont</h2>
           <form id="settings-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="set-signature">Siyati / Non siyati</label>
+                <input id="set-signature" type="text" placeholder="Mete siyati w" />
+              </div>
+              <div class="field">
+                <label for="set-acc-type">Kalite kont</label>
+                <select id="set-acc-type">
+                  <option value="personal">Kont Pèsonèl (Zanmi)</option>
+                  <option value="professional">Kont Pwofesyonèl (Abòne)</option>
+                </select>
+              </div>
+            </div>
             <div class="grid-2">
               <div class="field">
                 <label for="set-country">Peyi</label>
@@ -824,6 +877,14 @@
         pendingTopups: [],
         history: [],
         friends: ['Alex', 'Nadia'],
+        subscribedTo: [],
+        friendRequestsSent: [],
+        onlinePeople: [
+          { id: 'op1', name: 'DJ Bendjy', role: 'Pwofesyonèl', isPro: true },
+          { id: 'op2', name: 'Kervens', role: 'Pèsonèl', isPro: false },
+          { id: 'op3', name: 'Studio Nova', role: 'Pwofesyonèl', isPro: true },
+          { id: 'op4', name: 'Nadia', role: 'Pèsonèl', isPro: false }
+        ],
         boukPosts: [
           {
             id: 'b1',
@@ -842,44 +903,13 @@
           { id: 'ls2', host: 'Salon Vwa', mode: 'Vwa Chat', country: 'Ayiti', viewers: 19 }
         ],
         videos: [
-          {
-            id: 'v1',
-            title: 'JB-WORLD Video Showcase',
-            src: '',
-            reaction: '❤️',
-            reacted: false,
-            likes: 5,
-            shares: 1,
-            saved: false,
-            comments: []
-          }
+          { id: 'v1', title: 'JB-WORLD Video Showcase', src: '', reaction: '❤️', reacted: false, likes: 5, shares: 1, saved: false, comments: [] }
         ],
         photos: [
-          {
-            id: 'p1',
-            author: 'JB-WORLD',
-            caption: 'JB-WORLD Galri',
-            src: '',
-            reaction: '❤️',
-            reacted: false,
-            likes: 8,
-            shares: 2,
-            saved: false,
-            comments: []
-          }
+          { id: 'p1', author: 'JB-WORLD', caption: 'JB-WORLD Galri', src: '', reaction: '❤️', reacted: false, likes: 8, shares: 2, saved: false, comments: [] }
         ],
         tracks: [
-          {
-            id: 'm1',
-            title: 'Bendjy_Ben — Electro Mix',
-            src: '',
-            reaction: '❤️',
-            reacted: false,
-            likes: 11,
-            shares: 2,
-            saved: false,
-            comments: []
-          }
+          { id: 'm1', title: 'Bendjy_Ben — Electro Mix', src: '', reaction: '❤️', reacted: false, likes: 11, shares: 2, saved: false, comments: [] }
         ]
       };
 
@@ -928,6 +958,9 @@
         if (!Array.isArray(appState.pendingTopups)) appState.pendingTopups = [];
         if (!Array.isArray(appState.history)) appState.history = [];
         if (!Array.isArray(appState.friends)) appState.friends = [];
+        if (!Array.isArray(appState.subscribedTo)) appState.subscribedTo = [];
+        if (!Array.isArray(appState.friendRequestsSent)) appState.friendRequestsSent = [];
+        if (!Array.isArray(appState.onlinePeople)) appState.onlinePeople = [];
         if (Array.isArray(appState.boukPosts)) {
           for (var i = 0; i < appState.boukPosts.length; i++) normalizeFeedItem(appState.boukPosts[i]);
         }
@@ -952,18 +985,9 @@
       }
 
       var pageTitles = {
-        bouk: 'Bouk',
-        bous: 'Bous',
-        rechaj: 'Rechaj',
-        retre: 'Retre',
-        istorik: 'Istorik',
-        games: 'Games',
-        zanmi: 'Zanmi',
-        live: 'Live',
-        video: 'Video',
-        foto: 'Foto',
-        mizik: 'Mizik',
-        profil: 'Profil',
+        bouk: 'Bouk', bous: 'Bous', rechaj: 'Rechaj', retre: 'Retre',
+        istorik: 'Istorik', games: 'Games', zanmi: 'Zanmi', live: 'Live',
+        video: 'Video', foto: 'Foto', mizik: 'Mizik', profil: 'Profil',
         paramet: 'Paramèt'
       };
 
@@ -973,25 +997,36 @@
           menuButtons[j].classList.toggle('active', menuButtons[j].getAttribute('data-page') === targetPage);
         }
         var sections = document.querySelectorAll('.page-section');
-        for (var s = 0; s < sections.length; s++) {
-          sections[s].classList.remove('active');
-        }
+        for (var s = 0; s < sections.length; s++) sections[s].classList.remove('active');
         var sec = document.getElementById('page-' + targetPage);
         if (sec) sec.classList.add('active');
         document.getElementById('top-page-label').textContent = pageTitles[targetPage] || targetPage;
         closeDrawer();
       }
 
+      function syncUserForms(user) {
+        var cVal = (user.country === 'Ayiti') ? 'Ayiti' : 'Lòt peyi';
+        document.getElementById('live-country').value = cVal;
+        document.getElementById('live-verified').checked = Boolean(user.verified);
+        document.getElementById('set-country').value = cVal;
+        document.getElementById('set-signature').value = user.signature || '';
+        document.getElementById('set-acc-type').value = user.isPro ? 'professional' : 'personal';
+
+        var addr = user.address || {};
+        document.getElementById('addr-country').value = addr.country || cVal;
+        document.getElementById('addr-region').value = addr.region || '';
+        document.getElementById('addr-city').value = addr.city || '';
+        document.getElementById('addr-street').value = addr.street || '';
+
+        var proBadge = user.isPro ? ' • Pwofesyonèl' : ' • Pèsonèl';
+        document.getElementById('d-name').textContent = fullUserName(user) + (user.signature ? ' (' + user.signature + ')' : '');
+        document.getElementById('d-meta').textContent = cVal + proBadge + ' • ' + user.email;
+      }
+
       function enterPlatform(user) {
         currentUser = user;
         try { localStorage.setItem(SESSION_KEY, user.email.toLowerCase()); } catch (e) {}
-
-        var cVal = (user.country === 'Ayiti') ? 'Ayiti' : 'Lòt peyi';
-        document.getElementById('live-country').value = cVal;
-        document.getElementById('set-country').value = cVal;
-        document.getElementById('d-name').textContent = fullUserName(user);
-        document.getElementById('d-meta').textContent = cVal + ' • ' + user.email;
-
+        syncUserForms(user);
         document.getElementById('auth-screen').style.display = 'none';
         document.getElementById('app-screen').classList.add('active');
         renderAllPages();
@@ -1062,7 +1097,11 @@
           lastName: lastName,
           phone: phone,
           country: country,
-          secret: pass1
+          secret: pass1,
+          verified: false,
+          isPro: false,
+          signature: '',
+          address: { country: country, region: '', city: '', street: '' }
         };
         users[email] = newUser;
         saveUsers(users);
@@ -1194,9 +1233,7 @@
           }, 2000);
         }
 
-        function cancelHold() {
-          clearTimeout(holdTimer);
-        }
+        function cancelHold() { clearTimeout(holdTimer); }
 
         reactBtn.addEventListener('mousedown', startHold);
         reactBtn.addEventListener('touchstart', startHold, { passive: true });
@@ -1208,10 +1245,7 @@
         });
 
         reactBtn.addEventListener('click', function() {
-          if (longPressed) {
-            longPressed = false;
-            return;
-          }
+          if (longPressed) { longPressed = false; return; }
           if (pickerEl.classList.contains('open')) return;
           applyQuickLike();
         });
@@ -1221,10 +1255,7 @@
           emChoices[k].addEventListener('click', function() {
             var chosen = this.getAttribute('data-em');
             item.reaction = chosen;
-            if (!item.reacted) {
-              item.reacted = true;
-              item.likes++;
-            }
+            if (!item.reacted) { item.reacted = true; item.likes++; }
             pickerEl.classList.remove('open');
             saveState();
             renderAllPages();
@@ -1233,10 +1264,7 @@
         }
 
         box.querySelector('.js-share').addEventListener('click', function() {
-          item.shares++;
-          saveState();
-          renderAllPages();
-          showToast('↗️');
+          item.shares++; saveState(); renderAllPages(); showToast('↗️');
         });
 
         box.querySelector('.js-comment-toggle').addEventListener('click', function() {
@@ -1244,10 +1272,7 @@
         });
 
         box.querySelector('.js-save').addEventListener('click', function() {
-          item.saved = !item.saved;
-          saveState();
-          renderAllPages();
-          showToast(item.saved ? '🔖' : '✕');
+          item.saved = !item.saved; saveState(); renderAllPages(); showToast(item.saved ? '🔖' : '✕');
         });
 
         box.querySelector('.js-cform').addEventListener('submit', function(ev) {
@@ -1416,9 +1441,7 @@
               '<div style="font-weight:800;font-size:14px;">' + st.host + ' <span class="muted">(' + st.country + ')</span></div>' +
               '<div><button type="button" class="mini-btn js-watch">👁️ / 🎧</button></div>';
             card.querySelector('.js-watch').addEventListener('click', function() {
-              st.viewers++;
-              saveState();
-              renderLiveStreams();
+              st.viewers++; saveState(); renderLiveStreams();
             });
             wrap.appendChild(card);
           })(appState.liveStreams[i]);
@@ -1431,19 +1454,10 @@
         var txt = inp.value.trim();
         if (!txt) return;
         appState.boukPosts.unshift({
-          id: 'b_' + Date.now(),
-          author: currentUser ? fullUserName(currentUser) : 'Manm',
-          text: txt,
-          reaction: '❤️',
-          reacted: false,
-          likes: 0,
-          shares: 0,
-          saved: false,
-          comments: []
+          id: 'b_' + Date.now(), author: currentUser ? fullUserName(currentUser) : 'Manm',
+          text: txt, reaction: '❤️', reacted: false, likes: 0, shares: 0, saved: false, comments: []
         });
-        inp.value = '';
-        saveState();
-        renderBouk();
+        inp.value = ''; saveState(); renderBouk();
       });
 
       document.getElementById('video-upload-form').addEventListener('submit', function(e) {
@@ -1452,33 +1466,16 @@
         var fInp = document.getElementById('video-file');
         var title = tInp.value.trim();
         if (!title) return;
-
         function pushVid(vSrc) {
           appState.videos.unshift({
-            id: 'v_' + Date.now(),
-            title: title,
-            src: vSrc || '',
-            reaction: '❤️',
-            reacted: false,
-            likes: 0,
-            shares: 0,
-            saved: false,
-            comments: []
+            id: 'v_' + Date.now(), title: title, src: vSrc || '',
+            reaction: '❤️', reacted: false, likes: 0, shares: 0, saved: false, comments: []
           });
-          tInp.value = '';
-          fInp.value = '';
-          saveState();
-          renderVideos();
-          showToast('🎬 ✓');
+          tInp.value = ''; fInp.value = ''; saveState(); renderVideos(); showToast('🎬 ✓');
         }
-
         if (fInp.files && fInp.files[0]) {
-          var r = new FileReader();
-          r.onload = function(ev) { pushVid(ev.target.result); };
-          r.readAsDataURL(fInp.files[0]);
-        } else {
-          pushVid('');
-        }
+          var r = new FileReader(); r.onload = function(ev) { pushVid(ev.target.result); }; r.readAsDataURL(fInp.files[0]);
+        } else { pushVid(''); }
       });
 
       document.getElementById('photo-upload-form').addEventListener('submit', function(e) {
@@ -1487,34 +1484,16 @@
         var cInp = document.getElementById('photo-caption');
         var cap = cInp.value.trim();
         var author = currentUser ? fullUserName(currentUser) : 'Manm';
-
         function pushPhoto(imgSrc) {
           appState.photos.unshift({
-            id: 'p_' + Date.now(),
-            author: author,
-            caption: cap,
-            src: imgSrc || defaultBannerSVG(),
-            reaction: '❤️',
-            reacted: false,
-            likes: 0,
-            shares: 0,
-            saved: false,
-            comments: []
+            id: 'p_' + Date.now(), author: author, caption: cap, src: imgSrc || defaultBannerSVG(),
+            reaction: '❤️', reacted: false, likes: 0, shares: 0, saved: false, comments: []
           });
-          cInp.value = '';
-          fInp.value = '';
-          saveState();
-          renderPhotos();
-          showToast('🖼️ ✓');
+          cInp.value = ''; fInp.value = ''; saveState(); renderPhotos(); showToast('🖼️ ✓');
         }
-
         if (fInp.files && fInp.files[0]) {
-          var r = new FileReader();
-          r.onload = function(ev) { pushPhoto(ev.target.result); };
-          r.readAsDataURL(fInp.files[0]);
-        } else {
-          pushPhoto(defaultBannerSVG());
-        }
+          var r = new FileReader(); r.onload = function(ev) { pushPhoto(ev.target.result); }; r.readAsDataURL(fInp.files[0]);
+        } else { pushPhoto(defaultBannerSVG()); }
       });
 
       document.getElementById('music-upload-form').addEventListener('submit', function(e) {
@@ -1523,34 +1502,63 @@
         var fInp = document.getElementById('music-file');
         var title = tInp.value.trim();
         if (!title) return;
-
         function pushAudio(aSrc) {
           appState.tracks.unshift({
-            id: 'm_' + Date.now(),
-            title: title,
-            src: aSrc || '',
-            reaction: '❤️',
-            reacted: false,
-            likes: 0,
-            shares: 0,
-            saved: false,
-            comments: []
+            id: 'm_' + Date.now(), title: title, src: aSrc || '',
+            reaction: '❤️', reacted: false, likes: 0, shares: 0, saved: false, comments: []
           });
-          tInp.value = '';
-          fInp.value = '';
-          saveState();
-          renderMusic();
-          showToast('🎵 ✓');
+          tInp.value = ''; fInp.value = ''; saveState(); renderMusic(); showToast('🎵 ✓');
         }
-
         if (fInp.files && fInp.files[0]) {
-          var r = new FileReader();
-          r.onload = function(ev) { pushAudio(ev.target.result); };
-          r.readAsDataURL(fInp.files[0]);
-        } else {
-          pushAudio('');
-        }
+          var r = new FileReader(); r.onload = function(ev) { pushAudio(ev.target.result); }; r.readAsDataURL(fInp.files[0]);
+        } else { pushAudio(''); }
       });
+
+      // Moun anliy: Pwofesyonèl = Abòne | Pa pwofesyonèl = Mande zanmi
+      function renderOnlinePeople() {
+        var wrap = document.getElementById('online-people-list');
+        wrap.innerHTML = '';
+        for (var i = 0; i < appState.onlinePeople.length; i++) {
+          (function(person) {
+            var row = document.createElement('div');
+            row.className = 'live-stream-card';
+
+            var isSub = appState.subscribedTo.indexOf(person.name) !== -1;
+            var isReq = appState.friendRequestsSent.indexOf(person.name) !== -1;
+
+            var btnHtml = person.isPro
+              ? '<button type="button" class="mini-btn js-action" style="background:' + (isSub ? '#10b981;color:#05130d' : 'var(--bg-2)') + ';">' + (isSub ? 'Abòne ✓' : 'Abòne') + '</button>'
+              : '<button type="button" class="mini-btn js-action">' + (isReq ? 'Demann voye ✓' : 'Mande zanmi') + '</button>';
+
+            row.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<div><span class="online-dot"></span><strong>' + person.name + '</strong> <span class="muted">(' + person.role + ')</span></div>' +
+                btnHtml +
+              '</div>';
+
+            row.querySelector('.js-action').addEventListener('click', function() {
+              if (person.isPro) {
+                if (!isSub) {
+                  appState.subscribedTo.push(person.name);
+                  addHistory('Abòne ak ' + person.name);
+                  showToast('Abòne ak ' + person.name);
+                }
+              } else {
+                if (!isReq) {
+                  appState.friendRequestsSent.push(person.name);
+                  addHistory('Mande zanmi: ' + person.name);
+                  showToast('Demann zanmi voye bay ' + person.name);
+                }
+              }
+              saveState();
+              renderOnlinePeople();
+              renderHistory();
+            });
+
+            wrap.appendChild(row);
+          })(appState.onlinePeople[i]);
+        }
+      }
 
       document.getElementById('invite-form').addEventListener('submit', function(e) {
         e.preventDefault();
@@ -1565,27 +1573,53 @@
         showToast('👥 ✓');
       });
 
+      // Profil: ranpli adrès epi verifye kont lan
+      document.getElementById('address-verify-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!currentUser) return;
+        var addr = {
+          country: document.getElementById('addr-country').value.trim(),
+          region: document.getElementById('addr-region').value.trim(),
+          city: document.getElementById('addr-city').value.trim(),
+          street: document.getElementById('addr-street').value.trim()
+        };
+        currentUser.address = addr;
+        currentUser.verified = true;
+        if (addr.country === 'Ayiti' || addr.country === 'Lòt peyi') {
+          currentUser.country = addr.country;
+        }
+        var users = getUsers();
+        users[currentUser.email.toLowerCase()] = currentUser;
+        saveUsers(users);
+        syncUserForms(currentUser);
+        document.getElementById('addr-msg').textContent = 'Adrès anrejistre epi kont lan verifye.';
+        addHistory('Verifye adrès & kont');
+        renderProfile();
+        checkLiveEligibility();
+        showToast('✓ Verifye');
+      });
+
+      // Paramèt: siyati + kont pwofesyonèl oswa pèsonèl
       document.getElementById('settings-form').addEventListener('submit', function(e) {
         e.preventDefault();
         if (!currentUser) return;
+        var sig = document.getElementById('set-signature').value.trim();
+        var accType = document.getElementById('set-acc-type').value;
         var cVal = document.getElementById('set-country').value;
         var newPass = document.getElementById('set-pass').value;
-        var users = getUsers();
-        var uKey = currentUser.email.toLowerCase();
 
+        currentUser.signature = sig;
+        currentUser.isPro = (accType === 'professional');
         currentUser.country = cVal;
-        if (newPass && newPass.length >= 4) {
-          currentUser.secret = newPass;
-        }
-        if (users[uKey]) {
-          users[uKey] = currentUser;
-          saveUsers(users);
-        }
-        document.getElementById('live-country').value = cVal;
-        document.getElementById('d-meta').textContent = cVal + ' • ' + currentUser.email;
+        if (newPass && newPass.length >= 4) currentUser.secret = newPass;
+
+        var users = getUsers();
+        users[currentUser.email.toLowerCase()] = currentUser;
+        saveUsers(users);
+        syncUserForms(currentUser);
         document.getElementById('set-pass').value = '';
         document.getElementById('set-msg').textContent = 'Paramèt anrejistre.';
-        addHistory('Mizajou paramèt (' + cVal + ')');
+        addHistory('Mizajou paramèt (' + (currentUser.isPro ? 'Pwofesyonèl' : 'Pèsonèl') + ')');
         renderProfile();
         showToast('⚙️ ✓');
       });
@@ -1593,9 +1627,7 @@
       function renderBouk() {
         var wrap = document.getElementById('bouk-feed');
         wrap.innerHTML = '';
-        for (var i = 0; i < appState.boukPosts.length; i++) {
-          wrap.appendChild(renderIconCard(appState.boukPosts[i]));
-        }
+        for (var i = 0; i < appState.boukPosts.length; i++) wrap.appendChild(renderIconCard(appState.boukPosts[i]));
       }
 
       function renderVideos() {
@@ -1664,17 +1696,17 @@
       }
 
       function renderProfile() {
-        var wrap = document.getElementById('profile-details');
+        var wrap = document.getElementById('profile-summary');
         if (!wrap) return;
         var u = currentUser || {};
+        var addr = u.address || {};
+        var addrText = [addr.street, addr.city, addr.region, addr.country].filter(Boolean).join(', ') || 'Poko ranpli';
         wrap.innerHTML =
-          '<div class="live-stream-card">' +
-            '<div><strong>Non:</strong> ' + fullUserName(u) + '</div>' +
-            '<div><strong>Imel:</strong> ' + (u.email || '-') + '</div>' +
-            '<div><strong>Telefòn:</strong> ' + (u.phone || '-') + '</div>' +
-            '<div><strong>Peyi:</strong> ' + (u.country || 'Ayiti') + '</div>' +
-            '<div><strong>Zanmi:</strong> ' + appState.friends.length + '</div>' +
-          '</div>';
+          '<div><strong>Non:</strong> ' + fullUserName(u) + '</div>' +
+          '<div><strong>Siyati:</strong> ' + (u.signature || '-') + '</div>' +
+          '<div><strong>Kalite kont:</strong> ' + (u.isPro ? 'Pwofesyonèl' : 'Pèsonèl') + '</div>' +
+          '<div><strong>Verifye:</strong> <span class="' + (u.verified ? 'status-approved' : 'status-pending') + '">' + (u.verified ? 'Wi (Verifye)' : 'Non (Poko verifye)') + '</span></div>' +
+          '<div><strong>Adrès:</strong> ' + addrText + '</div>';
       }
 
       function renderAllPages() {
@@ -1682,6 +1714,7 @@
         renderBouk();
         renderBousTopups();
         renderHistory();
+        renderOnlinePeople();
         renderFriends();
         renderLiveStreams();
         renderVideos();
