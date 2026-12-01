@@ -4869,8 +4869,439 @@
       }
 
       ctx.restore();
+  }
+
+  
+          // --- 1. KASE AN FÒM L LÈ L RIVE NAN LIMIT TAB / EKRAN JWÈ A ---
+    function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) return;
+
+      var centerIdx = 0;
+      for (var c = 0; c < chain.length; c++) {
+        if (chain[c]._side === 'center') {
+          centerIdx = c;
+          break;
+        }
+      }
+      
+      var uLong = 46;
+      var uShort = 23;
+      var placements = [];
+
+      // Limit orizontal ki adapte ak lajè ekran jwè a pou l kase avan l soti nan tab la
+      var halfLimitX = Math.max(58, (cssW * 0.44) - uShort);
+      var lineGap = uLong + 18;
+
+      function addRect(x, y, w, h, a, b, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: a, b: b, vertical: vertical });
+      }
+
+      // Pyès santral
+      var ct = chain[centerIdx];
+      var cDouble = (ct[0] === ct[1]);
+      var cw = cDouble ? uShort : uLong;
+      var ch = cDouble ? uLong : uShort;
+      addRect(-cw / 2, -ch / 2, cw, ch, ct[0], ct[1], cDouble);
+
+      // Branch ADWAT: kase an L lè l depase halfLimitX
+      var rCursorX = cw / 2;
+      var rRowY = 0;
+      var rDir = 1; // 1: agòch->adwat, -1: adwat->agòch
+
+      for (var r = centerIdx + 1; r < chain.length; r++) {
+        var rt = chain[r];
+        var rDouble = (rt[0] === rt[1]);
+        var rMatch = rt[0];
+        var rOpen = rt[1];
+
+        var rw = rDouble ? uShort : uLong;
+        var rh = rDouble ? uLong : uShort;
+        var nextX = (rDir > 0) ? (rCursorX + rw) : (rCursorX - rw);
+
+        var hitRightBound = (rDir > 0 && nextX > halfLimitX);
+        var hitLeftBound = (rDir < 0 && nextX < -halfLimitX);
+
+        if (hitRightBound || hitLeftBound) {
+          var rTurnX = (rDir > 0) ? (rCursorX - uShort) : rCursorX;
+          var rTurnY = rRowY - uShort / 2;
+          addRect(rTurnX, rTurnY, uShort, uLong, rMatch, rOpen, true);
+
+          rRowY = rTurnY + uLong + lineGap - uShort / 2;
+          rDir = -rDir;
+          rCursorX = (rDir < 0) ? (rTurnX + uShort) : rTurnX;
+          continue;
+        }
+
+        var rx = (rDir > 0) ? rCursorX : (rCursorX - rw);
+        var ry = rRowY - rh / 2;
+        var rLeftPip = (rDir > 0) ? rMatch : rOpen;
+        var rRightPip = (rDir > 0) ? rOpen : rMatch;
+        addRect(rx, ry, rw, rh, rLeftPip, rRightPip, rDouble);
+        rCursorX = nextX;
+      }
+
+      // Branch AGÒCH: kase an L lè l depase -halfLimitX
+      var lCursorX = -cw / 2;
+      var lRowY = 0;
+      var lDir = -1; // -1: adwat->agòch, 1: agòch->adwat
+
+      for (var l = centerIdx - 1; l >= 0; l--) {
+        var lt = chain[l];
+        var lDouble = (lt[0] === lt[1]);
+        var lMatch = lt[1];
+        var lOpen = lt[0];
+
+        var lw = lDouble ? uShort : uLong;
+        var lh = lDouble ? uLong : uShort;
+        var nextLX = (lDir < 0) ? (lCursorX - lw) : (lCursorX + lw);
+
+        var hitLeftBoundL = (lDir < 0 && nextLX < -halfLimitX);
+        var hitRightBoundL = (lDir > 0 && nextLX > halfLimitX);
+
+        if (hitLeftBoundL || hitRightBoundL) {
+          var lTurnX = (lDir < 0) ? lCursorX : (lCursorX - uShort);
+          var lTurnY = lRowY + uShort / 2 - uLong;
+          addRect(lTurnX, lTurnY, uShort, uLong, lOpen, lMatch, true);
+
+          lRowY = lTurnY - lineGap + uShort / 2;
+          lDir = -lDir;
+          lCursorX = (lDir > 0) ? (lTurnX + uShort) : lTurnX;
+          continue;
+        }
+
+        var lx = (lDir < 0) ? (lCursorX - lw) : lCursorX;
+        var ly = lRowY - lh / 2;
+        var lLeftPip = (lDir < 0) ? lOpen : lMatch;
+        var lRightPip = (lDir < 0) ? lMatch : lOpen;
+        addRect(lx, ly, lw, lh, lLeftPip, lRightPip, lDouble);
+        lCursorX = nextLX;
+      }
+
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var p = 0; p < placements.length; p++) {
+        var pl = placements[p];
+        if (pl.x < minX) minX = pl.x;
+        if (pl.x + pl.w > maxX) maxX = pl.x + pl.w;
+        if (pl.y < minY) minY = pl.y;
+        if (pl.y + pl.h > maxY) maxY = pl.y + pl.h;
+      }
+
+      var spanW = Math.max(1, maxX - minX);
+      var spanH = Math.max(1, maxY - minY);
+      var pad = 14;
+      var scale = Math.min(1.0, (cssW - pad) / spanW, (cssH - pad) / spanH);
+
+      var centerX = (minX + maxX) / 2;
+      var centerY = (minY + maxY) / 2;
+      var drawCenterX = cssW / 2 + dominoPanOffsetX;
+      var drawCenterY = cssH / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: drawCenterX + (wx - centerX) * scale,
+          y: drawCenterY + (wy - centerY) * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(lCursorX, lRowY);
+      lastDropTargets.right = toCanvasPt(rCursorX, rRowY);
+
+      ctx.save();
+      ctx.translate(drawCenterX, drawCenterY);
+      ctx.scale(scale, scale);
+      ctx.translate(-centerX, -centerY);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lCursorX, lRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rCursorX, rRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
     }
- 
+
+    // --- 2. KALKIL BÈL JWÈT, NÒT (8.3 VIP), KLASMAN PWOFILL & FENÈT MITAN EKRAN ---
+    function ensureDominoSeatStats() {
+      if (!dominoMatch || !dominoMatch.seats) return;
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        var s = dominoMatch.seats[i];
+        if (typeof s.niceMoves !== 'number') s.niceMoves = 0;
+        if (typeof s.passesCaused !== 'number') s.passesCaused = 0;
+        if (typeof s.tilesPlayed !== 'number') s.tilesPlayed = 0;
+      }
+    }
+
+    function recordNicePlayStats(actorIdx, playedTile) {
+      if (!dominoMatch || !dominoMatch.seats || !dominoMatch.seats[actorIdx]) return;
+      ensureDominoSeatStats();
+      var actor = dominoMatch.seats[actorIdx];
+      actor.tilesPlayed += 1;
+      actor.niceMoves += 1;
+      if (playedTile && playedTile[0] === playedTile[1]) {
+        actor.niceMoves += 1.2; // doub byen plase
+      }
+
+      // Tcheke si pwochen jwè a pa gen pyès ki koresponn ak nouvo bout ouvri yo (li pral pase / bloke)
+      var len = dominoMatch.seats.length;
+      var nextIdx = (actorIdx + 1) % len;
+      var nextSeat = dominoMatch.seats[nextIdx];
+      if (nextSeat && nextSeat.hand) {
+        var hasMatch = false;
+        for (var h = 0; h < nextSeat.hand.length; h++) {
+          var t = nextSeat.hand[h];
+          if (t[0] === dominoMatch.leftEnd || t[1] === dominoMatch.leftEnd ||
+              t[0] === dominoMatch.rightEnd || t[1] === dominoMatch.rightEnd) {
+            hasMatch = true;
+            break;
+          }
+        }
+        if (!hasMatch) {
+          actor.passesCaused += 1;
+          actor.niceMoves += 1.5; // fè lòt jwè pase / bloke advèsè
+        }
+      }
+    }
+
+    var _origPlayTileOnSide2 = playTileOnSide;
+    playTileOnSide = function(index, side) {
+      var prevTile = (dominoMatch && dominoMatch.seats && dominoMatch.seats[0] && dominoMatch.seats[0].hand)
+        ? dominoMatch.seats[0].hand[index] : null;
+      var prevLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      _origPlayTileOnSide2(index, side);
+      var nextLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      if (nextLen > prevLen) {
+        recordNicePlayStats(0, prevTile);
+      }
+    };
+
+    var _origExecuteSeatMove2 = executeSeatMove;
+    executeSeatMove = function(seatIdx) {
+      var seat = (dominoMatch && dominoMatch.seats) ? dominoMatch.seats[seatIdx] : null;
+      var prevChainLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      var beforeHand = seat && seat.hand ? seat.hand.slice() : [];
+
+      _origExecuteSeatMove2(seatIdx);
+
+      var afterChainLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      if (afterChainLen > prevChainLen && seat && seat.hand) {
+        var played = null;
+        for (var i = 0; i < beforeHand.length; i++) {
+          var cand = beforeHand[i];
+          var stillInHand = false;
+          for (var j = 0; j < seat.hand.length; j++) {
+            if (seat.hand[j][0] === cand[0] && seat.hand[j][1] === cand[1]) {
+              stillInHand = true;
+              break;
+            }
+          }
+          if (!stillInHand) {
+            played = cand;
+            break;
+          }
+        }
+        recordNicePlayStats(seatIdx, played);
+      }
+    };
+
+    function computeMatchLeaderboard(winnerType, winnerDisplayName, winnerPayout) {
+      ensureDominoSeatStats();
+      var rows = [];
+      var wNameLow = (winnerDisplayName || '').toLowerCase();
+
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        var s = dominoMatch.seats[i];
+        var leftPts = sumHandPoints(s.hand || []);
+        var isWinner = false;
+
+        if (dominoMatch.teamMode === '2v2') {
+          var teamAWon = (winnerType === 'player');
+          isWinner = teamAWon ? (s.team === 'A') : (s.team !== 'A');
+        } else {
+          isWinner = (s.name || '').toLowerCase() === wNameLow || (winnerType === 'player' && s.isHuman);
+        }
+
+        // Kalkil bèl jwèt: nòt sou 10 (tankou 8.3, 9.1) ki rekonpanse bèl jwèt, pas/blokaj, ak mwens pwen
+        var rawScore = 6.2 + (s.niceMoves * 0.55) + (s.passesCaused * 0.7) + (isWinner ? 1.2 : 0) - (leftPts * 0.04);
+        var rating = Math.max(4.5, Math.min(9.9, Number(rawScore.toFixed(1))));
+
+        // Se ganyan match la sèlman ki touche revni pati a
+        var earnedJB = 0;
+        if (!dominoMatch.practice && isWinner) {
+          if (dominoMatch.teamMode === '2v2') {
+            earnedJB = Math.round(winnerPayout / 2);
+          } else {
+            earnedJB = winnerPayout;
+          }
+        }
+
+        rows.push({
+          name: s.name,
+          avatarDataUrl: s.avatarDataUrl || '',
+          isWinner: isWinner,
+          earnedJB: earnedJB,
+          rating: rating,
+          niceMoves: s.niceMoves,
+          passesCaused: s.passesCaused,
+          leftPts: leftPts
+        });
+      }
+
+      // Klase jwè yo: ganyan anvan, apre pi gwo nòt bèl jwèt la
+      rows.sort(function(a, b) {
+        if (a.isWinner !== b.isWinner) return a.isWinner ? -1 : 1;
+        if (b.rating !== a.rating) return b.rating - a.rating;
+        return a.leftPts - b.leftPts;
+      });
+
+      // Meyè jwè (MVP): pi gwo nòt bèl jwèt la, menmsi li pa genyen (li resevwa VIP, pa revni si l pa genyen)
+      var bestIdx = 0;
+      for (var k = 1; k < rows.length; k++) {
+        if (rows[k].rating > rows[bestIdx].rating) {
+          bestIdx = k;
+        }
+      }
+      if (rows[bestIdx]) {
+        rows[bestIdx].isMvp = true;
+      }
+
+      return rows;
+    }
+
+    function ensureCenterWinnerModal() {
+      if (document.getElementById('jb-match-summary-modal')) return;
+      var modal = document.createElement('div');
+      modal.id = 'jb-match-summary-modal';
+      modal.className = 'modal-backdrop';
+      modal.style.display = 'none';
+      modal.style.zIndex = '980';
+      modal.innerHTML =
+        '<div class="modal-card" style="max-width: 430px; margin: 7% auto; max-height: 86vh; overflow-y: auto;">' +
+          '<h3 id="jb-modal-congrats-title" style="color: #4ade80; text-align: center; font-size: 1.2rem; margin-bottom: 4px;"></h3>' +
+          '<p id="jb-modal-pot-line" style="text-align: center; color: #fde047; font-weight: 800; margin-bottom: 12px;"></p>' +
+          '<div id="jb-modal-leaderboard-list" class="clean-list" style="margin-bottom: 14px;"></div>' +
+          '<div class="btn-row" style="justify-content: center;">' +
+            '<button type="button" class="btn-success" onclick="closeCenterSummaryAndReplay()">Rejwe</button>' +
+            '<button type="button" class="btn-ghost" onclick="closeCenterSummaryAndBack()">←</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+    }
+
+    function closeCenterSummaryAndReplay() {
+      var m = document.getElementById('jb-match-summary-modal');
+      if (m) m.style.display = 'none';
+      replayDominoMatch();
+    }
+
+    function closeCenterSummaryAndBack() {
+      var m = document.getElementById('jb-match-summary-modal');
+      if (m) m.style.display = 'none';
+      returnFromDominoGame();
+    }
+
+    var _origFinishDominoWithWinner2 = finishDominoWithWinner;
+    finishDominoWithWinner = function(winnerType, winnerDisplayName) {
+      _origFinishDominoWithWinner2(winnerType, winnerDisplayName);
+
+      // Kache banyè anba a pou mesaj la monte nan mitan ekran an
+      var bottomBanner = document.getElementById('domino-winner-panel');
+      if (bottomBanner) bottomBanner.style.display = 'none';
+
+      ensureCenterWinnerModal();
+
+      var grossPot = dominoMatch.practice ? 0 : (dominoMatch.pot || 0);
+      var fee = dominoMatch.practice ? 0 : Math.round(grossPot * 0.10);
+      var winnerPayout = dominoMatch.practice ? 0 : (grossPot - fee);
+
+      document.getElementById('jb-modal-congrats-title').textContent = 'Felisitasyon! ' + winnerDisplayName + ' genyen!';
+      document.getElementById('jb-modal-pot-line').textContent = 'Revni pati a: ' + fmtJB(winnerPayout);
+
+      var board = computeMatchLeaderboard(winnerType, winnerDisplayName, winnerPayout);
+      var listEl = document.getElementById('jb-modal-leaderboard-list');
+      listEl.innerHTML = '';
+
+      for (var i = 0; i < board.length; i++) {
+        var r = board[i];
+        var li = document.createElement('li');
+        li.className = 'row-between';
+        li.style.borderColor = r.isWinner ? 'rgba(74, 222, 128, 0.55)' : (r.isMvp ? 'rgba(250, 204, 21, 0.55)' : 'rgba(255, 255, 255, 0.08)');
+
+        var left = document.createElement('div');
+        left.className = 'btn-row';
+
+        var rankSpan = document.createElement('strong');
+        rankSpan.style.color = '#94a3b8';
+        rankSpan.textContent = '#' + (i + 1);
+
+        var av = document.createElement('span');
+        av.className = 'avatar-circle';
+        fillAvatarContainer(av, r.name, r.avatarDataUrl);
+
+        var infoCol = document.createElement('div');
+        var nameLine = document.createElement('div');
+        nameLine.style.fontWeight = '700';
+        nameLine.textContent = r.name + (r.isWinner ? ' • Ganyan' : '');
+
+        var tagsLine = document.createElement('div');
+        tagsLine.style.fontSize = '0.78rem';
+        tagsLine.style.color = '#fde047';
+        tagsLine.textContent = r.rating.toFixed(1) + ' VIP' + (r.isMvp ? ' • Meyè Jwè' : '') + ' • Pas/Blok: ' + r.passesCaused;
+
+        infoCol.appendChild(nameLine);
+        infoCol.appendChild(tagsLine);
+
+        left.appendChild(rankSpan);
+        left.appendChild(av);
+        left.appendChild(infoCol);
+
+        var rightCol = document.createElement('div');
+        rightCol.style.textAlign = 'right';
+        rightCol.style.fontWeight = '800';
+        rightCol.style.color = r.earnedJB > 0 ? '#4ade80' : '#cbd5e1';
+        rightCol.textContent = (r.earnedJB > 0 ? '+' : '') + fmtJB(r.earnedJB);
+
+        li.appendChild(left);
+        li.appendChild(rightCol);
+        listEl.appendChild(li);
+      }
+
+      document.getElementById('jb-match-summary-modal').style.display = 'block';
+    };
+
     refreshAuthState(true);
   </script>
 </body>
