@@ -5,427 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>JB-WORLD | Domino Pro</title>
   <style>
-    :root {
-      --bg-dark: #07121a;
-      --panel-bg: #0f2230;
-      --accent-gold: #f5b700;
-      --accent-cyan: #22d3ee;
-      --accent-green: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --felt-1: #115e38;
-      --felt-2: #08331e;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; user-select: none; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #132c40 0%, var(--bg-dark) 75%);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #07121a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 10px;
       gap: 10px;
     }
-
     .topbar {
       width: 100%;
       max-width: 680px;
-      background: rgba(15, 34, 48, 0.92);
-      border: 1px solid rgba(245, 183, 0, 0.28);
-      border-radius: 14px;
+      background: #0f2230;
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      border-radius: 12px;
       padding: 10px 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
-      gap: 10px;
     }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent-gold), #d97706);
-      color: #07121a;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .brand-title { font-weight: 800; color: #f5b700; }
     button {
-      background: #1b364b;
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
+      background: #1d3c54;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
-
-    button:hover {
-      background: #244762;
-      border-color: rgba(245, 183, 0, 0.45);
-    }
-
-    button:active {
-      transform: scale(0.96);
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--accent-gold), #eab308);
-      color: #08121a;
+    button.gold {
+      background: #f5b700;
+      color: #07121a;
       border: none;
-      font-weight: 800;
     }
-
-    button.primary:hover {
-      filter: brightness(1.06);
-    }
-
-    .game-shell {
+    .game-wrap {
       width: 100%;
       max-width: 680px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
-    .hud-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 34, 48, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
+    .hud {
+      background: #0f2230;
+      border-radius: 10px;
       padding: 8px 12px;
-      font-size: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge-ends {
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-family: monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 13px;
     }
-
-    .turn-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .turn-pill.wait {
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.25);
-    }
-
-    .table-stage {
-      position: relative;
+    .stage {
       width: 100%;
-      height: 310px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 4px solid #3d2314;
-      box-shadow:
-        inset 0 0 45px rgba(0, 0, 0, 0.65),
-        0 14px 32px rgba(0, 0, 0, 0.55);
-      background: radial-gradient(circle at center, var(--felt-1) 0%, var(--felt-2) 100%);
-    }
-
-    #domino-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .status-toast {
-      position: absolute;
-      left: 50%;
-      bottom: 10px;
-      transform: translateX(-50%);
-      background: rgba(7, 18, 26, 0.88);
-      border: 1px solid rgba(245, 183, 0, 0.35);
-      color: #fef08a;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .hand-panel {
-      background: rgba(15, 34, 48, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hand-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .hand-tiles {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-height: 76px;
-    }
-
-    .domino-btn {
-      width: 44px;
-      height: 74px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #e9eef3 100%);
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 5px 0 #94a3b8, 0 8px 14px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 4px;
-      cursor: grab;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-    }
-
-    .domino-btn:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent-gold);
-    }
-
-    .domino-btn.playable {
-      border-color: #10b981;
-      box-shadow: 0 5px 0 #059669, 0 0 12px rgba(16, 185, 129, 0.35);
-    }
-
-    .domino-btn.disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .pip-face {
-      width: 100%;
-      height: 28px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      place-items: center;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0f172a;
-    }
-
-    .dot.red {
-      background: #dc2626;
-    }
-
-    .divider-line {
-      width: 82%;
-      height: 2px;
-      background: #64748b;
-      border-radius: 2px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 9, 15, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 360px;
-      background: #102433;
-      border: 1px solid rgba(245, 183, 0, 0.45);
+      height: 300px;
       border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      border: 4px solid #3d2314;
+      background: radial-gradient(circle, #115e38 0%, #072e1b 100%);
+      overflow: hidden;
     }
-
-    .modal-card h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: var(--accent-gold);
+    #domino-canvas { width: 100%; height: 100%; display: block; }
+    .hand-box {
+      background: #0f2230;
+      border-radius: 12px;
+      padding: 10px;
     }
-
-    .modal-card p {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: #cbd5e1;
+    .hand-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
     }
+    .tile-btn {
+      width: 42px;
+      height: 70px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 0;
+    }
+    .tile-btn.can-play {
+      border-color: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .tile-sep { width: 75%; height: 2px; background: #64748b; }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">
-      <div class="brand-badge">JB-WORLD</div>
-      <div>
-        <div class="brand-title">Domino Pro</div>
-        <div class="brand-sub">Kòmanse orizontal • Vire san pile</div>
-      </div>
+    <div>
+      <div class="brand-title">JB-WORLD • DOMINO</div>
+      <div id="status-msg" style="font-size:12px;color:#94a3b8;">Kòmanse orizontal • Vire san pile</div>
     </div>
-    <div class="controls">
-      <button id="btn-sound" type="button">🔊 Son: ON</button>
-      <button id="btn-pass" type="button">Pyòch / Pase</button>
-      <button id="btn-new" class="primary" type="button">Nouvo Match</button>
+    <div style="display:flex;gap:6px;">
+      <button id="btn-draw" type="button">Pyòch / Pase</button>
+      <button id="btn-reset" class="gold" type="button">Nouvo Match</button>
     </div>
   </div>
 
-  <div class="game-shell">
-    <div class="hud-bar">
-      <div class="badge-ends" id="domino-ends-badge">[-] • [-] • 0</div>
-      <div id="scores-text">Ou: 0 pt | Advèsè: 0 pt</div>
-      <div class="turn-pill" id="turn-pill">Tou pa w</div>
+  <div class="game-wrap">
+    <div class="hud">
+      <span id="domino-ends-badge">[-] • [-] • 0</span>
+      <span id="score-label">Ou: 0 | Bot: 0</span>
+      <span id="turn-label">Tou pa w</span>
     </div>
 
-    <div class="table-stage" id="table-stage">
+    <div class="stage">
       <canvas id="domino-canvas"></canvas>
-      <div class="status-toast" id="status-toast">Klike sou yon pyès ki mache oswa trennen l sou tab la</div>
     </div>
 
-    <div class="hand-panel">
-      <div class="hand-header">
-        <span>Men w (<strong id="hand-count">0</strong> pyès)</span>
-        <span id="bot-count">Bot gen 7 pyès</span>
-      </div>
-      <div class="hand-tiles" id="hand-tiles"></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="result-modal">
-    <div class="modal-card">
-      <h2 id="modal-title">Rezilta Match la</h2>
-      <p id="modal-desc"></p>
-      <button class="primary" id="modal-replay" type="button">Jwe Ankò</button>
+    <div class="hand-box">
+      <div id="hand-info" style="font-size:12px;color:#94a3b8;">Men w</div>
+      <div id="hand-list" class="hand-list"></div>
     </div>
   </div>
 
   <script>
     (function() {
-      var soundEnabled = true;
       var panOffsetX = 0;
       var dragState = null;
       var lastDropTargets = { left: { x: 80, y: 120 }, right: { x: 180, y: 120 } };
-
-      var PIP_MAPS = {
-        0: [],
-        1: [4],
-        2: [0, 8],
-        3: [0, 4, 8],
-        4: [0, 2, 6, 8],
-        5: [0, 2, 4, 6, 8],
-        6: [0, 2, 3, 5, 6, 8]
-      };
-
-      var audioCtx = null;
-      function playTone(freq, duration, type) {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
-          }
-          if (!audioCtx) return;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = type || 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
-      }
-
-      function setStatus(msg) {
-        var el = document.getElementById('status-toast');
-        if (el) el.textContent = msg;
-      }
-
-      function createDoubleSixSet() {
-        var tiles = [];
-        for (var a = 0; a <= 6; a++) {
-          for (var b = a; b <= 6; b++) {
-            tiles.push([a, b]);
-          }
-        }
-        for (var i = tiles.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = tiles[i];
-          tiles[i] = tiles[j];
-          tiles[j] = tmp;
-        }
-        return tiles;
-      }
 
       var dominoMatch = {
         chain: [],
@@ -434,12 +144,33 @@
         deck: [],
         playerHand: [],
         botHand: [],
-        turnIndex: 0, // 0 = jwè (ou), 1 = bot
+        turnIndex: 0,
         playerScore: 0,
         botScore: 0,
         finished: false,
         passesInRow: 0
       };
+
+      function setMsg(text) {
+        var el = document.getElementById('status-msg');
+        if (el) el.textContent = text;
+      }
+
+      function makeSet() {
+        var arr = [];
+        for (var a = 0; a <= 6; a++) {
+          for (var b = a; b <= 6; b++) {
+            arr.push([a, b]);
+          }
+        }
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i];
+          arr[i] = arr[j];
+          arr[j] = t;
+        }
+        return arr;
+      }
 
       function canPlayTile(tile) {
         if (!tile || dominoMatch.finished) return false;
@@ -452,19 +183,18 @@
         );
       }
 
-      function placeTileOnSide(tile, side) {
+      function placeTile(tile, side) {
         if (!canPlayTile(tile) || dominoMatch.finished) return false;
         var a = tile[0];
         var b = tile[1];
 
         if (dominoMatch.chain.length === 0) {
-          var first = [a, b];
-          first._side = 'center';
-          dominoMatch.chain.push(first);
+          var centerPiece = [a, b];
+          centerPiece._side = 'center';
+          dominoMatch.chain.push(centerPiece);
           dominoMatch.leftEnd = a;
           dominoMatch.rightEnd = b;
           dominoMatch.passesInRow = 0;
-          playTone(320, 0.09, 'triangle');
           return true;
         }
 
@@ -473,14 +203,12 @@
             dominoMatch.chain.unshift([a, b]);
             dominoMatch.leftEnd = a;
             dominoMatch.passesInRow = 0;
-            playTone(360, 0.09, 'triangle');
             return true;
           }
           if (a === dominoMatch.leftEnd) {
             dominoMatch.chain.unshift([b, a]);
             dominoMatch.leftEnd = b;
             dominoMatch.passesInRow = 0;
-            playTone(360, 0.09, 'triangle');
             return true;
           }
         }
@@ -490,14 +218,12 @@
             dominoMatch.chain.push([a, b]);
             dominoMatch.rightEnd = b;
             dominoMatch.passesInRow = 0;
-            playTone(390, 0.09, 'triangle');
             return true;
           }
           if (b === dominoMatch.rightEnd) {
             dominoMatch.chain.push([b, a]);
             dominoMatch.rightEnd = a;
             dominoMatch.passesInRow = 0;
-            playTone(390, 0.09, 'triangle');
             return true;
           }
         }
@@ -505,309 +231,177 @@
         return false;
       }
 
-      function autoPlacePlayerTile(tileIndex) {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
-        var tile = dominoMatch.playerHand[tileIndex];
-        if (!tile || !canPlayTile(tile)) {
-          setStatus('Pyès sa a pa ka poze sou bout ki ouvè yo kounye a');
-          playTone(170, 0.12, 'sawtooth');
-          return;
-        }
-
-        var placed = false;
-        if (dominoMatch.chain.length === 0) {
-          placed = placeTileOnSide(tile, 'right');
-        } else if (
-          tile[0] === dominoMatch.rightEnd ||
-          tile[1] === dominoMatch.rightEnd
-        ) {
-          placed = placeTileOnSide(tile, 'right');
-        } else {
-          placed = placeTileOnSide(tile, 'left');
-        }
-
-        if (placed) {
-          dominoMatch.playerHand.splice(tileIndex, 1);
-          checkRoundEnd();
-          if (!dominoMatch.finished) {
-            dominoMatch.turnIndex = 1;
-            updateUI();
-            setTimeout(botTurn, 650);
-          } else {
-            updateUI();
-          }
-        }
-      }
-
-      function handPipSum(hand) {
-        var total = 0;
+      function sumHand(hand) {
+        var s = 0;
         for (var i = 0; i < hand.length; i++) {
-          total += hand[i][0] + hand[i][1];
+          s += hand[i][0] + hand[i][1];
         }
-        return total;
+        return s;
       }
 
-      function finishGame(winnerLabel, reason, ptsAwarded, winnerIsPlayer) {
-        dominoMatch.finished = true;
-        if (winnerIsPlayer) {
-          dominoMatch.playerScore += ptsAwarded;
-          playTone(587, 0.16, 'triangle');
-          setTimeout(function() { playTone(784, 0.24, 'triangle'); }, 150);
-        } else {
-          dominoMatch.botScore += ptsAwarded;
-          playTone(220, 0.25, 'sawtooth');
-        }
-
-        document.getElementById('modal-title').textContent = winnerLabel;
-        document.getElementById('modal-desc').textContent = reason + ' (+' + ptsAwarded + ' pt)';
-        document.getElementById('result-modal').classList.add('open');
-        updateUI();
-      }
-
-      function checkRoundEnd() {
+      function checkEnd() {
         if (dominoMatch.playerHand.length === 0) {
-          var pts = handPipSum(dominoMatch.botHand);
-          finishGame('Felisitasyon! Ou genyen!', 'Ou fini tout pyès ou yo premye.', pts, true);
+          dominoMatch.finished = true;
+          var pts = sumHand(dominoMatch.botHand);
+          dominoMatch.playerScore += pts;
+          setMsg('Ou genyen manch lan! +' + pts + ' pt');
           return;
         }
         if (dominoMatch.botHand.length === 0) {
-          var ptsBot = handPipSum(dominoMatch.playerHand);
-          finishGame('Bot la genyen manch lan', 'Bot la fini tout pyès li yo.', ptsBot, false);
+          dominoMatch.finished = true;
+          var bPts = sumHand(dominoMatch.playerHand);
+          dominoMatch.botScore += bPts;
+          setMsg('Bot la genyen manch lan! +' + bPts + ' pt');
           return;
         }
         if (dominoMatch.passesInRow >= 2 && dominoMatch.deck.length === 0) {
-          var pSum = handPipSum(dominoMatch.playerHand);
-          var bSum = handPipSum(dominoMatch.botHand);
-          if (pSum <= bSum) {
-            finishGame('Match bloke — Ou genyen!', 'Mwens pwen nan men w (' + pSum + ' kont ' + bSum + ').', Math.max(5, bSum - pSum), true);
+          dominoMatch.finished = true;
+          var pS = sumHand(dominoMatch.playerHand);
+          var bS = sumHand(dominoMatch.botHand);
+          if (pS <= bS) {
+            dominoMatch.playerScore += 5;
+            setMsg('Match bloke — Ou genyen (+5 pt)');
           } else {
-            finishGame('Match bloke — Bot la genyen', 'Mwens pwen nan men bot la (' + bSum + ' kont ' + pSum + ').', Math.max(5, pSum - bSum), false);
+            dominoMatch.botScore += 5;
+            setMsg('Match bloke — Bot la genyen (+5 pt)');
           }
         }
       }
 
-      function handlePlayerPassOrDraw() {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+      function botStep() {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 1) return;
+        for (var i = 0; i < dominoMatch.botHand.length; i++) {
+          var t = dominoMatch.botHand[i];
+          if (canPlayTile(t)) {
+            if (placeTile(t, 'right') || placeTile(t, 'left')) {
+              dominoMatch.botHand.splice(i, 1);
+              setMsg('Bot poze [' + t[0] + '|' + t[1] + ']');
+              checkEnd();
+              if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
+              renderAll();
+              return;
+            }
+          }
+        }
+        if (dominoMatch.deck.length > 0) {
+          dominoMatch.botHand.push(dominoMatch.deck.pop());
+          setMsg('Bot pyoche yon pyès...');
+          renderAll();
+          setTimeout(botStep, 500);
+          return;
+        }
+        dominoMatch.passesInRow++;
+        setMsg('Bot pase tou a');
+        checkEnd();
+        if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
+        renderAll();
+      }
 
-        var hasPlayable = false;
+      function playPlayerIndex(idx) {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+        var tile = dominoMatch.playerHand[idx];
+        if (!tile || !canPlayTile(tile)) {
+          setMsg('Pyès sa a pa mache sou bout ouvè yo');
+          return;
+        }
+        var ok = false;
+        if (dominoMatch.chain.length === 0) {
+          ok = placeTile(tile, 'right');
+        } else if (tile[0] === dominoMatch.rightEnd || tile[1] === dominoMatch.rightEnd) {
+          ok = placeTile(tile, 'right');
+        } else {
+          ok = placeTile(tile, 'left');
+        }
+        if (ok) {
+          dominoMatch.playerHand.splice(idx, 1);
+          checkEnd();
+          if (!dominoMatch.finished) {
+            dominoMatch.turnIndex = 1;
+            renderAll();
+            setTimeout(botStep, 550);
+          } else {
+            renderAll();
+          }
+        }
+      }
+
+      function handleDrawOrPass() {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
         for (var i = 0; i < dominoMatch.playerHand.length; i++) {
           if (canPlayTile(dominoMatch.playerHand[i])) {
-            hasPlayable = true;
-            break;
-          }
-        }
-
-        if (hasPlayable) {
-          setStatus('Ou gen pyès ou ka poze deja — klike sou li oswa trennen l!');
-          return;
-        }
-
-        if (dominoMatch.deck.length > 0) {
-          var drawn = dominoMatch.deck.pop();
-          dominoMatch.playerHand.push(drawn);
-          setStatus('Ou pyoche 1 pyès nan rezèv la.');
-          playTone(280, 0.08, 'sine');
-          updateUI();
-          return;
-        }
-
-        dominoMatch.passesInRow++;
-        setStatus('Pa gen pyès nan rezèv la — ou pase tou a.');
-        checkRoundEnd();
-        if (!dominoMatch.finished) {
-          dominoMatch.turnIndex = 1;
-          updateUI();
-          setTimeout(botTurn, 650);
-        } else {
-          updateUI();
-        }
-      }
-
-      function botTurn() {
-        if (dominoMatch.finished || dominoMatch.turnIndex !== 1) return;
-
-        var idx = -1;
-        for (var i = 0; i < dominoMatch.botHand.length; i++) {
-          if (canPlayTile(dominoMatch.botHand[i])) {
-            idx = i;
-            break;
-          }
-        }
-
-        if (idx !== -1) {
-          var tile = dominoMatch.botHand[idx];
-          var ok = placeTileOnSide(tile, 'right') || placeTileOnSide(tile, 'left');
-          if (ok) {
-            dominoMatch.botHand.splice(idx, 1);
-            setStatus('Bot la poze [' + tile[0] + '|' + tile[1] + '].');
-            checkRoundEnd();
-            if (!dominoMatch.finished) {
-              dominoMatch.turnIndex = 0;
-              updateUI();
-            }
+            setMsg('Ou gen pyès ou ka poze!');
             return;
           }
         }
-
         if (dominoMatch.deck.length > 0) {
-          dominoMatch.botHand.push(dominoMatch.deck.pop());
-          setStatus('Bot la pyoche yon pyès...');
-          updateUI();
-          setTimeout(botTurn, 550);
+          dominoMatch.playerHand.push(dominoMatch.deck.pop());
+          setMsg('Ou pyoche 1 pyès');
+          renderAll();
           return;
         }
-
         dominoMatch.passesInRow++;
-        setStatus('Bot la pase tou a.');
-        checkRoundEnd();
+        setMsg('Ou pase tou a');
+        checkEnd();
         if (!dominoMatch.finished) {
-          dominoMatch.turnIndex = 0;
-          updateUI();
+          dominoMatch.turnIndex = 1;
+          renderAll();
+          setTimeout(botStep, 550);
+        } else {
+          renderAll();
         }
       }
 
-      function startNewRound(resetScores) {
-        var pack = createDoubleSixSet();
+      function newMatch() {
+        var set = makeSet();
         dominoMatch.chain = [];
         dominoMatch.leftEnd = null;
         dominoMatch.rightEnd = null;
-        dominoMatch.playerHand = pack.splice(0, 7);
-        dominoMatch.botHand = pack.splice(0, 7);
-        dominoMatch.deck = pack;
+        dominoMatch.playerHand = set.splice(0, 7);
+        dominoMatch.botHand = set.splice(0, 7);
+        dominoMatch.deck = set;
         dominoMatch.turnIndex = 0;
         dominoMatch.finished = false;
         dominoMatch.passesInRow = 0;
         panOffsetX = 0;
-        if (resetScores) {
-          dominoMatch.playerScore = 0;
-          dominoMatch.botScore = 0;
-        }
-        document.getElementById('result-modal').classList.remove('open');
-        setStatus('Nouvo match kòmanse — poze premye pyès la!');
-        updateUI();
-      }
-
-      function buildPipFace(val) {
-        var face = document.createElement('div');
-        face.className = 'pip-face';
-        var active = PIP_MAPS[val] || [];
-        for (var cell = 0; cell < 9; cell++) {
-          var dot = document.createElement('span');
-          if (active.indexOf(cell) !== -1) {
-            dot.className = 'dot' + (val === 1 || val === 4 ? ' red' : '');
-          }
-          face.appendChild(dot);
-        }
-        return face;
-      }
-
-      function renderHandUI() {
-        var container = document.getElementById('hand-tiles');
-        if (!container) return;
-        container.innerHTML = '';
-
-        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
-          (function(index) {
-            var tile = dominoMatch.playerHand[index];
-            var playable = (dominoMatch.turnIndex === 0 && !dominoMatch.finished && canPlayTile(tile));
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'domino-btn' + (playable ? ' playable' : ' disabled');
-            btn.appendChild(buildPipFace(tile[0]));
-            var sep = document.createElement('div');
-            sep.className = 'divider-line';
-            btn.appendChild(sep);
-            btn.appendChild(buildPipFace(tile[1]));
-            btn.addEventListener('click', function() {
-              autoPlacePlayerTile(index);
-            });
-            container.appendChild(btn);
-          })(i);
-        }
-
-        document.getElementById('hand-count').textContent = String(dominoMatch.playerHand.length);
-        document.getElementById('bot-count').textContent = 'Bot gen ' + dominoMatch.botHand.length + ' pyès';
-        document.getElementById('scores-text').textContent =
-          'Ou: ' + dominoMatch.playerScore + ' pt | Bot: ' + dominoMatch.botScore + ' pt';
-
-        var pill = document.getElementById('turn-pill');
-        if (dominoMatch.finished) {
-          pill.textContent = 'Manch fini';
-          pill.className = 'turn-pill wait';
-        } else if (dominoMatch.turnIndex === 0) {
-          pill.textContent = 'Tou pa w';
-          pill.className = 'turn-pill';
-        } else {
-          pill.textContent = 'Bot ap jwe...';
-          pill.className = 'turn-pill wait';
-        }
-      }
-
-      function drawPipsCanvas(ctx, x, y, w, h, val, isVert) {
-        var active = PIP_MAPS[val] || [];
-        var pad = Math.min(w, h) * 0.24;
-        var innerW = Math.max(4, w - pad * 2);
-        var innerH = Math.max(4, h - pad * 2);
-        var radius = Math.max(1.6, Math.min(w, h) * 0.11);
-
-        for (var idx = 0; idx < active.length; idx++) {
-          var cell = active[idx];
-          var col = cell % 3;
-          var row = Math.floor(cell / 3);
-          var px = x + pad + (col / 2) * innerW;
-          var py = y + pad + (row / 2) * innerH;
-
-          ctx.beginPath();
-          ctx.arc(px, py, radius, 0, Math.PI * 2);
-          ctx.fillStyle = (val === 1 || val === 4) ? '#dc2626' : '#0f172a';
-          ctx.fill();
-        }
+        setMsg('Nouvo match — kòmanse orizontal');
+        renderAll();
       }
 
       window.drawRoundTile = function(ctx, x, y, w, h, a, b, vert) {
-        var r = 4;
         ctx.save();
-
-        // Lonbraj ti wòch la
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
-        ctx.roundRect(x + 1.5, y + 2, w, h, r);
-        ctx.fill();
-
-        // Kò blan wòch domino a
-        var grad = ctx.createLinearGradient(x, y, x, y + h);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(1, '#e6ecf2');
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1.2;
-
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h, r);
+        ctx.roundRect(x, y, w, h, 4);
         ctx.fill();
         ctx.stroke();
 
-        // Liy mitan ki separe de kote wòch la
         ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 1.1;
         ctx.beginPath();
         if (vert) {
           ctx.moveTo(x + 3, y + h / 2);
           ctx.lineTo(x + w - 3, y + h / 2);
-          drawPipsCanvas(ctx, x, y, w, h / 2, a, true);
-          drawPipsCanvas(ctx, x, y + h / 2, w, h / 2, b, true);
         } else {
           ctx.moveTo(x + w / 2, y + 3);
           ctx.lineTo(x + w / 2, y + h - 3);
-          drawPipsCanvas(ctx, x, y, w / 2, h, a, false);
-          drawPipsCanvas(ctx, x + w / 2, y, w / 2, h, b, false);
         }
         ctx.stroke();
 
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (vert) {
+          ctx.fillText(String(a), x + w / 2, y + h * 0.26);
+          ctx.fillText(String(b), x + w / 2, y + h * 0.74);
+        } else {
+          ctx.fillText(String(a), x + w * 0.26, y + h / 2);
+          ctx.fillText(String(b), x + w * 0.74, y + h / 2);
+        }
         ctx.restore();
       };
 
-      // Fonksyon prensipal chèn lan: kòmanse orizontal epi vire san pile
       window.renderDominoChainCanvas = function() {
         var canvas = document.getElementById('domino-canvas');
         if (!canvas || typeof dominoMatch === 'undefined' || !dominoMatch) return;
@@ -848,28 +442,19 @@
           }
         }
 
-        // Dimansyon baz pyès yo (orizontal = uLong x uShort)
         var uLong = 42;
         var uShort = 21;
-        var rowGap = 10; // Espas klè ant ranje yo pou pyès pa janm pile youn sou lòt
+        var rowGap = 10;
         var maxPerRow = (cssW < 230) ? 2 : 3;
         var items = [];
 
-        // 1. Pyès santral la: toujou kòmanse orizontal sou tab la
+        // 1. Pyès santral la: toujou kòmanse orizontal
         var ct = chain[centerIdx];
         var cw = uLong;
         var ch = uShort;
-        items.push({
-          x: -cw / 2,
-          y: -ch / 2,
-          w: cw,
-          h: ch,
-          a: ct[0],
-          b: ct[1],
-          vert: false
-        });
+        items.push({ x: -cw / 2, y: -ch / 2, w: cw, h: ch, a: ct[0], b: ct[1], vert: false });
 
-        // 2. Bò dwat: ale orizontal adwat, vire desann vètikal, epi kontinye orizontal agoch san pile
+        // 2. Bò dwat: orizontal adwat, vire desann vètikal, kontinye orizontal agoch san pile
         var rx = cw / 2;
         var ry = 0;
         var rDir = 1;
@@ -880,15 +465,7 @@
           if (rCountInRow >= maxPerRow) {
             var turnX = (rDir > 0) ? rx : (rx - uShort);
             var turnY = ry - uShort / 2;
-            items.push({
-              x: turnX,
-              y: turnY,
-              w: uShort,
-              h: uLong,
-              a: rt[0],
-              b: rt[1],
-              vert: true
-            });
+            items.push({ x: turnX, y: turnY, w: uShort, h: uLong, a: rt[0], b: rt[1], vert: true });
 
             ry = turnY + uLong + rowGap + uShort / 2;
             rx = (rDir > 0) ? (turnX + uShort) : turnX;
@@ -899,21 +476,13 @@
             var py = ry - uShort / 2;
             var pLeft = (rDir > 0) ? rt[0] : rt[1];
             var pRight = (rDir > 0) ? rt[1] : rt[0];
-            items.push({
-              x: px,
-              y: py,
-              w: uLong,
-              h: uShort,
-              a: pLeft,
-              b: pRight,
-              vert: false
-            });
+            items.push({ x: px, y: py, w: uLong, h: uShort, a: pLeft, b: pRight, vert: false });
             rx = (rDir > 0) ? (px + uLong) : px;
             rCountInRow++;
           }
         }
 
-        // 3. Bò goch: ale orizontal agoch, vire monte vètikal, epi kontinye orizontal adwat san pile
+        // 3. Bò goch: orizontal agoch, vire monte vètikal, kontinye orizontal adwat san pile
         var lx = -cw / 2;
         var ly = 0;
         var lDir = -1;
@@ -924,15 +493,7 @@
           if (lCountInRow >= maxPerRow) {
             var lTurnX = (lDir < 0) ? (lx - uShort) : lx;
             var lTurnY = ly + uShort / 2 - uLong;
-            items.push({
-              x: lTurnX,
-              y: lTurnY,
-              w: uShort,
-              h: uLong,
-              a: lt[0],
-              b: lt[1],
-              vert: true
-            });
+            items.push({ x: lTurnX, y: lTurnY, w: uShort, h: uLong, a: lt[0], b: lt[1], vert: true });
 
             ly = lTurnY - rowGap - uShort / 2;
             lx = (lDir < 0) ? lTurnX : (lTurnX + uShort);
@@ -943,21 +504,12 @@
             var lpy = ly - uShort / 2;
             var lLeft = (lDir < 0) ? lt[1] : lt[0];
             var lRight = (lDir < 0) ? lt[0] : lt[1];
-            items.push({
-              x: lpx,
-              y: lpy,
-              w: uLong,
-              h: uShort,
-              a: lLeft,
-              b: lRight,
-              vert: false
-            });
+            items.push({ x: lpx, y: lpy, w: uLong, h: uShort, a: lLeft, b: lRight, vert: false });
             lx = (lDir < 0) ? lpx : (lpx + uLong);
             lCountInRow++;
           }
         }
 
-        // 4. Kalkile kad global pou santre chèn nan san l pa depase tab la
         var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
@@ -969,7 +521,7 @@
 
         var spanW = Math.max(1, maxX - minX);
         var spanH = Math.max(1, maxY - minY);
-        var scale = Math.min(1.0, (cssW - 18) / spanW, (cssH - 18) / spanH);
+        var scale = Math.min(1.0, (cssW - 16) / spanW, (cssH - 16) / spanH);
         var midX = (minX + maxX) / 2;
         var midY = (minY + maxY) / 2;
         var panX = (typeof panOffsetX === 'number') ? panOffsetX : 0;
@@ -977,14 +529,8 @@
         var cyDraw = cssH / 2;
 
         if (typeof lastDropTargets !== 'undefined') {
-          lastDropTargets.left = {
-            x: cxDraw + (lx - midX) * scale,
-            y: cyDraw + (ly - midY) * scale
-          };
-          lastDropTargets.right = {
-            x: cxDraw + (rx - midX) * scale,
-            y: cyDraw + (ry - midY) * scale
-          };
+          lastDropTargets.left = { x: cxDraw + (lx - midX) * scale, y: cyDraw + (ly - midY) * scale };
+          lastDropTargets.right = { x: cxDraw + (rx - midX) * scale, y: cyDraw + (ry - midY) * scale };
         }
 
         ctx.save();
@@ -999,50 +545,47 @@
           }
         }
 
-        if (
-          typeof dragState !== 'undefined' &&
-          dragState &&
-          !dominoMatch.finished &&
-          dominoMatch.turnIndex === 0 &&
-          typeof canPlayTile === 'function' &&
-          canPlayTile(dragState.tile)
-        ) {
-          ctx.beginPath();
-          ctx.arc(lx, ly, 7, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(250, 204, 21, 0.92)';
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(rx, ry, 7, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.92)';
-          ctx.fill();
-        }
-
         ctx.restore();
       };
 
-      function updateUI() {
-        renderHandUI();
+      function renderHand() {
+        var box = document.getElementById('hand-list');
+        if (!box) return;
+        box.innerHTML = '';
+
+        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
+          (function(index) {
+            var t = dominoMatch.playerHand[index];
+            var ok = (!dominoMatch.finished && dominoMatch.turnIndex === 0 && canPlayTile(t));
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tile-btn' + (ok ? ' can-play' : '');
+            btn.innerHTML = '<span>' + t[0] + '</span><span class="tile-sep"></span><span>' + t[1] + '</span>';
+            btn.addEventListener('click', function() {
+              playPlayerIndex(index);
+            });
+            box.appendChild(btn);
+          })(i);
+        }
+
+        document.getElementById('hand-info').textContent =
+          'Men w (' + dominoMatch.playerHand.length + ' pyès) • Bot gen ' + dominoMatch.botHand.length + ' pyès';
+        document.getElementById('score-label').textContent =
+          'Ou: ' + dominoMatch.playerScore + ' | Bot: ' + dominoMatch.botScore;
+        document.getElementById('turn-label').textContent =
+          dominoMatch.finished ? 'Fini' : (dominoMatch.turnIndex === 0 ? 'Tou pa w' : 'Bot...');
+      }
+
+      function renderAll() {
+        renderHand();
         window.renderDominoChainCanvas();
       }
 
-      document.getElementById('btn-new').addEventListener('click', function() {
-        startNewRound(false);
-      });
-      document.getElementById('modal-replay').addEventListener('click', function() {
-        startNewRound(false);
-      });
-      document.getElementById('btn-pass').addEventListener('click', handlePlayerPassOrDraw);
-      document.getElementById('btn-sound').addEventListener('click', function() {
-        soundEnabled = !soundEnabled;
-        this.textContent = soundEnabled ? '🔊 Son: ON' : '🔇 Son: OFF';
-      });
+      document.getElementById('btn-reset').addEventListener('click', newMatch);
+      document.getElementById('btn-draw').addEventListener('click', handleDrawOrPass);
+      window.addEventListener('resize', function() { window.renderDominoChainCanvas(); });
 
-      window.addEventListener('resize', function() {
-        window.renderDominoChainCanvas();
-      });
-
-      startNewRound(true);
+      newMatch();
     })();
   </script>
 </body>
