@@ -4182,6 +4182,438 @@
 
       ctx.restore();
     }
+
+       // --- SON EFE & MIZIK OTOMATIK (KONTWOL NAN PARAMET) ---
+    var jbAudioCtx = null;
+    var jbMusicTimer = null;
+    var jbMusicStep = 0;
+
+    function getAudioSettings() {
+      var sfx = localStorage.getItem('jb_sfx_enabled');
+      var music = localStorage.getItem('jb_music_enabled');
+      return {
+        sfx: (sfx === null) ? true : (sfx === 'true'),
+        music: (music === null) ? true : (music === 'true')
+      };
+    }
+
+    function ensureAudioCtx() {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!jbAudioCtx) jbAudioCtx = new Ctx();
+      if (jbAudioCtx.state === 'suspended') jbAudioCtx.resume().catch(function() {});
+      return jbAudioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delaySec) {
+      var st = getAudioSettings();
+      if (!st.sfx) return;
+      var ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      var now = ctx.currentTime + (delaySec || 0);
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.001, volume || 0.08), now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playDominoTouchSound() {
+      playTone(540, 0.06, 'triangle', 0.09, 0);
+    }
+
+    function playDominoPlaceSound() {
+      playTone(170, 0.11, 'sine', 0.16, 0);
+      playTone(320, 0.05, 'triangle', 0.06, 0.01);
+    }
+
+    function playDominoErrorSound() {
+      playTone(210, 0.14, 'sawtooth', 0.08, 0);
+      playTone(155, 0.18, 'sawtooth', 0.08, 0.11);
+    }
+
+    function playDominoWinSound() {
+      playTone(523.25, 0.14, 'triangle', 0.11, 0);
+      playTone(659.25, 0.14, 'triangle', 0.11, 0.13);
+      playTone(783.99, 0.28, 'triangle', 0.13, 0.26);
+    }
+
+    function startAmbientGameMusic() {
+      stopAmbientGameMusic();
+      var st = getAudioSettings();
+      if (!st.music) return;
+      var notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+      jbMusicStep = 0;
+
+      jbMusicTimer = setInterval(function() {
+        var curSt = getAudioSettings();
+        if (!curSt.music || !dominoMatch || dominoMatch.finished) {
+          stopAmbientGameMusic();
+          return;
+        }
+        var ctx = ensureAudioCtx();
+        if (!ctx) return;
+        var freq = notes[jbMusicStep % notes.length];
+        jbMusicStep++;
+
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      }, 480);
+    }
+
+    function stopAmbientGameMusic() {
+      if (jbMusicTimer) {
+        clearInterval(jbMusicTimer);
+        jbMusicTimer = null;
+      }
+    }
+
+    function ensureSoundSettingsInProfile() {
+      var profForm = document.getElementById('profile-settings-form');
+      if (!profForm || document.getElementById('jb-sound-settings-box')) return;
+
+      var st = getAudioSettings();
+      var box = document.createElement('div');
+      box.id = 'jb-sound-settings-box';
+      box.className = 'sub-box';
+      box.style.marginTop = '12px';
+      box.innerHTML =
+        '<h3>Son & Mizik Jwèt</h3>' +
+        '<label class="check-inline"><input type="checkbox" id="pref-sfx-toggle" ' + (st.sfx ? 'checked' : '') + '> Son Efè (Touche, Poze, Erè, Ganyan)</label>' +
+        '<label class="check-inline"><input type="checkbox" id="pref-music-toggle" ' + (st.music ? 'checked' : '') + '> Mizik Jwèt</label>';
+
+      profForm.parentNode.insertBefore(box, profForm.nextSibling);
+
+      document.getElementById('pref-sfx-toggle').addEventListener('change', function(e) {
+        localStorage.setItem('jb_sfx_enabled', e.target.checked ? 'true' : 'false');
+        if (e.target.checked) playDominoTouchSound();
+      });
+
+      document.getElementById('pref-music-toggle').addEventListener('change', function(e) {
+        var enabled = e.target.checked;
+        localStorage.setItem('jb_music_enabled', enabled ? 'true' : 'false');
+        if (enabled && dominoMatch && !dominoMatch.finished) {
+          startAmbientGameMusic();
+        } else {
+          stopAmbientGameMusic();
+        }
+      });
+    }
+
+    var _origRenderProfile = renderProfile;
+    renderProfile = function() {
+      _origRenderProfile();
+      ensureSoundSettingsInProfile();
+      var st = getAudioSettings();
+      var sfxEl = document.getElementById('pref-sfx-toggle');
+      var musEl = document.getElementById('pref-music-toggle');
+      if (sfxEl) sfxEl.checked = st.sfx;
+      if (musEl) musEl.checked = st.music;
+    };
+
+    // --- RANJE VIZYEL CHAK BOUT KI POZE SOU TAB LA (SAN 2 LIY KOLE) ---
+    var dominoPanOffsetX = 0;
+    var dominoPanStartX = null;
+
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function drawSinglePlacedTile(ctx, x, y, w, h, leftOrTopVal, rightOrBottomVal, vertical) {
+      ctx.save();
+
+      // Lonbraj sou tab vèt la
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      drawRoundRectPath(ctx, x + 2, y + 3, w, h, 5);
+      ctx.fill();
+
+      // Kò pyès domino a (klè tankou pyès ki nan men jwè a)
+      var grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, '#fffdf8');
+      grad.addColorStop(1, '#e7e0d2');
+      ctx.fillStyle = grad;
+      drawRoundRectPath(ctx, x, y, w, h, 5);
+      ctx.fill();
+
+      ctx.strokeStyle = '#9c8f78';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Liy divizyon klè ant 2 bout pyès la
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.6;
+
+      if (!vertical) {
+        var midX = x + w / 2;
+        ctx.beginPath();
+        ctx.moveTo(midX, y + 4);
+        ctx.lineTo(midX, y + h - 4);
+        ctx.stroke();
+
+        var halfW = w / 2;
+        var pipScaleH = Math.min(halfW * 0.78, h * 0.78);
+        drawCanvasPips(ctx, x + halfW * 0.5, y + h * 0.5, pipScaleH, leftOrTopVal);
+        drawCanvasPips(ctx, x + halfW * 1.5, y + h * 0.5, pipScaleH, rightOrBottomVal);
+      } else {
+        var midY = y + h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 4, midY);
+        ctx.lineTo(x + w - 4, midY);
+        ctx.stroke();
+
+        var halfH = h / 2;
+        var pipScaleV = Math.min(w * 0.78, halfH * 0.78);
+        drawCanvasPips(ctx, x + w * 0.5, y + halfH * 0.5, pipScaleV, leftOrTopVal);
+        drawCanvasPips(ctx, x + w * 0.5, y + halfH * 1.5, pipScaleV, rightOrBottomVal);
+      }
+
+      ctx.restore();
+    }
+
+    function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) return;
+
+      var centerIdx = 0;
+      for (var c = 0; c < chain.length; c++) {
+        if (chain[c]._side === 'center') {
+          centerIdx = c;
+          break;
+        }
+      }
+
+      // Gwosè klè e lizib pou chak bout ki poze
+      var uLong = 56;
+      var uShort = 28;
+      var placements = [];
+
+      function addRect(x, y, w, h, a, b, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: a, b: b, vertical: vertical });
+      }
+
+      // Pyès santral
+      var ct = chain[centerIdx];
+      var cDouble = (ct[0] === ct[1]);
+      var cw = cDouble ? uShort : uLong;
+      var ch = cDouble ? uLong : uShort;
+      addRect(-cw / 2, -ch / 2, cw, ch, ct[0], ct[1], cDouble);
+
+      // Branch adwat sou menm aks orizontal (pa gen 2 ranje ki jwenn ansanm)
+      var rCursorX = cw / 2;
+      for (var r = centerIdx + 1; r < chain.length; r++) {
+        var rt = chain[r];
+        var rDouble = (rt[0] === rt[1]);
+        var rw = rDouble ? uShort : uLong;
+        var rh = rDouble ? uLong : uShort;
+        addRect(rCursorX, -rh / 2, rw, rh, rt[0], rt[1], rDouble);
+        rCursorX += rw;
+      }
+
+      // Branch agòch sou menm aks orizontal
+      var lCursorX = -cw / 2;
+      for (var l = centerIdx - 1; l >= 0; l--) {
+        var lt = chain[l];
+        var lDouble = (lt[0] === lt[1]);
+        var lw = lDouble ? uShort : uLong;
+        var lh = lDouble ? uLong : uShort;
+        var lx = lCursorX - lw;
+        addRect(lx, -lh / 2, lw, lh, lt[0], lt[1], lDouble);
+        lCursorX = lx;
+      }
+
+      // Si tout chèn nan antre nan lajè tab la, santre l; si l long, pèmèt glise agòch/adwat
+      var totalSpanW = rCursorX - lCursorX;
+      var scale = (totalSpanW > cssW - 16) ? Math.max(0.78, (cssW - 16) / totalSpanW) : 1;
+      var midWorldX = (lCursorX + rCursorX) / 2;
+      var maxPan = Math.max(0, (totalSpanW * scale - (cssW - 20)) / 2);
+      if (dominoPanOffsetX > maxPan) dominoPanOffsetX = maxPan;
+      if (dominoPanOffsetX < -maxPan) dominoPanOffsetX = -maxPan;
+
+      var drawCenterX = cssW / 2 + dominoPanOffsetX;
+      var drawCenterY = cssH / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: drawCenterX + (wx - midWorldX) * scale,
+          y: drawCenterY + wy * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(lCursorX, 0);
+      lastDropTargets.right = toCanvasPt(rCursorX, 0);
+
+      ctx.save();
+      ctx.translate(drawCenterX, drawCenterY);
+      ctx.scale(scale, scale);
+      ctx.translate(-midWorldX, 0);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lCursorX, 0, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rCursorX, 0, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // Glise sou canvas la pou wè bout agòch/adwat lè chèn nan long
+    (function attachCanvasPan() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas) return;
+      canvas.addEventListener('pointerdown', function(ev) {
+        if (dragState) return;
+        dominoPanStartX = ev.clientX - dominoPanOffsetX;
+      });
+      window.addEventListener('pointermove', function(ev) {
+        if (dominoPanStartX === null || dragState) return;
+        dominoPanOffsetX = ev.clientX - dominoPanStartX;
+        renderDominoChainCanvas();
+      });
+      window.addEventListener('pointerup', function() {
+        dominoPanStartX = null;
+      });
+    })();
+
+    // --- KONEKTE SON YO AK EVENMAN JWET LA ---
+    var _origBeginTileDrag = beginTileDrag;
+    beginTileDrag = function(tileIndex, tile, sourceEl, clientX, clientY) {
+      playDominoTouchSound();
+      _origBeginTileDrag(tileIndex, tile, sourceEl, clientX, clientY);
+    };
+
+    var _origPlayTileOnSide = playTileOnSide;
+    playTileOnSide = function(index, side) {
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) {
+        playDominoErrorSound();
+        return;
+      }
+      var seat = dominoMatch.seats[0];
+      var t = seat && seat.hand[index];
+      var canL = t && canTilePlayLeft(t);
+      var canR = t && canTilePlayRight(t);
+      if (!canL && !canR) {
+        playDominoErrorSound();
+        renderDominoChainCanvas();
+        return;
+      }
+      _origPlayTileOnSide(index, side);
+      playDominoPlaceSound();
+    };
+
+    var _origExecuteSeatMove = executeSeatMove;
+    executeSeatMove = function(seatIdx) {
+      var prevLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      _origExecuteSeatMove(seatIdx);
+      var nextLen = (dominoMatch && dominoMatch.chain) ? dominoMatch.chain.length : 0;
+      if (nextLen > prevLen) {
+        playDominoPlaceSound();
+      }
+    };
+
+    var _origStartDominoMatch = startDominoMatch;
+    startDominoMatch = function() {
+      dominoPanOffsetX = 0;
+      _origStartDominoMatch();
+      if (dominoMatch && !dominoMatch.finished) {
+        startAmbientGameMusic();
+      }
+    };
+
+    var _origFinishDominoWithWinner = finishDominoWithWinner;
+    finishDominoWithWinner = function(winnerType, winnerDisplayName) {
+      stopAmbientGameMusic();
+      playDominoWinSound();
+      _origFinishDominoWithWinner(winnerType, winnerDisplayName);
+
+      var earnedText = '0 JB';
+      if (!dominoMatch.practice) {
+        var grossPot = dominoMatch.pot;
+        var fee = Math.round(grossPot * 0.10);
+        var winnerPayout = grossPot - fee;
+        earnedText = fmtJB(winnerPayout);
+      }
+      var winEl = document.getElementById('domino-winner-name');
+      if (winEl) {
+        winEl.innerHTML =
+          '<div>Felisitasyon! ' + winnerDisplayName + ' genyen!</div>' +
+          '<div style="font-size: 0.98rem; color: #fde047; margin-top: 6px;">Lajan pati a: ' + earnedText + '</div>';
+      }
+    };
+
+    var _origConfirmLeaveDominoMatch = confirmLeaveDominoMatch;
+    confirmLeaveDominoMatch = function() {
+      stopAmbientGameMusic();
+      _origConfirmLeaveDominoMatch();
+    };
+
+    var _origReturnFromDominoGame = returnFromDominoGame;
+    returnFromDominoGame = function() {
+      stopAmbientGameMusic();
+      _origReturnFromDominoGame();
+    };
  
     refreshAuthState(true);
   </script>
