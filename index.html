@@ -6,23 +6,27 @@
   <title>JB-WORLD | Domino Pro</title>
   <style>
     :root {
-      --bg-0: #060e14;
-      --bg-1: #0d1d29;
-      --bg-2: #142c3d;
+      --bg-dark: #060e15;
+      --panel: #0e1e2b;
+      --panel-2: #162e40;
       --gold: #f5b700;
       --gold-2: #eab308;
-      --cyan: #22d3ee;
       --emerald: #10b981;
+      --cyan: #22d3ee;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #132c40 0%, var(--bg-0) 78%);
+      background: radial-gradient(circle at top, #132c40 0%, var(--bg-dark) 80%);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       display: flex;
@@ -32,12 +36,12 @@
       gap: 12px;
     }
 
-    /* Paj Akèy: Konekte / Kreye Kont */
-    .auth-screen {
+    /* Paj Login / Kreye Kont */
+    .auth-card {
       width: 100%;
-      max-width: 420px;
-      margin-top: 24px;
-      background: linear-gradient(180deg, rgba(16, 36, 52, 0.96), rgba(9, 21, 31, 0.98));
+      max-width: 400px;
+      margin-top: 28px;
+      background: linear-gradient(180deg, #12283a 0%, #0a1722 100%);
       border: 1px solid rgba(245, 183, 0, 0.35);
       border-radius: 18px;
       padding: 22px;
@@ -47,44 +51,30 @@
       gap: 14px;
     }
 
-    .auth-brand {
-      text-align: center;
-    }
-
-    .auth-badge {
+    .auth-head { text-align: center; }
+    .auth-tag {
       display: inline-block;
       background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #060e14;
+      color: #060e15;
       font-weight: 900;
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: 0.6px;
       margin-bottom: 6px;
     }
+    .auth-head h1 { margin: 0; font-size: 21px; }
+    .auth-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
 
-    .auth-brand h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--text);
-    }
-
-    .auth-brand p {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .auth-tabs {
+    .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--bg-0);
+      background: var(--bg-dark);
       padding: 4px;
-      border-radius: 11px;
+      border-radius: 10px;
     }
 
-    .auth-tab-btn {
+    .mode-btn {
       background: transparent;
       border: none;
       color: var(--muted);
@@ -95,46 +85,44 @@
       cursor: pointer;
     }
 
-    .auth-tab-btn.active {
-      background: var(--bg-2);
+    .mode-btn.active {
+      background: var(--panel-2);
       color: var(--gold);
     }
 
-    .field-group {
+    .input-box {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .field-group label {
+    .input-box label {
       font-size: 12px;
       color: #cbd5e1;
       font-weight: 600;
     }
 
-    .field-group input {
+    .input-box input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--bg-0);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-dark);
       color: var(--text);
       font-size: 14px;
       outline: none;
     }
 
-    .field-group input:focus {
-      border-color: var(--gold);
-    }
+    .input-box input:focus { border-color: var(--gold); }
 
-    .auth-error {
+    .err-msg {
       color: #fca5a5;
       font-size: 12px;
       min-height: 16px;
     }
 
-    /* Seksyon Jwèt la */
-    .game-app {
+    /* Jwèt la */
+    .game-wrap {
       width: 100%;
       max-width: 780px;
       display: none;
@@ -142,34 +130,32 @@
       gap: 10px;
     }
 
-    .game-app.visible {
-      display: flex;
-    }
+    .game-wrap.active { display: flex; }
 
     .topbar {
-      background: rgba(13, 29, 41, 0.94);
+      background: rgba(14, 30, 43, 0.95);
       border: 1px solid rgba(245, 183, 0, 0.3);
       border-radius: 14px;
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .user-pill {
+    .player-badge {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .avatar-dot {
+    .avatar {
       width: 32px;
       height: 32px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #060e14;
+      color: #060e15;
       font-weight: 900;
       display: grid;
       place-items: center;
@@ -177,7 +163,7 @@
     }
 
     button {
-      background: var(--bg-2);
+      background: var(--panel-2);
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 9px;
@@ -185,27 +171,24 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    button:hover { background: #1c3d54; }
-    button:active { transform: scale(0.96); }
+    button:hover { background: #1e3f57; }
 
     button.gold {
       background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #060e14;
+      color: #060e15;
       border: none;
     }
 
-    button.emerald {
+    button.green {
       background: var(--emerald);
-      color: #04130d;
+      color: #04140e;
       border: none;
     }
 
     .hud {
-      background: rgba(13, 29, 41, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 30, 43, 0.9);
       border-radius: 12px;
       padding: 8px 14px;
       display: flex;
@@ -216,7 +199,7 @@
       font-size: 13px;
     }
 
-    .ends-badge {
+    .ends-chip {
       background: rgba(34, 211, 238, 0.14);
       color: var(--cyan);
       border: 1px solid rgba(34, 211, 238, 0.35);
@@ -226,16 +209,16 @@
       font-weight: 800;
     }
 
-    .table-frame {
+    .table-stage {
       position: relative;
       width: 100%;
-      height: 325px;
+      height: 330px;
       border-radius: 18px;
-      border: 6px solid #3c2212;
+      border: 6px solid #3f2313;
       box-shadow:
-        inset 0 0 55px rgba(0, 0, 0, 0.7),
+        inset 0 0 55px rgba(0, 0, 0, 0.72),
         0 16px 36px rgba(0, 0, 0, 0.6);
-      background: radial-gradient(circle at center, #136b40 0%, #07331d 100%);
+      background: radial-gradient(circle at center, #147043 0%, #07331d 100%);
       overflow: hidden;
     }
 
@@ -245,11 +228,11 @@
       display: block;
     }
 
-    .side-chooser {
+    .side-box {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(6, 14, 20, 0.92);
+      background: rgba(6, 14, 21, 0.92);
       border: 1px solid rgba(245, 183, 0, 0.45);
       border-radius: 10px;
       padding: 8px 10px;
@@ -257,17 +240,17 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      z-index: 5;
+      z-index: 6;
     }
 
-    .side-chooser.open { display: flex; }
+    .side-box.open { display: flex; }
 
-    .toast-bar {
+    .toast {
       position: absolute;
       left: 50%;
       bottom: 10px;
       transform: translateX(-50%);
-      background: rgba(6, 14, 20, 0.88);
+      background: rgba(6, 14, 21, 0.88);
       border: 1px solid rgba(245, 183, 0, 0.32);
       color: #fef08a;
       padding: 5px 14px;
@@ -278,8 +261,8 @@
       pointer-events: none;
     }
 
-    .hand-panel {
-      background: rgba(13, 29, 41, 0.95);
+    .rack {
+      background: rgba(14, 30, 43, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 12px;
@@ -288,85 +271,823 @@
       gap: 8px;
     }
 
-    .hand-row {
+    .rack-tiles {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      min-height: 76px;
+      gap: 9px;
+      min-height: 78px;
     }
 
-    .domino-piece {
+    .bone {
       width: 44px;
-      height: 74px;
+      height: 76px;
       border-radius: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #e7edf3 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e6edf3 100%);
       border: 2px solid #cbd5e1;
-      box-shadow: 0 4px 0 #94a3b8, 0 8px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 0 #94a3b8, 0 8px 14px rgba(0, 0, 0, 0.42);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       padding: 5px 4px;
       cursor: pointer;
       transition: transform 0.12s ease;
     }
 
-    .domino-piece:hover { transform: translateY(-5px); }
-    .domino-piece.playable {
+    .bone:hover { transform: translateY(-5px); }
+    .bone.can {
       border-color: var(--emerald);
       box-shadow: 0 4px 0 #059669, 0 0 12px rgba(16, 185, 129, 0.45);
     }
 
-    .pip-grid {
+    .half-pips {
       width: 100%;
-      height: 28px;
+      height: 29px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       place-items: center;
     }
 
-    .pip {
-      width: 5.5px;
-      height: 5.5px;
+    .pip-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #0f172a;
     }
 
-    .pip.red { background: #dc2626; }
-    .piece-sep { width: 80%; height: 2px; background: #64748b; }
+    .pip-dot.red { background: #dc2626; }
+    .bone-mid { width: 82%; height: 2px; background: #64748b; }
   </style>
 </head>
 <body>
-  <!-- PAJ AKÈY: KREYE KONT / KONEKTE -->
-  <section id="auth-screen" class="auth-screen">
-    <div class="auth-brand">
-      <div class="auth-badge">JB-WORLD</div>
+  <!-- PAJ LOGIN / KREYE KONT -->
+  <section id="auth-view" class="auth-card">
+    <div class="auth-head">
+      <div class="auth-tag">JB-WORLD</div>
       <h1>Domino Pro</h1>
-      <p>Kreye kont ou oswa konekte pou w antre sou tab la</p>
+      <p>Kreye kont ou oswa konekte pou w antre jwe</p>
     </div>
 
-    <div class="auth-tabs">
-      <button id="tab-login" class="auth-tab-btn active" type="button">Konekte</button>
-      <button id="tab-register" class="auth-tab-btn" type="button">Kreye Kont</button>
+    <div class="mode-switch">
+      <button id="mode-login" class="mode-btn active" type="button">Konekte</button>
+      <button id="mode-register" class="mode-btn" type="button">Kreye Kont</button>
     </div>
 
     <form id="auth-form" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="field-group">
-        <label for="auth-username">Non itilizatè (Username)</label>
-        <input id="auth-username" type="text" placeholder="Egz: bendjy" required autocomplete="username" />
+      <div class="input-box">
+        <label for="login-user">Non itilizatè</label>
+        <input id="login-user" type="text" placeholder="Ex: bendjy" required autocomplete="username" />
       </div>
 
-      <div class="field-group">
-        <label for="auth-password">Modpas</label>
-        <input id="auth-password" type="password" placeholder="Modpas ou" required autocomplete="current-password" />
+      <div class="input-box">
+        <label for="login-pass">Modpas</label>
+        <input id="login-pass" type="password" placeholder="Modpas ou" required autocomplete="current-password" />
       </div>
 
-      <div id="auth-error" class="auth-error"></div>
+      <div id="auth-err" class="err-msg"></div>
       <button id="auth-submit" class="gold" type="submit" style="padding:10px;font-size:14px;">Konekte</button>
     </form>
   </section>
 
-  <!-- APLIKASYON JWÈT LA -->
-  <main
+  <!-- PAJ JWÈT DOMINO A -->
+  <main id="game-view" class="game-wrap">
+    <header class="topbar">
+      <div class="player-badge">
+        <div class="avatar" id="ui-avatar">J</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;" id="ui-username">Jwè</div>
+          <div style="font-size:11px;color:#94a3b8;">JB-WORLD • Domino</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="btn-sound" type="button">🔊 Son: ON</button>
+        <button id="btn-draw" type="button">Pyòch / Pase</button>
+        <button id="btn-new" class="gold" type="button">Nouvo Match</button>
+        <button id="btn-logout" type="button">Dekonekte</button>
+      </div>
+    </header>
+
+    <div class="hud">
+      <span class="ends-chip" id="domino-ends-badge">[-] • [-] • 0</span>
+      <span id="ui-score">Ou: 0 pt | Bot: 0 pt</span>
+      <span id="ui-turn" style="font-weight:700;color:#6ee7b7;">Tou pa w</span>
+    </div>
+
+    <div class="table-stage">
+      <canvas id="domino-canvas"></canvas>
+
+      <div id="side-box" class="side-box">
+        <span>Chwazi bò:</span>
+        <button id="pick-left" class="green" type="button">← Goch</button>
+        <button id="pick-right" class="gold" type="button">Dwat →</button>
+        <button id="pick-cancel" type="button">Anile</button>
+      </div>
+
+      <div class="toast" id="ui-toast">Poze premye wòch domino a sou tab la</div>
+    </div>
+
+    <section class="rack">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;">
+        <span id="ui-hand-count">Men w (0 wòch)</span>
+        <span id="ui-bot-count">Bot gen 7 wòch</span>
+      </div>
+      <div id="ui-rack" class="rack-tiles"></div>
+    </section>
+  </main>
+
+  <script>
+    (function() {
+      var USERS_KEY = 'jbw_accounts_v1';
+      var SESSION_KEY = 'jbw_active_user_v1';
+
+      var mode = 'login';
+      var activeUser = null;
+      var soundEnabled = true;
+      var panOffsetX = 0;
+      var dragState = null;
+      var lastDropTargets = { left: { x: 80, y: 120 }, right: { x: 180, y: 120 } };
+      var chosenIndex = null;
+
+      var PIP_LAYOUT = {
+        0: [],
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      var audioCtx = null;
+      function playClickSound(freq, dur, type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function readAccounts() {
+        try {
+          return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writeAccounts(data) {
+        try {
+          localStorage.setItem(USERS_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function setToast(msg) {
+        var el = document.getElementById('ui-toast');
+        if (el) el.textContent = msg;
+      }
+
+      function enterGame(username) {
+        activeUser = username;
+        try { localStorage.setItem(SESSION_KEY, username); } catch (e) {}
+        document.getElementById('auth-view').style.display = 'none';
+        document.getElementById('game-view').classList.add('active');
+        document.getElementById('ui-username').textContent = username;
+        document.getElementById('ui-avatar').textContent = username.charAt(0).toUpperCase() || 'J';
+        initMatch(true);
+      }
+
+      function logoutUser() {
+        activeUser = null;
+        chosenIndex = null;
+        document.getElementById('side-box').classList.remove('open');
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        document.getElementById('game-view').classList.remove('active');
+        document.getElementById('auth-view').style.display = 'flex';
+        document.getElementById('login-pass').value = '';
+        document.getElementById('auth-err').textContent = '';
+      }
+
+      document.getElementById('mode-login').addEventListener('click', function() {
+        mode = 'login';
+        this.classList.add('active');
+        document.getElementById('mode-register').classList.remove('active');
+        document.getElementById('auth-submit').textContent = 'Konekte';
+        document.getElementById('auth-err').textContent = '';
+      });
+
+      document.getElementById('mode-register').addEventListener('click', function() {
+        mode = 'register';
+        this.classList.add('active');
+        document.getElementById('mode-login').classList.remove('active');
+        document.getElementById('auth-submit').textContent = 'Kreye Kont';
+        document.getElementById('auth-err').textContent = '';
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var u = document.getElementById('login-user').value.trim();
+        var p = document.getElementById('login-pass').value;
+        var err = document.getElementById('auth-err');
+
+        if (u.length < 2) {
+          err.textContent = 'Mete yon non itilizatè ki gen omwen 2 lèt.';
+          return;
+        }
+        if (p.length < 4) {
+          err.textContent = 'Modpas la dwe gen omwen 4 karaktè.';
+          return;
+        }
+
+        var accounts = readAccounts();
+        var key = u.toLowerCase();
+
+        if (mode === 'register') {
+          if (accounts[key]) {
+            err.textContent = 'Non itilizatè sa a deja egziste.';
+            return;
+          }
+          accounts[key] = { username: u, password: p };
+          writeAccounts(accounts);
+          enterGame(u);
+        } else {
+          if (!accounts[key] || accounts[key].password !== p) {
+            err.textContent = 'Non itilizatè oswa modpas pa kòrèk.';
+            return;
+          }
+          enterGame(accounts[key].username);
+        }
+      });
+
+      function buildDominoPack() {
+        var pack = [];
+        for (var a = 0; a <= 6; a++) {
+          for (var b = a; b <= 6; b++) {
+            pack.push([a, b]);
+          }
+        }
+        for (var i = pack.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pack[i];
+          pack[i] = pack[j];
+          pack[j] = tmp;
+        }
+        return pack;
+      }
+
+      var dominoMatch = {
+        chain: [],
+        leftEnd: null,
+        rightEnd: null,
+        deck: [],
+        playerHand: [],
+        botHand: [],
+        turnIndex: 0,
+        playerScore: 0,
+        botScore: 0,
+        finished: false,
+        passesInRow: 0
+      };
+
+      function matchesLeft(tile) {
+        if (!tile) return false;
+        if (dominoMatch.chain.length === 0) return true;
+        return tile[0] === dominoMatch.leftEnd || tile[1] === dominoMatch.leftEnd;
+      }
+
+      function matchesRight(tile) {
+        if (!tile) return false;
+        if (dominoMatch.chain.length === 0) return true;
+        return tile[0] === dominoMatch.rightEnd || tile[1] === dominoMatch.rightEnd;
+      }
+
+      function canPlayTile(tile) {
+        if (!tile || dominoMatch.finished) return false;
+        return matchesLeft(tile) || matchesRight(tile);
+      }
+
+      function placeBone(tile, side) {
+        if (!tile || dominoMatch.finished) return false;
+        var a = tile[0];
+        var b = tile[1];
+
+        if (dominoMatch.chain.length === 0) {
+          var centerBone = [a, b];
+          centerBone._side = 'center';
+          dominoMatch.chain.push(centerBone);
+          dominoMatch.leftEnd = a;
+          dominoMatch.rightEnd = b;
+          dominoMatch.passesInRow = 0;
+          playClickSound(340, 0.08, 'triangle');
+          return true;
+        }
+
+        if (side === 'left') {
+          if (b === dominoMatch.leftEnd) {
+            dominoMatch.chain.unshift([a, b]);
+            dominoMatch.leftEnd = a;
+            dominoMatch.passesInRow = 0;
+            playClickSound(365, 0.08, 'triangle');
+            return true;
+          }
+          if (a === dominoMatch.leftEnd) {
+            dominoMatch.chain.unshift([b, a]);
+            dominoMatch.leftEnd = b;
+            dominoMatch.passesInRow = 0;
+            playClickSound(365, 0.08, 'triangle');
+            return true;
+          }
+        }
+
+        if (side === 'right') {
+          if (a === dominoMatch.rightEnd) {
+            dominoMatch.chain.push([a, b]);
+            dominoMatch.rightEnd = b;
+            dominoMatch.passesInRow = 0;
+            playClickSound(395, 0.08, 'triangle');
+            return true;
+          }
+          if (b === dominoMatch.rightEnd) {
+            dominoMatch.chain.push([b, a]);
+            dominoMatch.rightEnd = a;
+            dominoMatch.passesInRow = 0;
+            playClickSound(395, 0.08, 'triangle');
+            return true;
+          }
+        }
+
+        return false;
+      }
+
+      function handPoints(hand) {
+        var sum = 0;
+        for (var i = 0; i < hand.length; i++) {
+          sum += hand[i][0] + hand[i][1];
+        }
+        return sum;
+      }
+
+      function evaluateEnd() {
+        if (dominoMatch.playerHand.length === 0) {
+          dominoMatch.finished = true;
+          var pts = handPoints(dominoMatch.botHand);
+          dominoMatch.playerScore += pts;
+          setToast('Ou genyen manch lan! +' + pts + ' pt');
+          playClickSound(640, 0.18, 'triangle');
+          return;
+        }
+        if (dominoMatch.botHand.length === 0) {
+          dominoMatch.finished = true;
+          var bPts = handPoints(dominoMatch.playerHand);
+          dominoMatch.botScore += bPts;
+          setToast('Bot la genyen manch lan! +' + bPts + ' pt');
+          playClickSound(200, 0.22, 'sawtooth');
+          return;
+        }
+        if (dominoMatch.passesInRow >= 2 && dominoMatch.deck.length === 0) {
+          dominoMatch.finished = true;
+          var pS = handPoints(dominoMatch.playerHand);
+          var bS = handPoints(dominoMatch.botHand);
+          if (pS <= bS) {
+            dominoMatch.playerScore += 5;
+            setToast('Match bloke — Ou genyen (+5 pt)');
+          } else {
+            dominoMatch.botScore += 5;
+            setToast('Match bloke — Bot la genyen (+5 pt)');
+          }
+        }
+      }
+
+      function applyPlayerMove(idx, side) {
+        var bone = dominoMatch.playerHand[idx];
+        if (!bone) return;
+        if (placeBone(bone, side)) {
+          dominoMatch.playerHand.splice(idx, 1);
+          chosenIndex = null;
+          document.getElementById('side-box').classList.remove('open');
+          evaluateEnd();
+          if (!dominoMatch.finished) {
+            dominoMatch.turnIndex = 1;
+            refreshGame();
+            setTimeout(aiMove, 600);
+          } else {
+            refreshGame();
+          }
+        }
+      }
+
+      function onRackBoneClick(idx) {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+        var bone = dominoMatch.playerHand[idx];
+        if (!bone || !canPlayTile(bone)) {
+          setToast('Wòch sa a pa koresponn ak bout ki ouvè yo');
+          playClickSound(170, 0.1, 'sawtooth');
+          return;
+        }
+
+        if (dominoMatch.chain.length === 0) {
+          applyPlayerMove(idx, 'right');
+          return;
+        }
+
+        var canL = matchesLeft(bone);
+        var canR = matchesRight(bone);
+        if (canL && canR && dominoMatch.leftEnd !== dominoMatch.rightEnd) {
+          chosenIndex = idx;
+          document.getElementById('side-box').classList.add('open');
+          setToast('Chwazi bò: Goch oswa Dwat');
+          return;
+        }
+
+        if (canR) applyPlayerMove(idx, 'right');
+        else applyPlayerMove(idx, 'left');
+      }
+
+      function aiMove() {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 1) return;
+        for (var i = 0; i < dominoMatch.botHand.length; i++) {
+          var t = dominoMatch.botHand[i];
+          if (canPlayTile(t)) {
+            if (placeBone(t, 'right') || placeBone(t, 'left')) {
+              dominoMatch.botHand.splice(i, 1);
+              setToast('Bot poze [' + t[0] + '|' + t[1] + ']');
+              evaluateEnd();
+              if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
+              refreshGame();
+              return;
+            }
+          }
+        }
+        if (dominoMatch.deck.length > 0) {
+          dominoMatch.botHand.push(dominoMatch.deck.pop());
+          setToast('Bot ap pyoche...');
+          refreshGame();
+          setTimeout(aiMove, 480);
+          return;
+        }
+        dominoMatch.passesInRow++;
+        setToast('Bot pase tou a');
+        evaluateEnd();
+        if (!dominoMatch.finished) dominoMatch.turnIndex = 0;
+        refreshGame();
+      }
+
+      function drawOrPass() {
+        if (dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
+          if (canPlayTile(dominoMatch.playerHand[i])) {
+            setToast('Ou gen wòch ou ka poze deja!');
+            return;
+          }
+        }
+        if (dominoMatch.deck.length > 0) {
+          dominoMatch.playerHand.push(dominoMatch.deck.pop());
+          setToast('Ou pyoche 1 wòch');
+          playClickSound(270, 0.08, 'sine');
+          refreshGame();
+          return;
+        }
+        dominoMatch.passesInRow++;
+        setToast('Ou pase tou a');
+        evaluateEnd();
+        if (!dominoMatch.finished) {
+          dominoMatch.turnIndex = 1;
+          refreshGame();
+          setTimeout(aiMove, 600);
+        } else {
+          refreshGame();
+        }
+      }
+
+      function initMatch(resetScores) {
+        var pack = buildDominoPack();
+        dominoMatch.chain = [];
+        dominoMatch.leftEnd = null;
+        dominoMatch.rightEnd = null;
+        dominoMatch.playerHand = pack.splice(0, 7);
+        dominoMatch.botHand = pack.splice(0, 7);
+        dominoMatch.deck = pack;
+        dominoMatch.turnIndex = 0;
+        dominoMatch.finished = false;
+        dominoMatch.passesInRow = 0;
+        chosenIndex = null;
+        panOffsetX = 0;
+        if (resetScores) {
+          dominoMatch.playerScore = 0;
+          dominoMatch.botScore = 0;
+        }
+        document.getElementById('side-box').classList.remove('open');
+        setToast('Nouvo match — poze premye wòch ou a');
+        refreshGame();
+      }
+
+      function drawCanvasPips(ctx, x, y, w, h, val) {
+        var dots = PIP_LAYOUT[val] || [];
+        var pad = Math.min(w, h) * 0.24;
+        var areaW = Math.max(4, w - pad * 2);
+        var areaH = Math.max(4, h - pad * 2);
+        var rad = Math.max(1.7, Math.min(w, h) * 0.12);
+
+        for (var i = 0; i < dots.length; i++) {
+          var cell = dots[i];
+          var col = cell % 3;
+          var row = Math.floor(cell / 3);
+          var cx = x + pad + (col / 2) * areaW;
+          var cy = y + pad + (row / 2) * areaH;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = (val === 1 || val === 4) ? '#dc2626' : '#0f172a';
+          ctx.fill();
+        }
+      }
+
+      window.drawRoundTile = function(ctx, x, y, w, h, a, b, vert) {
+        var r = 4;
+        ctx.save();
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        ctx.beginPath();
+        ctx.roundRect(x + 1.5, y + 2, w, h, r);
+        ctx.fill();
+
+        var grad = ctx.createLinearGradient(x, y, x, y + h);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(1, '#e6edf3');
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        if (vert) {
+          ctx.moveTo(x + 3, y + h / 2);
+          ctx.lineTo(x + w - 3, y + h / 2);
+          ctx.stroke();
+          drawCanvasPips(ctx, x, y, w, h / 2, a);
+          drawCanvasPips(ctx, x, y + h / 2, w, h / 2, b);
+        } else {
+          ctx.moveTo(x + w / 2, y + 3);
+          ctx.lineTo(x + w / 2, y + h - 3);
+          ctx.stroke();
+          drawCanvasPips(ctx, x, y, w / 2, h, a);
+          drawCanvasPips(ctx, x + w / 2, y, w / 2, h, b);
+        }
+
+        ctx.restore();
+      };
+
+      window.renderDominoChainCanvas = function() {
+        var canvas = document.getElementById('domino-canvas');
+        if (!canvas || typeof dominoMatch === 'undefined' || !dominoMatch) return;
+
+        var stage = canvas.parentElement;
+        var cssW = (stage && stage.clientWidth) ? stage.clientWidth : 240;
+        var cssH = (stage && stage.clientHeight) ? stage.clientHeight : 245;
+        var dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.max(1, Math.round(cssW * dpr));
+        canvas.height = Math.max(1, Math.round(cssH * dpr));
+
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        var endsEl = document.getElementById('domino-ends-badge');
+        if (endsEl && !dominoMatch.finished) {
+          var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
+          var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
+          var deckLen = (dominoMatch.deck && typeof dominoMatch.deck.length === 'number') ? dominoMatch.deck.length : 0;
+          endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + deckLen;
+        }
+
+        var chain = dominoMatch.chain || [];
+        if (typeof lastDropTargets !== 'undefined' && chain.length === 0) {
+          lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
+          lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
+          return;
+        }
+        if (chain.length === 0) return;
+
+        var centerIdx = 0;
+        for (var c = 0; c < chain.length; c++) {
+          if (chain[c] && chain[c]._side === 'center') {
+            centerIdx = c;
+            break;
+          }
+        }
+
+        var uLong = 42;
+        var uShort = 21;
+        var rowGap = 10;
+        var maxPerRow = (cssW < 230) ? 2 : 3;
+        var items = [];
+
+        var ct = chain[centerIdx];
+        var cw = uLong;
+        var ch = uShort;
+        items.push({ x: -cw / 2, y: -ch / 2, w: cw, h: ch, a: ct[0], b: ct[1], vert: false });
+
+        var rx = cw / 2;
+        var ry = 0;
+        var rDir = 1;
+        var rCountInRow = 1;
+
+        for (var r = centerIdx + 1; r < chain.length; r++) {
+          var rt = chain[r];
+          if (rCountInRow >= maxPerRow) {
+            var turnX = (rDir > 0) ? rx : (rx - uShort);
+            var turnY = ry - uShort / 2;
+            items.push({ x: turnX, y: turnY, w: uShort, h: uLong, a: rt[0], b: rt[1], vert: true });
+
+            ry = turnY + uLong + rowGap + uShort / 2;
+            rx = (rDir > 0) ? (turnX + uShort) : turnX;
+            rDir = -rDir;
+            rCountInRow = 0;
+          } else {
+            var px = (rDir > 0) ? rx : (rx - uLong);
+            var py = ry - uShort / 2;
+            var pLeft = (rDir > 0) ? rt[0] : rt[1];
+            var pRight = (rDir > 0) ? rt[1] : rt[0];
+            items.push({ x: px, y: py, w: uLong, h: uShort, a: pLeft, b: pRight, vert: false });
+            rx = (rDir > 0) ? (px + uLong) : px;
+            rCountInRow++;
+          }
+        }
+
+        var lx = -cw / 2;
+        var ly = 0;
+        var lDir = -1;
+        var lCountInRow = 1;
+
+        for (var l = centerIdx - 1; l >= 0; l--) {
+          var lt = chain[l];
+          if (lCountInRow >= maxPerRow) {
+            var lTurnX = (lDir < 0) ? (lx - uShort) : lx;
+            var lTurnY = ly + uShort / 2 - uLong;
+            items.push({ x: lTurnX, y: lTurnY, w: uShort, h: uLong, a: lt[0], b: lt[1], vert: true });
+
+            ly = lTurnY - rowGap - uShort / 2;
+            lx = (lDir < 0) ? lTurnX : (lTurnX + uShort);
+            lDir = -lDir;
+            lCountInRow = 0;
+          } else {
+            var lpx = (lDir < 0) ? (lx - uLong) : lx;
+            var lpy = ly - uShort / 2;
+            var lLeft = (lDir < 0) ? lt[1] : lt[0];
+            var lRight = (lDir < 0) ? lt[0] : lt[1];
+            items.push({ x: lpx, y: lpy, w: uLong, h: uShort, a: lLeft, b: lRight, vert: false });
+            lx = (lDir < 0) ? lpx : (lpx + uLong);
+            lCountInRow++;
+          }
+        }
+
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          if (it.x < minX) minX = it.x;
+          if (it.x + it.w > maxX) maxX = it.x + it.w;
+          if (it.y < minY) minY = it.y;
+          if (it.y + it.h > maxY) maxY = it.y + it.h;
+        }
+
+        var spanW = Math.max(1, maxX - minX);
+        var spanH = Math.max(1, maxY - minY);
+        var scale = Math.min(1.0, (cssW - 18) / spanW, (cssH - 18) / spanH);
+        var midX = (minX + maxX) / 2;
+        var midY = (minY + maxY) / 2;
+        var panX = (typeof panOffsetX === 'number') ? panOffsetX : 0;
+        var cxDraw = cssW / 2 + panX;
+        var cyDraw = cssH / 2;
+
+        if (typeof lastDropTargets !== 'undefined') {
+          lastDropTargets.left = { x: cxDraw + (lx - midX) * scale, y: cyDraw + (ly - midY) * scale };
+          lastDropTargets.right = { x: cxDraw + (rx - midX) * scale, y: cyDraw + (ry - midY) * scale };
+        }
+
+        ctx.save();
+        ctx.translate(cxDraw, cyDraw);
+        ctx.scale(scale, scale);
+        ctx.translate(-midX, -midY);
+
+        for (var k = 0; k < items.length; k++) {
+          var q = items[k];
+          if (typeof drawRoundTile === 'function') {
+            drawRoundTile(ctx, q.x, q.y, q.w, q.h, q.a, q.b, q.vert);
+          }
+        }
+
+        ctx.restore();
+      };
+
+      function createHalfPipsDOM(val) {
+        var box = document.createElement('div');
+        box.className = 'half-pips';
+        var dots = PIP_LAYOUT[val] || [];
+        for (var cell = 0; cell < 9; cell++) {
+          var dot = document.createElement('span');
+          if (dots.indexOf(cell) !== -1) {
+            dot.className = 'pip-dot' + ((val === 1 || val === 4) ? ' red' : '');
+          }
+          box.appendChild(dot);
+        }
+        return box;
+      }
+
+      function renderRack() {
+        var rack = document.getElementById('ui-rack');
+        if (!rack) return;
+        rack.innerHTML = '';
+
+        for (var i = 0; i < dominoMatch.playerHand.length; i++) {
+          (function(idx) {
+            var tile = dominoMatch.playerHand[idx];
+            var ok = (!dominoMatch.finished && dominoMatch.turnIndex === 0 && canPlayTile(tile));
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bone' + (ok ? ' can' : '');
+            btn.appendChild(createHalfPipsDOM(tile[0]));
+            var mid = document.createElement('div');
+            mid.className = 'bone-mid';
+            btn.appendChild(mid);
+            btn.appendChild(createHalfPipsDOM(tile[1]));
+            btn.addEventListener('click', function() {
+              onRackBoneClick(idx);
+            });
+            rack.appendChild(btn);
+          })(i);
+        }
+
+        document.getElementById('ui-hand-count').textContent = 'Men w (' + dominoMatch.playerHand.length + ' wòch)';
+        document.getElementById('ui-bot-count').textContent = 'Bot gen ' + dominoMatch.botHand.length + ' wòch';
+        document.getElementById('ui-score').textContent =
+          'Ou: ' + dominoMatch.playerScore + ' pt | Bot: ' + dominoMatch.botScore + ' pt';
+
+        var turnEl = document.getElementById('ui-turn');
+        if (dominoMatch.finished) {
+          turnEl.textContent = 'Manch fini';
+          turnEl.style.color = '#fbbf24';
+        } else if (dominoMatch.turnIndex === 0) {
+          turnEl.textContent = 'Tou pa w';
+          turnEl.style.color = '#6ee7b7';
+        } else {
+          turnEl.textContent = 'Bot ap jwe...';
+          turnEl.style.color = '#94a3b8';
+        }
+      }
+
+      function refreshGame() {
+        renderRack();
+        window.renderDominoChainCanvas();
+      }
+
+      document.getElementById('btn-new').addEventListener('click', function() { initMatch(false); });
+      document.getElementById('btn-draw').addEventListener('click', drawOrPass);
+      document.getElementById('btn-logout').addEventListener('click', logoutUser);
+      document.getElementById('btn-sound').addEventListener('click', function() {
+        soundEnabled = !soundEnabled;
+        this.textContent = soundEnabled ? '🔊 Son: ON' : '🔇 Son: OFF';
+      });
+
+      document.getElementById('pick-left').addEventListener('click', function() {
+        if (chosenIndex !== null) applyPlayerMove(chosenIndex, 'left');
+      });
+      document.getElementById('pick-right').addEventListener('click', function() {
+        if (chosenIndex !== null) applyPlayerMove(chosenIndex, 'right');
+      });
+      document.getElementById('pick-cancel').addEventListener('click', function() {
+        chosenIndex = null;
+        document.getElementById('side-box').classList.remove('open');
+      });
+
+      window.addEventListener('resize', function() {
+        if (activeUser) window.renderDominoChainCanvas();
+      });
+
+      var saved = '';
+      try { saved = localStorage.getItem(SESSION_KEY) || ''; } catch (e) {}
+      if (saved) {
+        enterGame(saved);
+      }
+    })();
+  </script>
+</body>
+</html>
