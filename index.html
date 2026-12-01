@@ -3831,6 +3831,179 @@
       }
     }
 
+       function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) return;
+
+      var centerIdx = 0;
+      for (var c = 0; c < chain.length; c++) {
+        if (chain[c]._side === 'center') {
+          centerIdx = c;
+          break;
+        }
+      }
+
+      var uLong = 42;
+      var uShort = 21;
+      var placements = [];
+      var maxPerRow = 4;
+
+      function addRect(x, y, w, h, firstVal, secondVal, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: firstVal, b: secondVal, vertical: vertical });
+      }
+
+      var centerTile = chain[centerIdx];
+      var cDouble = (centerTile[0] === centerTile[1]);
+      var cw = cDouble ? uShort : uLong;
+      var ch = cDouble ? uLong : uShort;
+      addRect(-cw / 2, -ch / 2, cw, ch, centerTile[0], centerTile[1], cDouble);
+
+      var rCursorX = cw / 2;
+      var rRowY = 0;
+      var rDir = 1;
+      var rInRow = 1;
+
+      for (var r = centerIdx + 1; r < chain.length; r++) {
+        var rt = chain[r];
+        var rDouble = (rt[0] === rt[1]);
+        var matchPip = rt[0];
+        var openPip = rt[1];
+
+        if (rInRow >= maxPerRow) {
+          var rTurnX = (rDir > 0) ? (rCursorX - uShort) : rCursorX;
+          var rTurnY = rRowY + uShort / 2;
+          addRect(rTurnX, rTurnY, uShort, uLong, matchPip, openPip, true);
+
+          rRowY = rTurnY + uLong - uShort / 2;
+          rDir = -rDir;
+          rCursorX = (rDir < 0) ? rTurnX : (rTurnX + uShort);
+          rInRow = 1;
+          continue;
+        }
+
+        var rw = rDouble ? uShort : uLong;
+        var rh = rDouble ? uLong : uShort;
+        var rx = (rDir > 0) ? rCursorX : (rCursorX - rw);
+        var ry = rRowY - rh / 2;
+
+        var rLeftPip = (rDir > 0) ? matchPip : openPip;
+        var rRightPip = (rDir > 0) ? openPip : matchPip;
+        addRect(rx, ry, rw, rh, rLeftPip, rRightPip, rDouble);
+
+        rCursorX = (rDir > 0) ? (rx + rw) : rx;
+        rInRow++;
+      }
+
+      var lCursorX = -cw / 2;
+      var lRowY = 0;
+      var lDir = -1;
+      var lInRow = 1;
+
+      for (var l = centerIdx - 1; l >= 0; l--) {
+        var lt = chain[l];
+        var lDouble = (lt[0] === lt[1]);
+        var lMatchPip = lt[1];
+        var lOpenPip = lt[0];
+
+        if (lInRow >= maxPerRow) {
+          var lTurnX = (lDir < 0) ? lCursorX : (lCursorX - uShort);
+          var lTurnY = lRowY - uShort / 2 - uLong;
+          addRect(lTurnX, lTurnY, uShort, uLong, lOpenPip, lMatchPip, true);
+
+          lRowY = lTurnY + uShort / 2;
+          lDir = -lDir;
+          lCursorX = (lDir > 0) ? (lTurnX + uShort) : lTurnX;
+          lInRow = 1;
+          continue;
+        }
+
+        var lw = lDouble ? uShort : uLong;
+        var lh = lDouble ? uLong : uShort;
+        var lx = (lDir < 0) ? (lCursorX - lw) : lCursorX;
+        var ly = lRowY - lh / 2;
+
+        var lLeftPip = (lDir < 0) ? lOpenPip : lMatchPip;
+        var lRightPip = (lDir < 0) ? lMatchPip : lOpenPip;
+        addRect(lx, ly, lw, lh, lLeftPip, lRightPip, lDouble);
+
+        lCursorX = (lDir < 0) ? lx : (lx + lw);
+        lInRow++;
+      }
+
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var p = 0; p < placements.length; p++) {
+        var pl = placements[p];
+        if (pl.x < minX) minX = pl.x;
+        if (pl.x + pl.w > maxX) maxX = pl.x + pl.w;
+        if (pl.y < minY) minY = pl.y;
+        if (pl.y + pl.h > maxY) maxY = pl.y + pl.h;
+      }
+
+      var spanW = Math.max(1, maxX - minX);
+      var spanH = Math.max(1, maxY - minY);
+      var pad = 20;
+      var scale = Math.min(1.15, (cssW - pad) / spanW, (cssH - pad) / spanH);
+
+      var centerX = (minX + maxX) / 2;
+      var centerY = (minY + maxY) / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: cssW / 2 + (wx - centerX) * scale,
+          y: cssH / 2 + (wy - centerY) * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(lCursorX, lRowY);
+      lastDropTargets.right = toCanvasPt(rCursorX, rRowY);
+
+      ctx.save();
+      ctx.translate(cssW / 2, cssH / 2);
+      ctx.scale(scale, scale);
+      ctx.translate(-centerX, -centerY);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lCursorX, lRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.88)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rCursorX, rRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.88)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+ 
     refreshAuthState(true);
   </script>
 </body>
