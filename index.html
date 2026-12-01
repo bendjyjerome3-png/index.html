@@ -16,6 +16,7 @@
       --cyan: #22d3ee;
       --rose: #fb7185;
       --amber: #fbbf24;
+      --green: #34d399;
       --text: #f8fafc;
       --muted: #94a3b8;
       --line: rgba(255, 255, 255, 0.11);
@@ -171,15 +172,6 @@
     .top-page { font-size: 12px; color: var(--muted); }
 
     .top-right { display: flex; align-items: center; gap: 8px; }
-    .bal-chip {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
 
     .mini-btn {
       background: var(--bg-2);
@@ -282,6 +274,17 @@
     .card-title { margin: 0; font-size: 16px; color: var(--gold); }
     .muted { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
 
+    .wallet-hero {
+      background: linear-gradient(135deg, rgba(245, 183, 0, 0.14), rgba(19, 41, 60, 0.92));
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wallet-amount { font-size: 26px; font-weight: 900; color: var(--green); }
+
     .pay-numbers-box {
       background: var(--bg-input);
       border: 1px solid var(--gold-soft);
@@ -293,11 +296,7 @@
       font-size: 13px;
     }
 
-    .pay-badge {
-      display: inline-block;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    .pay-badge { font-weight: 800; color: var(--gold); }
 
     .media-img {
       width: 100%;
@@ -333,20 +332,9 @@
       touch-action: manipulation;
     }
 
-    .icon-only-btn .cnt {
-      font-size: 11px;
-      color: #cbd5e1;
-    }
-
-    .icon-only-btn.active-react {
-      border-color: var(--gold);
-      background: rgba(245, 183, 0, 0.16);
-    }
-
-    .icon-only-btn.saved {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.16);
-    }
+    .icon-only-btn .cnt { font-size: 11px; color: #cbd5e1; }
+    .icon-only-btn.active-react { border-color: var(--gold); background: rgba(245, 183, 0, 0.16); }
+    .icon-only-btn.saved { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); }
 
     .emoji-picker-pop {
       display: none;
@@ -398,16 +386,8 @@
       font-size: 12px;
     }
 
-    .status-pending {
-      color: var(--amber);
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .status-approved {
-      color: #34d399;
-      font-weight: 700;
-      font-size: 11px;
-    }
+    .status-pending { color: var(--amber); font-weight: 700; font-size: 11px; }
+    .status-approved { color: var(--green); font-weight: 700; font-size: 11px; }
 
     .live-stream-card {
       background: var(--bg-input);
@@ -542,7 +522,6 @@
         </div>
       </div>
       <div class="top-right">
-        <span id="top-balance" class="bal-chip">0 HTG</span>
         <button id="btn-top-logout" class="mini-btn" type="button">Dekonekte</button>
       </div>
     </header>
@@ -556,15 +535,18 @@
 
       <nav id="menu-list" class="menu-list">
         <button class="menu-item active" data-page="bouk" type="button">🏠 Bouk</button>
-        <button class="menu-item" data-page="istorik" type="button">🕒 Istorik</button>
+        <button class="menu-item" data-page="bous" type="button">👛 Bous</button>
         <button class="menu-item" data-page="rechaj" type="button">💳 Rechaj</button>
         <button class="menu-item" data-page="retre" type="button">💸 Retre</button>
+        <button class="menu-item" data-page="istorik" type="button">🕒 Istorik</button>
         <button class="menu-item" data-page="games" type="button">🎮 Games</button>
         <button class="menu-item" data-page="zanmi" type="button">👥 Zanmi</button>
         <button class="menu-item" data-page="live" type="button">📡 Live</button>
         <button class="menu-item" data-page="video" type="button">🎬 Video</button>
         <button class="menu-item" data-page="foto" type="button">🖼️ Foto</button>
         <button class="menu-item" data-page="mizik" type="button">🎵 Mizik</button>
+        <button class="menu-item" data-page="profil" type="button">👤 Profil</button>
+        <button class="menu-item" data-page="paramet" type="button">⚙️ Paramèt</button>
       </nav>
     </aside>
 
@@ -584,28 +566,36 @@
         <div id="bouk-feed" class="form-col"></div>
       </section>
 
-      <!-- 2. ISTORIK & VALIDASYON RECHAJ -->
-      <section id="page-istorik" class="page-section">
+      <!-- 2. BOUS (BALANS LA SE LA LI YE + JERE RECHAJ / RETRE / VALIDASYON) -->
+      <section id="page-bous" class="page-section">
         <div class="card">
-          <h2 class="card-title">Demand Rechaj (Validasyon Manyèl)</h2>
-          <p class="muted">Rechaj yo pa otomatik — apre w fin verifye peman NatCash / MonCash la, klike sou <strong>Validasyon</strong> pou balans lan ajoute.</p>
-          <div id="pending-topups-list" class="form-col"></div>
+          <h2 class="card-title">Bous JB-WORLD</h2>
+          <div class="wallet-hero">
+            <span class="muted">Balans disponib nan Bous ou</span>
+            <div id="bous-balance" class="wallet-amount">0 HTG</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn js-jump" data-page="rechaj">💳 Rechaj</button>
+            <button type="button" class="mini-btn js-jump" data-page="retre">💸 Retre</button>
+            <button type="button" class="mini-btn js-jump" data-page="istorik">🕒 Istorik</button>
+          </div>
         </div>
 
         <div class="card">
-          <h2 class="card-title">Istorik Aktivite</h2>
-          <div id="history-list" class="form-col"></div>
+          <h3 class="card-title" style="font-size:14px;">Rechaj An Atant / Validasyon</h3>
+          <p class="muted">Rechaj yo pa otomatik. Apre w fin verifye peman NatCash / MonCash la, klike sou <strong>Validasyon</strong> pou balans Bous la monte.</p>
+          <div id="bous-topups-list" class="form-col"></div>
         </div>
       </section>
 
       <!-- 3. RECHAJ (NATCASH 43387405 / MONCASH 34576668 — SAN AJOUTE OTOMATIK) -->
       <section id="page-rechaj" class="page-section">
         <div class="card">
-          <h2 class="card-title">Rechaj Kont</h2>
+          <h2 class="card-title">Rechaj Bous</h2>
           <div class="pay-numbers-box">
             <div><span class="pay-badge">NatCash:</span> <strong>43387405</strong></div>
             <div><span class="pay-badge">MonCash:</span> <strong>34576668</strong></div>
-            <p class="muted">Fè peman an sou youn nan nimewo sa yo dabò, epi soumèt fòm nan. Lajan an pap ajoute otomatikman — li ap tann validasyon apre verifikasyon.</p>
+            <p class="muted">Peye sou youn nan nimewo sa yo dabò. Lajan an pap ajoute otomatikman — li ap rete an atant jiskaske w valide l apre verifikasyon.</p>
           </div>
           <form id="rechaj-form" class="form-col">
             <div class="grid-2">
@@ -622,8 +612,8 @@
               </div>
             </div>
             <div class="field">
-              <label for="rec-ref">Nimewo ki voye oswa ID tranzaksyon</label>
-              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa referans peman an" required />
+              <label for="rec-ref">Nimewo ki voye oswa referans tranzaksyon</label>
+              <input id="rec-ref" type="text" placeholder="Mete nimewo oswa ID peman an" required />
             </div>
             <button class="btn-gold" type="submit">Voye Demand Rechaj</button>
           </form>
@@ -633,7 +623,7 @@
       <!-- 4. RETRE -->
       <section id="page-retre" class="page-section">
         <div class="card">
-          <h2 class="card-title">Retre Balans</h2>
+          <h2 class="card-title">Retre Bous</h2>
           <form id="retre-form" class="form-col">
             <div class="grid-2">
               <div class="field">
@@ -651,15 +641,23 @@
         </div>
       </section>
 
-      <!-- 5. GAMES -->
-      <section id="page-games" class="page-section">
+      <!-- 5. ISTORIK -->
+      <section id="page-istorik" class="page-section">
         <div class="card">
-          <h2 class="card-title">Games JB-WORLD</h2>
-          <p class="muted">Espas Games sou JB-WORLD la pare pou pita.</p>
+          <h2 class="card-title">Istorik Aktivite</h2>
+          <div id="history-list" class="form-col"></div>
         </div>
       </section>
 
-      <!-- 6. ZANMI -->
+      <!-- 6. GAMES -->
+      <section id="page-games" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Games JB-WORLD</h2>
+          <p class="muted">Espas Games JB-WORLD la pare pou pita.</p>
+        </div>
+      </section>
+
+      <!-- 7. ZANMI -->
       <section id="page-zanmi" class="page-section">
         <div class="card">
           <h2 class="card-title">Zanmi &amp; Envitasyon</h2>
@@ -671,7 +669,7 @@
         </div>
       </section>
 
-      <!-- 7. LIVE -->
+      <!-- 8. LIVE -->
       <section id="page-live" class="page-section">
         <div class="card">
           <h2 class="card-title">Live Videyo &amp; Vwa Chat</h2>
@@ -709,7 +707,7 @@
         </div>
       </section>
 
-      <!-- 8. VIDEO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 9. VIDEO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
       <section id="page-video" class="page-section">
         <div class="card">
           <h2 class="card-title">Video</h2>
@@ -731,7 +729,7 @@
         <div id="video-feed" class="form-col"></div>
       </section>
 
-      <!-- 9. FOTO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 10. FOTO (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
       <section id="page-foto" class="page-section">
         <div class="card">
           <h2 class="card-title">Foto</h2>
@@ -753,7 +751,7 @@
         <div id="photo-feed" class="form-col"></div>
       </section>
 
-      <!-- 10. MIZIK (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
+      <!-- 11. MIZIK (MENMSI KONT PA VERIFYE LI KA PATAJE) -->
       <section id="page-mizik" class="page-section">
         <div class="card">
           <h2 class="card-title">Mizik</h2>
@@ -773,6 +771,39 @@
           </form>
         </div>
         <div id="music-feed" class="form-col"></div>
+      </section>
+
+      <!-- 12. PROFIL -->
+      <section id="page-profil" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Profil</h2>
+          <div id="profile-details" class="form-col"></div>
+        </div>
+      </section>
+
+      <!-- 13. PARAMÈT -->
+      <section id="page-paramet" class="page-section">
+        <div class="card">
+          <h2 class="card-title">Paramèt</h2>
+          <form id="settings-form" class="form-col">
+            <div class="grid-2">
+              <div class="field">
+                <label for="set-country">Peyi</label>
+                <select id="set-country">
+                  <option value="Ayiti">Ayiti</option>
+                  <option value="Lòt peyi">Lòt peyi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="set-pass">Nouvo kòd sekrè (opsyonèl)</label>
+                <input id="set-pass" type="password" placeholder="Mete nouvo kòd sekrè" />
+              </div>
+            </div>
+            <div id="set-msg" class="muted" style="color:#6ee7b7;"></div>
+            <button class="btn-gold" type="submit">Anrejistre Paramèt</button>
+          </form>
+          <button id="btn-set-logout" class="mini-btn" type="button">Dekonekte</button>
+        </div>
       </section>
     </main>
   </div>
@@ -920,13 +951,46 @@
         return ((u.firstName || '') + ' ' + (u.lastName || '')).trim() || u.email;
       }
 
+      var pageTitles = {
+        bouk: 'Bouk',
+        bous: 'Bous',
+        rechaj: 'Rechaj',
+        retre: 'Retre',
+        istorik: 'Istorik',
+        games: 'Games',
+        zanmi: 'Zanmi',
+        live: 'Live',
+        video: 'Video',
+        foto: 'Foto',
+        mizik: 'Mizik',
+        profil: 'Profil',
+        paramet: 'Paramèt'
+      };
+
+      function navigateTo(targetPage) {
+        var menuButtons = document.querySelectorAll('.menu-item');
+        for (var j = 0; j < menuButtons.length; j++) {
+          menuButtons[j].classList.toggle('active', menuButtons[j].getAttribute('data-page') === targetPage);
+        }
+        var sections = document.querySelectorAll('.page-section');
+        for (var s = 0; s < sections.length; s++) {
+          sections[s].classList.remove('active');
+        }
+        var sec = document.getElementById('page-' + targetPage);
+        if (sec) sec.classList.add('active');
+        document.getElementById('top-page-label').textContent = pageTitles[targetPage] || targetPage;
+        closeDrawer();
+      }
+
       function enterPlatform(user) {
         currentUser = user;
         try { localStorage.setItem(SESSION_KEY, user.email.toLowerCase()); } catch (e) {}
 
-        document.getElementById('live-country').value = (user.country === 'Ayiti') ? 'Ayiti' : 'Lòt peyi';
+        var cVal = (user.country === 'Ayiti') ? 'Ayiti' : 'Lòt peyi';
+        document.getElementById('live-country').value = cVal;
+        document.getElementById('set-country').value = cVal;
         document.getElementById('d-name').textContent = fullUserName(user);
-        document.getElementById('d-meta').textContent = (user.country || 'Ayiti') + ' • ' + user.email;
+        document.getElementById('d-meta').textContent = cVal + ' • ' + user.email;
 
         document.getElementById('auth-screen').style.display = 'none';
         document.getElementById('app-screen').classList.add('active');
@@ -1028,6 +1092,7 @@
       });
 
       document.getElementById('btn-top-logout').addEventListener('click', logoutPlatform);
+      document.getElementById('btn-set-logout').addEventListener('click', logoutPlatform);
 
       var drawer = document.getElementById('side-drawer');
       var backdrop = document.getElementById('drawer-backdrop');
@@ -1036,25 +1101,17 @@
       document.getElementById('btn-menu').addEventListener('click', openDrawer);
       backdrop.addEventListener('click', closeDrawer);
 
-      var pageTitles = {
-        bouk: 'Bouk', istorik: 'Istorik', rechaj: 'Rechaj', retre: 'Retre',
-        games: 'Games', zanmi: 'Zanmi', live: 'Live', video: 'Video',
-        foto: 'Foto', mizik: 'Mizik'
-      };
-
       var menuButtons = document.querySelectorAll('.menu-item');
       for (var i = 0; i < menuButtons.length; i++) {
         menuButtons[i].addEventListener('click', function() {
-          var targetPage = this.getAttribute('data-page');
-          for (var j = 0; j < menuButtons.length; j++) menuButtons[j].classList.remove('active');
-          this.classList.add('active');
+          navigateTo(this.getAttribute('data-page'));
+        });
+      }
 
-          var sections = document.querySelectorAll('.page-section');
-          for (var s = 0; s < sections.length; s++) sections[s].classList.remove('active');
-          var sec = document.getElementById('page-' + targetPage);
-          if (sec) sec.classList.add('active');
-          document.getElementById('top-page-label').textContent = pageTitles[targetPage] || targetPage;
-          closeDrawer();
+      var jumpButtons = document.querySelectorAll('.js-jump');
+      for (var q = 0; q < jumpButtons.length; q++) {
+        jumpButtons[q].addEventListener('click', function() {
+          navigateTo(this.getAttribute('data-page'));
         });
       }
 
@@ -1069,6 +1126,7 @@
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
+      // Bouton ti logo sèlman (san tèks) + Peze 2 segond pou chwazi lòt emoji
       function renderIconCard(item, mediaHtml) {
         normalizeFeedItem(item);
         var box = document.createElement('div');
@@ -1146,9 +1204,7 @@
         reactBtn.addEventListener('mouseleave', cancelHold);
         reactBtn.addEventListener('touchend', function(ev) {
           cancelHold();
-          if (longPressed) {
-            ev.preventDefault();
-          }
+          if (longPressed) ev.preventDefault();
         });
 
         reactBtn.addEventListener('click', function() {
@@ -1208,7 +1264,7 @@
         return box;
       }
 
-      // Rechaj pa otomatik — se ou ki valide nan Istorik
+      // Rechaj pa otomatik — se ou ki valide nan Bous pou balans lan monte
       document.getElementById('rechaj-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var method = document.getElementById('rec-method').value;
@@ -1229,11 +1285,12 @@
         saveState();
         this.reset();
         renderAllPages();
-        showToast('Rechaj an atant validasyon ou (pa otomatik)');
+        navigateTo('bous');
+        showToast('An atant validasyon ou nan Bous');
       });
 
-      function renderPendingTopups() {
-        var wrap = document.getElementById('pending-topups-list');
+      function renderBousTopups() {
+        var wrap = document.getElementById('bous-topups-list');
         wrap.innerHTML = '';
         if (!appState.pendingTopups || appState.pendingTopups.length === 0) {
           wrap.innerHTML = '<p class="muted">Poko gen demand rechaj.</p>';
@@ -1264,7 +1321,7 @@
                 addHistory('Validasyon rechaj +' + item.amount + ' HTG (' + item.ref + ')');
                 saveState();
                 renderAllPages();
-                showToast('Rechaj valide: +' + item.amount + ' HTG');
+                showToast('+' + item.amount + ' HTG valide nan Bous');
               });
             }
             wrap.appendChild(row);
@@ -1280,7 +1337,7 @@
         var dest = document.getElementById('ret-dest').value.trim();
         if (!amt || amt <= 0 || !dest) return;
         if (amt > appState.balance) {
-          err.textContent = 'Balans ou pa sifi.';
+          err.textContent = 'Balans Bous ou pa sifi.';
           return;
         }
         appState.balance -= amt;
@@ -1288,6 +1345,7 @@
         saveState();
         this.reset();
         renderAllPages();
+        navigateTo('bous');
         showToast('Retre soumèt');
       });
 
@@ -1507,6 +1565,31 @@
         showToast('👥 ✓');
       });
 
+      document.getElementById('settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!currentUser) return;
+        var cVal = document.getElementById('set-country').value;
+        var newPass = document.getElementById('set-pass').value;
+        var users = getUsers();
+        var uKey = currentUser.email.toLowerCase();
+
+        currentUser.country = cVal;
+        if (newPass && newPass.length >= 4) {
+          currentUser.secret = newPass;
+        }
+        if (users[uKey]) {
+          users[uKey] = currentUser;
+          saveUsers(users);
+        }
+        document.getElementById('live-country').value = cVal;
+        document.getElementById('d-meta').textContent = cVal + ' • ' + currentUser.email;
+        document.getElementById('set-pass').value = '';
+        document.getElementById('set-msg').textContent = 'Paramèt anrejistre.';
+        addHistory('Mizajou paramèt (' + cVal + ')');
+        renderProfile();
+        showToast('⚙️ ✓');
+      });
+
       function renderBouk() {
         var wrap = document.getElementById('bouk-feed');
         wrap.innerHTML = '';
@@ -1580,16 +1663,31 @@
         }
       }
 
+      function renderProfile() {
+        var wrap = document.getElementById('profile-details');
+        if (!wrap) return;
+        var u = currentUser || {};
+        wrap.innerHTML =
+          '<div class="live-stream-card">' +
+            '<div><strong>Non:</strong> ' + fullUserName(u) + '</div>' +
+            '<div><strong>Imel:</strong> ' + (u.email || '-') + '</div>' +
+            '<div><strong>Telefòn:</strong> ' + (u.phone || '-') + '</div>' +
+            '<div><strong>Peyi:</strong> ' + (u.country || 'Ayiti') + '</div>' +
+            '<div><strong>Zanmi:</strong> ' + appState.friends.length + '</div>' +
+          '</div>';
+      }
+
       function renderAllPages() {
-        document.getElementById('top-balance').textContent = appState.balance + ' HTG';
+        document.getElementById('bous-balance').textContent = appState.balance + ' HTG';
         renderBouk();
-        renderPendingTopups();
+        renderBousTopups();
         renderHistory();
         renderFriends();
         renderLiveStreams();
         renderVideos();
         renderPhotos();
         renderMusic();
+        renderProfile();
       }
 
       loadState();
