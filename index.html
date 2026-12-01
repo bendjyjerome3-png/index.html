@@ -5631,6 +5631,395 @@
 
       ctx.restore();
     }
+
+       // --- 1. VIRAJ L SAN TWOU VID + SAN PYES YONN SOU LOT ---
+    function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var endsEl = document.getElementById('domino-ends-badge');
+      if (endsEl) {
+        var lTxt = (dominoMatch.leftEnd === null || dominoMatch.leftEnd === undefined) ? '-' : dominoMatch.leftEnd;
+        var rTxt = (dominoMatch.rightEnd === null || dominoMatch.rightEnd === undefined) ? '-' : dominoMatch.rightEnd;
+        endsEl.textContent = '[' + lTxt + '] • [' + rTxt + '] • ' + dominoMatch.deck.length;
+      }
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) {
+        lastDropTargets.left = { x: cssW * 0.35, y: cssH * 0.5 };
+        lastDropTargets.right = { x: cssW * 0.65, y: cssH * 0.5 };
+        return;
+      }
+
+      var centerIdx = 0;
+      for (var c = 0; c < chain.length; c++) {
+        if (chain[c]._side === 'center') {
+          centerIdx = c;
+          break;
+        }
+      }
+
+      var uLong = 46;
+      var uShort = 23;
+      var placements = [];
+
+      // Kase an L lè chèn nan rive toupre limit orizontal tab la
+      var halfLimitX = Math.max(54, (cssW * 0.43) - uShort);
+      var lineGap = uLong + 26;
+
+      function addRect(x, y, w, h, a, b, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: a, b: b, vertical: vertical });
+      }
+
+      var ct = chain[centerIdx];
+      var cDouble = (ct[0] === ct[1]);
+      var cw = cDouble ? uShort : uLong;
+      var ch = cDouble ? uLong : uShort;
+      addRect(-cw / 2, -ch / 2, cw, ch, ct[0], ct[1], cDouble);
+
+      // Branch ADWAT
+      var rCursorX = cw / 2;
+      var rRowY = 0;
+      var rDir = 1; // 1: agòch->adwat, -1: adwat->agòch
+
+      for (var r = centerIdx + 1; r < chain.length; r++) {
+        var rt = chain[r];
+        var rDouble = (rt[0] === rt[1]);
+        var rMatch = rt[0];
+        var rOpen = rt[1];
+
+        var rw = rDouble ? uShort : uLong;
+        var rh = rDouble ? uLong : uShort;
+        var nextX = (rDir > 0) ? (rCursorX + rw) : (rCursorX - rw);
+
+        var hitRight = (rDir > 0 && nextX > halfLimitX);
+        var hitLeft = (rDir < 0 && nextX < -halfLimitX);
+
+        if (hitRight || hitLeft) {
+          // Kwen an L kole egzakteman sou bout liy lan san espas vid
+          var rTurnX = (rDir > 0) ? (rCursorX - uShort) : rCursorX;
+          var rTurnY = rRowY - uShort / 2;
+          addRect(rTurnX, rTurnY, uShort, uLong, rMatch, rOpen, true);
+
+          // Nouvo liy ki vire opoze a kòmanse dirèkteman sou kote pyès kwen an
+          rRowY = rTurnY + uLong + lineGap - uShort / 2;
+          rDir = -rDir;
+          rCursorX = (rDir < 0) ? (rTurnX + uShort) : rTurnX;
+          continue;
+        }
+
+        var rx = (rDir > 0) ? rCursorX : (rCursorX - rw);
+        var ry = rRowY - rh / 2;
+        var rLeftPip = (rDir > 0) ? rMatch : rOpen;
+        var rRightPip = (rDir > 0) ? rOpen : rMatch;
+        addRect(rx, ry, rw, rh, rLeftPip, rRightPip, rDouble);
+        rCursorX = nextX;
+      }
+
+      // Branch AGÒCH
+      var lCursorX = -cw / 2;
+      var lRowY = 0;
+      var lDir = -1; // -1: adwat->agòch, 1: agòch->adwat
+
+      for (var l = centerIdx - 1; l >= 0; l--) {
+        var lt = chain[l];
+        var lDouble = (lt[0] === lt[1]);
+        var lMatch = lt[1];
+        var lOpen = lt[0];
+
+        var lw = lDouble ? uShort : uLong;
+        var lh = lDouble ? uLong : uShort;
+        var nextLX = (lDir < 0) ? (lCursorX - lw) : (lCursorX + lw);
+
+        var hitLeftL = (lDir < 0 && nextLX < -halfLimitX);
+        var hitRightL = (lDir > 0 && nextLX > halfLimitX);
+
+        if (hitLeftL || hitRightL) {
+          var lTurnX = (lDir < 0) ? lCursorX : (lCursorX - uShort);
+          var lTurnY = lRowY + uShort / 2 - uLong;
+          addRect(lTurnX, lTurnY, uShort, uLong, lOpen, lMatch, true);
+
+          lRowY = lTurnY - lineGap + uShort / 2;
+          lDir = -lDir;
+          lCursorX = (lDir > 0) ? (lTurnX + uShort) : lTurnX;
+          continue;
+        }
+
+        var lx = (lDir < 0) ? (lCursorX - lw) : lCursorX;
+        var ly = lRowY - lh / 2;
+        var lLeftPip = (lDir < 0) ? lOpen : lMatch;
+        var lRightPip = (lDir < 0) ? lMatch : lOpen;
+        addRect(lx, ly, lw, lh, lLeftPip, lRightPip, lDouble);
+        lCursorX = nextLX;
+      }
+
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var p = 0; p < placements.length; p++) {
+        var pl = placements[p];
+        if (pl.x < minX) minX = pl.x;
+        if (pl.x + pl.w > maxX) maxX = pl.x + pl.w;
+        if (pl.y < minY) minY = pl.y;
+        if (pl.y + pl.h > maxY) maxY = pl.y + pl.h;
+      }
+
+      var spanW = Math.max(1, maxX - minX);
+      var spanH = Math.max(1, maxY - minY);
+      var pad = 12;
+      var scale = Math.min(1.0, (cssW - pad) / spanW, (cssH - pad) / spanH);
+
+      var centerX = (minX + maxX) / 2;
+      var centerY = (minY + maxY) / 2;
+      var drawCenterX = cssW / 2 + dominoPanOffsetX;
+      var drawCenterY = cssH / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: drawCenterX + (wx - centerX) * scale,
+          y: drawCenterY + (wy - centerY) * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(lCursorX, lRowY);
+      lastDropTargets.right = toCanvasPt(rCursorX, rRowY);
+
+      ctx.save();
+      ctx.translate(drawCenterX, drawCenterY);
+      ctx.scale(scale, scale);
+      ctx.translate(-centerX, -centerY);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(lCursorX, lRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rCursorX, rRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // --- 2. BWASE AVAN KÒMANSE + 7 BOUT + 2 JWÈ (PIL DO ANLÈ / RALE NAN PIL) ---
+    function renderTwoPlayerRemainingBacks() {
+      var topZone = document.getElementById('seat-zone-top');
+      if (!topZone || !dominoMatch) return;
+      var oldDeckStrip = document.getElementById('jb-two-player-deck-backs');
+      if (oldDeckStrip && oldDeckStrip.parentNode) oldDeckStrip.parentNode.removeChild(oldDeckStrip);
+
+      if (dominoMatch.totalPlayers === 2) {
+        var strip = document.createElement('div');
+        strip.id = 'jb-two-player-deck-backs';
+        strip.style.display = 'flex';
+        strip.style.alignItems = 'center';
+        strip.style.gap = '4px';
+        strip.style.marginTop = '4px';
+        strip.style.flexWrap = 'wrap';
+        strip.style.justifyContent = 'center';
+
+        var lbl = document.createElement('span');
+        lbl.style.fontSize = '0.7rem';
+        lbl.style.color = '#fde047';
+        lbl.style.fontWeight = '700';
+        lbl.textContent = 'Pil (' + dominoMatch.deck.length + '):';
+        strip.appendChild(lbl);
+
+        var showCount = Math.min(dominoMatch.deck.length, 10);
+        for (var i = 0; i < showCount; i++) {
+          var backTile = document.createElement('span');
+          backTile.className = 'd-back-v';
+          strip.appendChild(backTile);
+        }
+        topZone.appendChild(strip);
+      }
+    }
+
+    var _origRenderDominoBoardWithDeck = renderDominoBoard;
+    renderDominoBoard = function() {
+      _origRenderDominoBoardWithDeck();
+      renderTwoPlayerRemainingBacks();
+
+      // Si match la fini, vire dènye pyès tout jwè yo fas anlè pou tout moun wè yo + konte pwen
+      if (dominoMatch && dominoMatch.finished) {
+        revealAllRemainingTilesAndScores();
+      }
+    };
+
+    function revealAllRemainingTilesAndScores() {
+      if (!dominoMatch || !dominoMatch.seats) return;
+
+      for (var s = 0; s < dominoMatch.seats.length; s++) {
+        var seat = dominoMatch.seats[s];
+        var pts = sumHandPoints(seat.hand || []);
+        var backsId = (seat.id === 'top') ? 'backs-top' : (seat.id === 'left' ? 'backs-left' : (seat.id === 'right' ? 'backs-right' : null));
+
+        if (backsId) {
+          var box = document.getElementById(backsId);
+          if (box) {
+            box.innerHTML = '';
+            for (var h = 0; h < seat.hand.length; h++) {
+              var t = seat.hand[h];
+              var mini = document.createElement('span');
+              mini.style.display = 'inline-block';
+              mini.style.background = '#fffdf8';
+              mini.style.color = '#0f172a';
+              mini.style.border = '1px solid #94a3b8';
+              mini.style.borderRadius = '3px';
+              mini.style.padding = '1px 3px';
+              mini.style.fontSize = '0.66rem';
+              mini.style.fontWeight = '800';
+              mini.textContent = t[0] + '|' + t[1];
+              box.appendChild(mini);
+            }
+            var ptsTag = document.createElement('span');
+            ptsTag.style.marginLeft = '4px';
+            ptsTag.style.fontSize = '0.7rem';
+            ptsTag.style.fontWeight = '800';
+            ptsTag.style.color = '#fde047';
+            ptsTag.textContent = '(' + pts + 'pt)';
+            box.appendChild(ptsTag);
+          }
+        }
+      }
+
+      var parts = [];
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        var st = dominoMatch.seats[i];
+        parts.push(st.name + ': ' + sumHandPoints(st.hand || []) + 'pt');
+      }
+      var endsBadge = document.getElementById('domino-ends-badge');
+      if (endsBadge && parts.length > 0) {
+        endsBadge.textContent = parts.join(' • ');
+      }
+    }
+
+    // Lè se 2 jwè epi jwè a pa gen pyès ki koresponn, rale nan pil la jiskaske l jwenn youn oswa pil la fini
+    var _origDrawOrPass2P = drawOrPassTurn;
+    drawOrPassTurn = function() {
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+      if (dominoMatch.totalPlayers === 2) {
+        clearAllDominoTimers();
+        var seat = dominoMatch.seats[0];
+        var hasPlayable = false;
+        for (var i = 0; i < seat.hand.length; i++) {
+          if (canTilePlayLeft(seat.hand[i]) || canTilePlayRight(seat.hand[i])) {
+            hasPlayable = true;
+            break;
+          }
+        }
+        if (hasPlayable) {
+          playDominoErrorSound();
+          return;
+        }
+        // Rale nan pil la jiskaske li jwenn yon pyès ki jwe oswa pil la fini
+        var drewAny = false;
+        while (dominoMatch.deck.length > 0) {
+          var drawn = dominoMatch.deck.shift();
+          seat.hand.push(drawn);
+          drewAny = true;
+          playDominoTouchSound();
+          if (canTilePlayLeft(drawn) || canTilePlayRight(drawn)) {
+            break;
+          }
+        }
+        if (drewAny) {
+          dominoMatch.consecutivePasses = 0;
+          scheduleCurrentSeatTurn();
+        } else {
+          dominoMatch.consecutivePasses += 1;
+          triggerHumanPassWithMessageIfAfter3s();
+          if (checkAndResolveBlockedDomino()) return;
+          advanceTurnClockwise();
+        }
+        return;
+      }
+      _origDrawOrPass2P();
+    };
+
+    // --- 3. TANN 5 SEGOND APRÈ FINISYON ANVAN FENÈT GANYAN AN MONTE ---
+    var _pendingSummaryTimer = null;
+    var _origFinishWith5SecDelay = finishDominoWithWinner;
+
+    finishDominoWithWinner = function(winnerType, winnerDisplayName) {
+      if (_pendingSummaryTimer) {
+        clearTimeout(_pendingSummaryTimer);
+        _pendingSummaryTimer = null;
+      }
+
+      _origFinishWith5SecDelay(winnerType, winnerDisplayName);
+      revealAllRemainingTilesAndScores();
+
+      // Kenbe fenèt rezime a kache pandan 5 segond pou tout moun wè pyès yo ak pwen yo sou tab la
+      var modal = document.getElementById('jb-match-summary-modal');
+      if (modal) modal.style.display = 'none';
+
+      var timerEl = document.getElementById('domino-timer-badge');
+      var sec = 5;
+      if (timerEl) timerEl.textContent = sec + 's';
+
+      var countInt = setInterval(function() {
+        sec -= 1;
+        if (!dominoMatch || !dominoMatch.finished) {
+          clearInterval(countInt);
+          return;
+        }
+        if (timerEl) timerEl.textContent = Math.max(0, sec) + 's';
+        if (sec <= 0) clearInterval(countInt);
+      }, 1000);
+
+      _pendingSummaryTimer = setTimeout(function() {
+        clearInterval(countInt);
+        if (dominoMatch && dominoMatch.finished) {
+          var m = document.getElementById('jb-match-summary-modal');
+          if (m) m.style.display = 'block';
+        }
+      }, 5000);
+    };
+
+    // Bwase domino a vizyèlman avan match la kòmanse
+    var _origStartWithShuffle = startDominoMatch;
+    startDominoMatch = function() {
+      if (_pendingSummaryTimer) {
+        clearTimeout(_pendingSummaryTimer);
+        _pendingSummaryTimer = null;
+      }
+      var m = document.getElementById('jb-match-summary-modal');
+      if (m) m.style.display = 'none';
+
+      _origStartWithShuffle();
+      if (dominoMatch) {
+        showSeatBubble('bottom', 'Bwase & 7 bout!');
+        for (var i = 1; i < dominoMatch.seats.length; i++) {
+          showSeatBubble(dominoMatch.seats[i].id, '7 bout');
+        }
+      }
+    };
  
     refreshAuthState(true);
   </script>
