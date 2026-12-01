@@ -781,9 +781,9 @@
 
   <script>
     (function() {
-      var USERS_KEY = 'jbw_plat_users_v2';
-      var SESSION_KEY = 'jbw_plat_session_v2';
-      var STATE_KEY = 'jbw_plat_state_v2';
+      var USERS_KEY = 'jbw_plat_users_v1';
+      var SESSION_KEY = 'jbw_plat_session_v1';
+      var STATE_KEY = 'jbw_plat_state_v1';
 
       var EMOJI_SET = ['❤️', '😂', '😮', '😢', '🔥', '👏'];
       var currentUser = null;
@@ -803,7 +803,7 @@
             likes: 3,
             shares: 1,
             saved: false,
-            comments: [{ author: 'Alex', text: 'Bèl!' }]
+            comments: [{ author: 'Alex', text: 'Bèl baz sit!' }]
           }
         ],
         liveStreams: [
@@ -852,6 +852,17 @@
         ]
       };
 
+      function normalizeFeedItem(it) {
+        if (!it || typeof it !== 'object') return it;
+        if (!it.reaction) it.reaction = '❤️';
+        if (typeof it.reacted !== 'boolean') it.reacted = Boolean(it.liked);
+        if (typeof it.likes !== 'number') it.likes = 0;
+        if (typeof it.shares !== 'number') it.shares = 0;
+        if (typeof it.saved !== 'boolean') it.saved = false;
+        if (!Array.isArray(it.comments)) it.comments = [];
+        return it;
+      }
+
       function showToast(msg) {
         var el = document.getElementById('toast-note');
         if (!el) return;
@@ -883,6 +894,21 @@
             }
           }
         } catch (e) {}
+        if (!Array.isArray(appState.pendingTopups)) appState.pendingTopups = [];
+        if (!Array.isArray(appState.history)) appState.history = [];
+        if (!Array.isArray(appState.friends)) appState.friends = [];
+        if (Array.isArray(appState.boukPosts)) {
+          for (var i = 0; i < appState.boukPosts.length; i++) normalizeFeedItem(appState.boukPosts[i]);
+        }
+        if (Array.isArray(appState.videos)) {
+          for (var v = 0; v < appState.videos.length; v++) normalizeFeedItem(appState.videos[v]);
+        }
+        if (Array.isArray(appState.photos)) {
+          for (var p = 0; p < appState.photos.length; p++) normalizeFeedItem(appState.photos[p]);
+        }
+        if (Array.isArray(appState.tracks)) {
+          for (var m = 0; m < appState.tracks.length; m++) normalizeFeedItem(appState.tracks[m]);
+        }
       }
 
       function addHistory(label) {
@@ -1043,8 +1069,8 @@
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      // Kat bouton logo sèlman (Like ak peze 2 segond pou lòt emoji, Pataj, Kòmantè, Save)
       function renderIconCard(item, mediaHtml) {
+        normalizeFeedItem(item);
         var box = document.createElement('div');
         box.className = 'card';
 
@@ -1058,10 +1084,8 @@
         }
 
         var commentsRows = '';
-        if (item.comments && item.comments.length > 0) {
-          for (var c = 0; c < item.comments.length; c++) {
-            commentsRows += '<div class="comment-row"><span>' + item.comments[c].author + ':</span> ' + item.comments[c].text + '</div>';
-          }
+        for (var c = 0; c < item.comments.length; c++) {
+          commentsRows += '<div class="comment-row"><span>' + item.comments[c].author + ':</span> ' + item.comments[c].text + '</div>';
         }
 
         box.innerHTML =
@@ -1070,14 +1094,14 @@
           (mediaHtml || '') +
           '<div class="icon-action-bar">' +
             '<div class="emoji-picker-pop js-picker">' + pickerButtons + '</div>' +
-            '<button type="button" class="icon-only-btn js-react' + (item.reacted ? ' active-react' : '') + '" aria-label="Like">' +
+            '<button type="button" class="icon-only-btn js-react' + (item.reacted ? ' active-react' : '') + '" aria-label="Reyaksyon">' +
               '<span class="js-em">' + activeEmoji + '</span><span class="cnt">' + item.likes + '</span>' +
             '</button>' +
             '<button type="button" class="icon-only-btn js-share" aria-label="Pataj">' +
               '<span>↗️</span><span class="cnt">' + item.shares + '</span>' +
             '</button>' +
             '<button type="button" class="icon-only-btn js-comment-toggle" aria-label="Kòmantè">' +
-              '<span>💬</span><span class="cnt">' + (item.comments ? item.comments.length : 0) + '</span>' +
+              '<span>💬</span><span class="cnt">' + item.comments.length + '</span>' +
             '</button>' +
             '<button type="button" class="icon-only-btn js-save' + (item.saved ? ' saved' : '') + '" aria-label="Save">' +
               '<span>🔖</span>' +
@@ -1175,7 +1199,6 @@
           var inp = this.querySelector('input');
           var val = inp.value.trim();
           if (!val) return;
-          if (!item.comments) item.comments = [];
           item.comments.push({ author: currentUser ? fullUserName(currentUser) : 'Manm', text: val });
           inp.value = '';
           saveState();
@@ -1268,7 +1291,6 @@
         showToast('Retre soumèt');
       });
 
-      // Live eligibility: kont pa verifye pa ka pase live
       function checkLiveEligibility() {
         var country = document.getElementById('live-country').value;
         var subs = parseInt(document.getElementById('live-subs').value || '0', 10) || 0;
@@ -1345,7 +1367,6 @@
         }
       }
 
-      // Bouk, Video, Foto, Mizik — tout moun (menmsi pa verifye) ka pataje video, foto, mizik
       document.getElementById('bouk-post-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var inp = document.getElementById('bouk-input');
