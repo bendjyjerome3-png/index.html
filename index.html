@@ -1,0 +1,3837 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JB-WORLD | Gaming & Top-up</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(160deg, #090e1f 0%, #131c38 55%, #1d1236 100%);
+      color: #f4f7ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+    .topbar {
+      background: rgba(8, 12, 26, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand h1 { font-size: 1.15rem; color: #38bdf8; }
+    .badge {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .wallet-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 999px;
+      padding: 2px 4px 2px 10px;
+    }
+    .balance-text { color: #86efac; font-size: 0.78rem; font-weight: 700; }
+    .plus-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .topbar-right { display: inline-flex; align-items: center; gap: 8px; }
+    .back-step-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .back-step-btn:hover { background: #334155; }
+    .menu-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 275px;
+      max-width: 84vw;
+      height: 100%;
+      background: #0f172e;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 500;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .close-drawer-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .drawer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-links button {
+      width: 100%;
+      text-align: left;
+      background: #1b284b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .container {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 18px auto;
+      padding: 0 12px;
+    }
+    .card {
+      background: rgba(18, 28, 54, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .center-box { text-align: center; padding: 36px 20px; }
+    .subtitle { color: #cbd5e1; margin-top: 8px; margin-bottom: 22px; }
+    .landing-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    h2 { font-size: 1.25rem; margin-bottom: 10px; color: #f8fafc; }
+    h3 { font-size: 1.02rem; margin-bottom: 8px; color: #7dd3fc; }
+    .info-text { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 10px; }
+    .err-text { color: #fca5a5; font-size: 0.88rem; margin-bottom: 8px; }
+    .ok-text { color: #86efac; font-size: 0.88rem; margin-bottom: 8px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1224;
+      color: #fff;
+      font-size: 0.94rem;
+    }
+    label { display: block; margin-bottom: 5px; font-size: 0.88rem; color: #e2e8f0; }
+    button { font-family: inherit; font-weight: 600; border-radius: 8px; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 14px; }
+    .btn-secondary { background: #7c3aed; color: #fff; border: none; padding: 10px 14px; }
+    .btn-success { background: #16a34a; color: #fff; border: none; padding: 10px 14px; }
+    .btn-warning { background: #d97706; color: #fff; border: none; padding: 10px 14px; }
+    .btn-danger { background: #dc2626 !important; color: #fff !important; border: none; padding: 10px 14px; }
+    .btn-ghost { background: #334155; color: #f1f5f9; border: none; padding: 10px 14px; }
+    .btn-game { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 12px 14px; }
+    .btn-practice { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border: none; padding: 12px 14px; }
+    .btn-item { background: #1e293b; color: #f8fafc; border: 1px solid #38bdf8; padding: 11px 14px; text-align: left; }
+    .btn-natcash { background: #0d9488; color: #fff; border: none; padding: 10px 14px; }
+    .btn-moncash { background: #e11d48; color: #fff; border: none; padding: 10px 14px; }
+    .btn-balance { background: #4f46e5; color: #fff; border: none; padding: 10px 14px; }
+    .full-width { width: 100%; margin-top: 8px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stack-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .grid-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .sub-box {
+      background: rgba(11, 18, 36, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+    .profile-header-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(11, 18, 36, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      background: #1e293b;
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-avatar-lg {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      background: #1e293b;
+      color: #38bdf8;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .wallet-hero {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(37, 99, 235, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .wallet-amount-big { font-size: 1.5rem; font-weight: 800; color: #4ade80; }
+    .online-pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .offline-pill {
+      display: inline-block;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pending-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .timer-pill {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* MENM TAB DOMINO VÈT SAN BWAT SEPARE */
+    .unified-domino-table {
+      position: relative;
+      background: radial-gradient(circle at center, #115835 0%, #07331d 72%, #042112 100%);
+      border: 3px solid #16a34a;
+      border-radius: 16px;
+      padding: 10px;
+      margin-top: 8px;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65), 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+    .table-hud-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #bbf7d0;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .seat-zone-top {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 0;
+    }
+    .seat-zone-mid {
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      gap: 4px;
+      min-height: 235px;
+    }
+    .seat-zone-side {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .seat-tap-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(4, 24, 14, 0.72);
+      border: 1.5px solid rgba(187, 247, 208, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px 2px 2px;
+      color: #f0fdf4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seat-tap-btn.vertical-badge {
+      flex-direction: column;
+      padding: 3px;
+      border-radius: 14px;
+    }
+    .seat-tap-btn.active-turn {
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+    .seat-mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .seat-mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .count-chip {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde047;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      max-width: 145px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .backs-row-h {
+      display: flex;
+      gap: 2px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .backs-col-v {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+    }
+    .d-back-v {
+      width: 12px;
+      height: 19px;
+      border-radius: 2.5px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid #cbd5e1;
+    }
+    .d-back-h {
+      width: 19px;
+      height: 12px;
+      border-radius: 2.5px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid #cbd5e1;
+    }
+
+    .open-table-canvas-wrap {
+      width: 100%;
+      height: 230px;
+      position: relative;
+    }
+    #domino-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .bottom-player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      position: relative;
+    }
+    .quick-msg-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .quick-msg-composer {
+      display: none;
+      flex: 1;
+      min-width: 140px;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-msg-composer.open {
+      display: flex;
+    }
+    .quick-msg-input {
+      flex: 1;
+      min-width: 90px;
+      margin-bottom: 0 !important;
+      padding: 7px 10px !important;
+      font-size: 0.86rem !important;
+    }
+    .icon-action-btn {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      line-height: 1;
+    }
+    .emoji-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .emoji-chip {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+
+    .domino-hand {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .real-domino.hand-tile {
+      background: linear-gradient(155deg, #fffdf8, #e6dfd0);
+      border: 2px solid #cfc3ad;
+      border-bottom: 5px solid #8f8168;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      flex-direction: column;
+      width: 42px;
+      height: 78px;
+      padding: 2px;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.14s ease;
+    }
+    .real-domino.hand-tile:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .real-domino.hand-tile.dragging-tile {
+      position: fixed;
+      z-index: 950;
+      pointer-events: none;
+      transform: scale(1.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
+    }
+    .domino-half {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      padding: 2px;
+    }
+    .domino-half.six-grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      padding: 2px;
+    }
+    .domino-divider-h {
+      width: 76%;
+      height: 2px;
+      background: #475569;
+      border-radius: 2px;
+    }
+    .pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #111827;
+    }
+    .pip.red-pip { background: #dc2626; }
+
+    .winner-banner {
+      background: rgba(9, 24, 17, 0.94);
+      border: 2px solid #4ade80;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .winner-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #4ade80;
+      margin-bottom: 10px;
+    }
+
+    .proof-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .boutik-ordered { padding-left: 20px; display: flex; flex-direction: column; gap: 18px; margin-top: 10px; }
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .clean-list li {
+      background: rgba(11, 18, 36, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .total-line { font-size: 1.05rem; margin-bottom: 12px; }
+    .chat-box {
+      background: #090e1c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+      height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chat-msg {
+      background: #172342;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-msg strong { color: #38bdf8; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input { margin-bottom: 0; flex: 1; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 900;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #131c36;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 18px;
+      max-width: 380px;
+      margin: 14% auto;
+    }
+    .pay-number { font-size: 1.35rem; color: #4ade80; margin: 8px 0 12px; }
+    .game-showcase-hero {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 14px;
+    }
+    .hero-svg-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .hero-overlay { position: relative; z-index: 2; padding: 16px; background: rgba(8, 13, 26, 0.45); }
+    .game-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .game-photo-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 112px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .game-photo-card svg { width: 100%; height: 100%; display: block; }
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 7px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .photo-caption strong { color: #fff; }
+    .photo-caption span { color: #38bdf8; font-weight: 700; font-size: 0.78rem; }
+    .check-inline { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.9rem; }
+    .check-inline input { width: auto; margin-bottom: 0; }
+    .invite-link-box {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    .footer {
+      background: rgba(8, 12, 24, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      padding: 16px 12px;
+      margin-top: 30px;
+    }
+    .footer p { font-size: 0.92rem; color: #e2e8f0; }
+    .footer-sub { font-size: 0.82rem !important; color: #94a3b8 !important; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>JB-WORLD</h1>
+      <span id="user-status" class="badge">Vizitè</span>
+
+      <div id="user-wallet-bar" class="wallet-bar" style="display: none;">
+        <span id="user-balance-text" class="balance-text">0 JB</span>
+        <button type="button" class="plus-btn" onclick="openWalletPage('deposit')">+</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="step-back-btn" type="button" class="back-step-btn" onclick="goStepBack()">←</button>
+      <button id="menu-toggle-btn" type="button" class="menu-btn" onclick="toggleDrawer()" style="display: none;">☰</button>
+    </div>
+  </header>
+
+  <aside id="side-drawer" class="drawer" style="display: none;">
+    <div class="drawer-header">
+      <h3>Meni</h3>
+      <button type="button" class="close-drawer-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <ul class="drawer-links">
+      <li><button type="button" onclick="navigateTo('home')">Jwèt (Top-up)</button></li>
+      <li><button type="button" onclick="navigateTo('boutik')">Boutik</button></li>
+      <li><button type="button" onclick="navigateTo('games')">Games (Domino & Kadino)</button></li>
+      <li><button type="button" onclick="openWalletPage('deposit')">Ajoute / Retire JB</button></li>
+      <li><button type="button" onclick="navigateTo('panye')">Panye (<span id="drawer-cart-count">0</span>)</button></li>
+      <li><button type="button" onclick="navigateTo('resan')">Resan</button></li>
+      <li><button type="button" onclick="navigateTo('istorik')">Istorik</button></li>
+      <li><button type="button" onclick="navigateTo('competition')">Konpetisyon</button></li>
+      <li><button type="button" onclick="navigateTo('abonman')">Abònman</button></li>
+      <li><button type="button" onclick="navigateTo('transfe')">Transfè</button></li>
+      <li><button type="button" onclick="navigateTo('zanmi')">Zanmi & Chat Prive</button></li>
+      <li><button type="button" onclick="navigateTo('livechat')">Live Chat</button></li>
+      <li><button type="button" onclick="navigateTo('verifikasyon')">Verifye Kont (ID)</button></li>
+      <li><button type="button" onclick="navigateTo('paramet')">Paramèt & Pwofil</button></li>
+      <li id="drawer-admin-item" style="display: none;"><button type="button" onclick="navigateTo('admin')">Espas Admin / Ajan</button></li>
+      <li><button type="button" class="btn-danger" onclick="logout()">Dekonekte</button></li>
+    </ul>
+  </aside>
+
+  <main class="container">
+
+    <!-- EKRAN ANTRELÈ -->
+    <section id="landing-guest" class="card center-box">
+      <h2>Byenvini sou JB-WORLD</h2>
+      <p class="subtitle">Top-up jwèt, boutik dijital, konpetisyon ak kominote.</p>
+      <div class="landing-actions">
+        <button type="button" class="btn-primary" onclick="openAuthView('login')">Konekte</button>
+        <button type="button" class="btn-secondary" onclick="openAuthView('register')">Kreye Kont</button>
+      </div>
+    </section>
+
+    <!-- KONEKTE -->
+    <section id="login-section" class="card page" style="display: none;">
+      <h2>Konekte</h2>
+      <p class="info-text">Admin: <strong>admin@jbworld.ht</strong> (8 karaktè minimòm).</p>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Imèl" required>
+        <input type="password" id="login-pass" placeholder="Modpas" required>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Konekte</button>
+          <button type="button" class="btn-warning" onclick="openRecovery('password')">Modpas bliye</button>
+          <button type="button" class="btn-warning" onclick="openRecovery('email')">Imèl bliye</button>
+          <button type="button" class="btn-ghost" onclick="goStepBack()">←</button>
+        </div>
+      </form>
+      <p id="login-feedback" class="err-text" style="margin-top: 10px;"></p>
+
+      <div id="recovery-box" class="sub-box" style="display: none;">
+        <h3 id="recovery-title">Rekiperasyon</h3>
+        <p id="recovery-desc" class="info-text"></p>
+        <form id="recovery-form">
+          <input type="text" id="rec-name" placeholder="Non konplè" required>
+          <input type="email" id="rec-email" placeholder="Imèl" required>
+          <input type="text" id="rec-doc-ref" placeholder="Referans ID" required>
+          <div class="btn-row">
+            <button type="submit" class="btn-success">Voye</button>
+            <button type="button" class="btn-ghost" onclick="closeRecovery()">✕</button>
+          </div>
+        </form>
+        <p id="recovery-status" class="ok-text" style="margin-top: 8px;"></p>
+      </div>
+
+      <div id="reset-pass-box" class="sub-box" style="display: none;">
+        <h3>Nouvo Modpas</h3>
+        <form id="reset-pass-form">
+          <input type="email" id="reset-email" placeholder="Imèl" required>
+          <input type="password" id="reset-pass1" placeholder="Nouvo modpas (8+)" required>
+          <input type="password" id="reset-pass2" placeholder="Konfime modpas" required>
+          <button type="submit" class="btn-success full-width">Sove</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- KREYE KONT -->
+    <section id="register-section" class="card page" style="display: none;">
+      <h2>Kreye Kont</h2>
+      <form id="register-form">
+        <input type="text" id="reg-name" placeholder="Non konplè" required>
+        <input type="email" id="reg-email" placeholder="Imèl" required>
+        <input type="password" id="reg-pass1" placeholder="Modpas (8+)" required>
+        <input type="password" id="reg-pass2" placeholder="Konfime modpas" required>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Voye Kòd 6 Chif</button>
+          <button type="button" class="btn-ghost" onclick="openAuthView('login')">Konekte</button>
+          <button type="button" class="btn-ghost" onclick="goStepBack()">←</button>
+        </div>
+      </form>
+      <p id="reg-error" class="err-text" style="margin-top: 10px;"></p>
+
+      <div id="otp-box" class="sub-box" style="display: none;">
+        <h3>Kòd 6 Chif</h3>
+        <p id="otp-hint" class="info-text"></p>
+        <form id="otp-form">
+          <input type="text" id="otp-input" maxlength="6" placeholder="123456" required>
+          <div class="btn-row">
+            <button type="submit" class="btn-success">Konfime</button>
+            <button type="button" class="btn-ghost" onclick="resendOtp()">Revwaye</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAJ AJOUTE & RETIRE JB -->
+    <section id="wallet" class="card page" style="display: none;">
+      <div class="wallet-hero">
+        <div>
+          <h2>Bous JB</h2>
+          <p class="info-text" style="margin-bottom: 0;">1 JB = 1 goud | Min depo: <strong>50 JB</strong> | Min retrè: <strong>100 JB</strong></p>
+        </div>
+        <div id="wallet-page-balance" class="wallet-amount-big">0 JB</div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 12px;">
+        <button type="button" class="btn-success" onclick="switchWalletTab('deposit')">Depo JB</button>
+        <button type="button" class="btn-warning" onclick="switchWalletTab('withdraw')">Retire JB</button>
+      </div>
+
+      <div id="wallet-deposit-box" class="sub-box">
+        <h3>Prèv Depo JB</h3>
+        <div class="btn-row" style="margin-bottom: 8px;">
+          <button type="button" class="btn-natcash" onclick="chooseWalletMethod('NatCash')">NatCash: 43387405</button>
+          <button type="button" class="btn-moncash" onclick="chooseWalletMethod('MonCash')">MonCash: 34576669</button>
+        </div>
+        <p id="wallet-method-hint" class="info-text">NatCash: <strong>43387405</strong> | MonCash: <strong>34576669</strong></p>
+
+        <form id="deposit-form">
+          <label>Kantite JB (Min 50):</label>
+          <input type="number" id="deposit-amount" min="50" required>
+          <label>Screenshot:</label>
+          <input type="file" id="deposit-proof" accept="image/*" required>
+          <button type="submit" class="btn-success full-width">Voye Prèv</button>
+        </form>
+
+        <h3 style="margin-top: 14px;">Depo Ou Yo</h3>
+        <ul id="user-deposits-list" class="clean-list"></ul>
+      </div>
+
+      <div id="wallet-withdraw-box" class="sub-box" style="display: none;">
+        <h3>Retire JB</h3>
+        <form id="withdraw-form">
+          <select id="withdraw-method" required>
+            <option value="NatCash">NatCash</option>
+            <option value="MonCash">MonCash</option>
+          </select>
+          <input type="tel" id="withdraw-phone" placeholder="Nimewo telefòn" required>
+          <input type="number" id="withdraw-amount" min="100" placeholder="Kantite JB (Min 100)" required>
+          <button type="submit" class="btn-warning full-width">Mande Retrè</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD / JWÈT (TOP-UP) -->
+    <section id="home" class="card page" style="display: none;">
+      <div class="game-showcase-hero">
+        <svg class="hero-svg-bg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="50%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="420" fill="url(#heroGrad)"/>
+          <circle cx="650" cy="95" r="110" fill="#38bdf8" opacity="0.22"/>
+          <circle cx="150" cy="340" r="130" fill="#f97316" opacity="0.22"/>
+          <polygon points="400,40 460,150 340,150" fill="#facc15" opacity="0.18"/>
+        </svg>
+        <div class="hero-overlay">
+          <h2>Top-up Jwèt</h2>
+          <div class="grid-buttons">
+            <button type="button" class="btn-game" onclick="selectGame('Free Fire')">Free Fire</button>
+            <button type="button" class="btn-game" onclick="selectGame('PUBG Mobile')">PUBG Mobile</button>
+            <button type="button" class="btn-game" onclick="selectGame('Call of Duty')">Call of Duty</button>
+            <button type="button" class="btn-game" onclick="selectGame('Dream League Soccer')">Dream League Soccer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-photo-grid">
+        <div class="game-photo-card" onclick="selectGame('Free Fire')">
+          <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="160" fill="#431407"/>
+            <circle cx="245" cy="65" r="55" fill="#ea580c" opacity="0.75"/>
+            <path d="M225 135 C220 90, 245 55, 265 25 C270 52, 285 62, 295 45 C305 78, 295 115, 270 135 Z" fill="#facc15"/>
+            <polygon points="45,145 95,65 145,145" fill="#1c1917" opacity="0.85"/>
+          </svg>
+          <div class="photo-caption"><strong>Free Fire</strong><span>Dyamant</span></div>
+        </div>
+
+        <div class="game-photo-card" onclick="selectGame('PUBG Mobile')">
+          <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="160" fill="#172554"/>
+            <circle cx="245" cy="70" r="46" fill="none" stroke="#facc15" stroke-width="4"/>
+            <circle cx="245" cy="70" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <path d="M212 72 C212 45, 278 45, 278 72 L285 84 L205 84 Z" fill="#eab308" opacity="0.85"/>
+          </svg>
+          <div class="photo-caption"><strong>PUBG Mobile</strong><span>UC</span></div>
+        </div>
+
+        <div class="game-photo-card" onclick="selectGame('Call of Duty')">
+          <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="160" fill="#042f2e"/>
+            <polygon points="205,28 285,28 308,78 285,128 205,128 182,78" fill="#0f766e" stroke="#2dd4bf" stroke-width="3"/>
+            <line x1="225" y1="78" x2="265" y2="78" stroke="#ffffff" stroke-width="3"/>
+            <line x1="245" y1="58" x2="245" y2="98" stroke="#ffffff" stroke-width="3"/>
+          </svg>
+          <div class="photo-caption"><strong>Call of Duty</strong><span>CP</span></div>
+        </div>
+
+        <div class="game-photo-card" onclick="selectGame('Dream League Soccer')">
+          <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="160" fill="#052e16"/>
+            <ellipse cx="245" cy="85" rx="68" ry="38" fill="#16a34a" stroke="#bef264" stroke-width="3"/>
+            <circle cx="245" cy="85" r="15" fill="#ffffff"/>
+          </svg>
+          <div class="photo-caption"><strong>DLS 26</strong><span>Pyès & Dyamant</span></div>
+        </div>
+      </div>
+
+      <div id="selected-game-box" class="sub-box" style="display: none;">
+        <h3 id="selected-game-title"></h3>
+        <div id="selected-game-products" class="stack-buttons"></div>
+      </div>
+    </section>
+
+    <!-- BOUTIK -->
+    <section id="boutik" class="card page" style="display: none;">
+      <h2>Boutik</h2>
+      <ol class="boutik-ordered">
+        <li>
+          <h3>Boutik 1 — Rechaj & Pwen Jwèt</h3>
+          <div class="stack-buttons">
+            <button type="button" class="btn-item" onclick="openProductModal('Free Fire 100 + 10 Dyamant', 175)">Free Fire 100 + 10 Dyamant — 175 JB</button>
+            <button type="button" class="btn-item" onclick="openProductModal('Free Fire 310 + 31 Dyamant', 500)">Free Fire 310 + 31 Dyamant — 500 JB</button>
+            <button type="button" class="btn-item" onclick="openProductModal('PUBG Mobile 60 UC', 180)">PUBG Mobile 60 UC — 180 JB</button>
+          </div>
+        </li>
+        <li>
+          <h3>Boutik 2 — Kont & Kòd Dijital</h3>
+          <div class="stack-buttons">
+            <button type="button" class="btn-item" onclick="openProductModal('Kat Google Play 10$', 1550)">Kat Google Play 10$ — 1550 JB</button>
+            <button type="button" class="btn-item" onclick="openProductModal('Abonman Netflix 1 Mwa', 650)">Abonman Netflix 1 Mwa — 650 JB</button>
+          </div>
+        </li>
+        <li>
+          <h3>Boutik 3 — Akseswa & Ekipman Gaming</h3>
+          <div class="stack-buttons">
+            <button type="button" class="btn-item" onclick="openProductModal('Gan Gaming Anti-Swe', 350)">Gan Gaming Anti-Swe — 350 JB</button>
+            <button type="button" class="btn-item" onclick="openProductModal('Ekoutè Gaming Fil', 900)">Ekoutè Gaming Fil — 900 JB</button>
+          </div>
+        </li>
+        <li>
+          <h3>Boutik 4 — Sèvis JB-WORLD</h3>
+          <div class="stack-buttons">
+            <button type="button" class="btn-item" onclick="openProductModal('Kreyasyon Kat Visa Vityèl', 1200)">Kreyasyon Kat Visa Vityèl — 1200 JB</button>
+            <button type="button" class="btn-item" onclick="openProductModal('Boost Paj Facebook / Instagram', 1000)">Boost Paj Facebook / Instagram — 1000 JB</button>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="card page" style="display: none;">
+      <h2>Games</h2>
+      <div class="grid-buttons">
+        <button type="button" class="btn-game" onclick="openDominoSetup('Domino Battle', false)">Domino (JB)</button>
+        <button type="button" class="btn-practice" onclick="openDominoSetup('Antrenman Gratis Domino', true)">Antrenman (0 JB)</button>
+        <button type="button" class="btn-game" onclick="openKadinoInfo()">Kadino</button>
+      </div>
+
+      <div id="kadino-box" class="sub-box" style="display: none;">
+        <h3>Kadino</h3>
+      </div>
+
+      <div id="domino-setup-box" class="sub-box" style="display: none;">
+        <h3 id="domino-mode-label">Domino</h3>
+        <label>Fòma:</label>
+        <select id="domino-player-count">
+          <option value="2">2 Jwè (1v1)</option>
+          <option value="4_2v2" selected>4 Jwè (2v2)</option>
+          <option value="4_1v4">4 Jwè (1v4)</option>
+        </select>
+
+        <div id="domino-stake-group">
+          <label>Miz JB:</label>
+          <input type="number" id="domino-stake-input" min="10" value="100" required>
+        </div>
+
+        <label>Jwè:</label>
+        <select id="domino-find-mode" onchange="toggleInviteSelect()">
+          <option value="auto">Otomatik</option>
+          <option value="invite">Invite</option>
+        </select>
+
+        <div id="domino-invite-box" style="display: none;">
+          <label>Moun sou sit la (Anliy / Pa Anliy):</label>
+          <select id="domino-invite-target"></select>
+
+          <div id="invite-link-preview" class="invite-link-box"></div>
+          <div class="btn-row" style="margin-bottom: 8px;">
+            <button type="button" class="btn-ghost" onclick="copyGameInviteLink()">Kopye Lyen</button>
+            <button type="button" class="btn-primary" onclick="sendInviteToLiveChat()">Voye nan Live Chat</button>
+          </div>
+          <p id="invite-action-feedback" class="ok-text"></p>
+        </div>
+
+        <button type="button" class="btn-secondary full-width" onclick="searchOnlinePlayers()">Chèche Anliy</button>
+        <p id="domino-search-status" class="ok-text" style="margin-top: 8px;"></p>
+
+        <button id="domino-start-btn" type="button" class="btn-success full-width" onclick="startDominoMatch()">Demare</button>
+      </div>
+
+      <!-- MENM TAB DOMINO VÈT SAN BWAT SEPARE -->
+      <div id="domino-play-box" class="unified-domino-table" style="display: none;">
+        <div class="table-hud-strip">
+          <span id="domino-timer-badge" class="timer-pill">10s</span>
+          <span id="domino-ends-badge">[L] • [R] • 0</span>
+          <span id="domino-pot-display">0 JB</span>
+        </div>
+
+        <!-- ANFAS -->
+        <div id="seat-zone-top" class="seat-zone-top">
+          <div id="bubble-top" class="speech-bubble" style="display: none;"></div>
+          <button id="seat-btn-top" type="button" class="seat-tap-btn" onclick="inspectTableSeat('top')">
+            <span id="avatar-top" class="seat-mini-avatar"></span>
+            <span id="name-top"></span>
+            <span id="count-top" class="count-chip">0</span>
+          </button>
+          <div id="backs-top" class="backs-row-h"></div>
+        </div>
+
+        <!-- MITAN: AGOCH | TAB VÈT | ADWAT -->
+        <div class="seat-zone-mid">
+          <div id="seat-zone-left" class="seat-zone-side">
+            <div id="bubble-left" class="speech-bubble" style="display: none;"></div>
+            <button id="seat-btn-left" type="button" class="seat-tap-btn vertical-badge" onclick="inspectTableSeat('left')">
+              <span id="avatar-left" class="seat-mini-avatar"></span>
+              <span id="count-left" class="count-chip">0</span>
+            </button>
+            <div id="backs-left" class="backs-col-v"></div>
+          </div>
+
+          <div class="open-table-canvas-wrap">
+            <canvas id="domino-canvas"></canvas>
+          </div>
+
+          <div id="seat-zone-right" class="seat-zone-side">
+            <div id="bubble-right" class="speech-bubble" style="display: none;"></div>
+            <button id="seat-btn-right" type="button" class="seat-tap-btn vertical-badge" onclick="inspectTableSeat('right')">
+              <span id="avatar-right" class="seat-mini-avatar"></span>
+              <span id="count-right" class="count-chip">0</span>
+            </button>
+            <div id="backs-right" class="backs-col-v"></div>
+          </div>
+        </div>
+
+        <!-- ANBA (OU) -->
+        <div class="bottom-player-bar">
+          <button id="seat-btn-bottom" type="button" class="seat-tap-btn" onclick="inspectTableSeat('bottom')">
+            <span id="avatar-bottom" class="seat-mini-avatar"></span>
+            <span id="name-bottom"></span>
+          </button>
+          <div id="bubble-bottom" class="speech-bubble" style="display: none;"></div>
+          <div class="btn-row">
+            <button id="domino-draw-btn" type="button" class="btn-primary" style="padding: 6px 10px; font-size: 0.82rem;" onclick="drawOrPassTurn()">+</button>
+            <button type="button" class="btn-danger" style="padding: 6px 10px; font-size: 0.82rem;" onclick="openLeaveConfirmModal()">✕</button>
+          </div>
+        </div>
+
+        <!-- IKÒN EKRI KACHE + EMOJI SOU TAB LA -->
+        <div class="quick-msg-bar">
+          <button type="button" class="icon-action-btn" onclick="toggleQuickMsgComposer()">✎</button>
+          <div id="quick-msg-composer" class="quick-msg-composer">
+            <input type="text" id="table-quick-input" class="quick-msg-input" placeholder="...">
+            <button type="button" class="btn-success" style="padding: 7px 11px; font-size: 0.84rem;" onclick="sendTableBubble(document.getElementById('table-quick-input').value)">➤</button>
+          </div>
+          <button type="button" class="icon-action-btn" onclick="toggleEmojiStrip()">☺</button>
+        </div>
+
+        <div id="table-emoji-strip" class="emoji-strip" style="display: none;">
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('🔥')">🔥</button>
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('😎')">😎</button>
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('👏')">👏</button>
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('😂')">😂</button>
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('💪')">💪</button>
+          <button type="button" class="emoji-chip" onclick="sendTableBubble('🤝')">🤝</button>
+        </div>
+
+        <!-- WÒCH OU -->
+        <div id="domino-hand" class="domino-hand"></div>
+
+        <!-- FEN GANYAN -->
+        <div id="domino-winner-panel" class="winner-banner" style="display: none;">
+          <div id="domino-winner-name" class="winner-title"></div>
+          <div class="btn-row" style="justify-content: center;">
+            <button type="button" class="btn-success" onclick="replayDominoMatch()">Rejwe</button>
+            <button type="button" class="btn-ghost" onclick="returnFromDominoGame()">←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANYE -->
+    <section id="panye" class="card page" style="display: none;">
+      <h2>Panye</h2>
+      <ul id="panye-list" class="clean-list"></ul>
+      <p class="total-line">Total: <strong id="panye-total">0</strong> JB</p>
+      <div class="btn-row">
+        <button type="button" class="btn-success" onclick="payFromCartPage()">Peye</button>
+        <button type="button" class="btn-danger" onclick="clearCart()">Vide</button>
+      </div>
+    </section>
+
+    <!-- RESAN -->
+    <section id="resan" class="card page" style="display: none;">
+      <h2>Resan</h2>
+      <ul id="resan-list" class="clean-list"></ul>
+    </section>
+
+    <!-- ISTORIK -->
+    <section id="istorik" class="card page" style="display: none;">
+      <h2>Istorik</h2>
+      <ul id="istorik-list" class="clean-list"></ul>
+    </section>
+
+    <!-- KONPETISYON -->
+    <section id="competition" class="card page" style="display: none;">
+      <h2>Konpetisyon</h2>
+      <div class="sub-box">
+        <h3>TONU1 Chanpyona DLS 26</h3>
+        <button type="button" class="btn-primary" onclick="joinCompetition('TONU1 Chanpyona DLS 26')">Enskri</button>
+      </div>
+    </section>
+
+    <!-- ABÒNMAN -->
+    <section id="abonman" class="card page" style="display: none;">
+      <h2>Abònman</h2>
+      <div class="stack-buttons">
+        <button type="button" class="btn-item" onclick="openProductModal('Plan VIP 7 Jou', 300)">Plan VIP 7 Jou — 300 JB</button>
+        <button type="button" class="btn-item" onclick="openProductModal('Plan VIP 30 Jou', 1000)">Plan VIP 30 Jou — 1000 JB</button>
+      </div>
+    </section>
+
+    <!-- TRANSFÈ -->
+    <section id="transfe" class="card page" style="display: none;">
+      <h2>Transfè JB</h2>
+      <p id="transfe-msg" class="info-text"></p>
+      <div id="transfe-form-box" style="display: none;">
+        <input type="text" id="transfe-target" placeholder="Destinataire">
+        <input type="number" id="transfe-amount" placeholder="Kantite JB">
+        <button type="button" class="btn-success" onclick="submitTransfer()">Voye</button>
+      </div>
+    </section>
+
+    <!-- ZANMI + TOUT MOUN SOU SIT LA + CHAT PRIVE -->
+    <section id="zanmi" class="card page" style="display: none;">
+      <h2>Zanmi & Chat Prive</h2>
+
+      <div class="sub-box">
+        <h3>Lyen Envitasyon</h3>
+        <div id="social-invite-link" class="invite-link-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" onclick="copySocialInviteLink()">Kopye Lyen</button>
+          <button type="button" class="btn-primary" onclick="shareSocialInviteLink()">Pataje</button>
+        </div>
+        <p id="social-invite-status" class="ok-text" style="margin-top: 6px;"></p>
+      </div>
+
+      <form id="add-friend-form" class="btn-row" style="margin-top: 12px;">
+        <input type="text" id="friend-name-input" placeholder="Non zanmi" style="margin-bottom: 0; flex: 1;" required>
+        <button type="submit" id="add-friend-btn" class="btn-primary">+</button>
+      </form>
+
+      <h3 style="margin-top: 14px;">Zanmi</h3>
+      <ul id="friends-list" class="clean-list"></ul>
+
+      <h3 style="margin-top: 14px;">Tout Moun Sou Sit la</h3>
+      <ul id="online-players-list" class="clean-list"></ul>
+
+      <div id="private-chat-panel" class="sub-box" style="display: none;">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <h3 id="private-chat-title" style="margin-bottom: 0;">Chat Prive</h3>
+          <button type="button" class="btn-ghost" onclick="closePrivateChat()">✕</button>
+        </div>
+        <div id="private-chat-box" class="chat-box" style="height: 170px;"></div>
+        <form id="private-chat-form" class="chat-input-row">
+          <input type="text" id="private-chat-input" placeholder="..." required>
+          <button type="submit" class="btn-success">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LIVE CHAT JENERAL -->
+    <section id="livechat" class="card page" style="display: none;">
+      <h2>Live Chat</h2>
+      <div id="chat-messages-box" class="chat-box"></div>
+      <form id="chat-form" class="chat-input-row">
+        <input type="text" id="chat-message-input" placeholder="..." required>
+        <button type="submit" class="btn-primary">➤</button>
+      </form>
+    </section>
+
+    <!-- VERIFIKASYON ID -->
+    <section id="verifikasyon" class="card page" style="display: none;">
+      <h2>Verifikasyon ID</h2>
+      <p>Statut: <strong id="kyc-status">Pa verifye ❌</strong></p>
+      <form id="kyc-form">
+        <select id="doc-type" required>
+          <option value="CIN">CIN</option>
+          <option value="Paspò">Paspò</option>
+          <option value="Pèmi">Pèmi</option>
+        </select>
+        <input type="text" id="doc-ref" placeholder="Referans ID" required>
+        <input type="file" id="doc-file" accept="image/*" required>
+        <button type="submit" class="btn-primary">Voye</button>
+      </form>
+    </section>
+
+    <!-- PARAMÈT & PWOFILL -->
+    <section id="paramet" class="card page" style="display: none;">
+      <h2>Pwofil</h2>
+
+      <div class="profile-header-box">
+        <div id="profile-avatar-preview" class="profile-avatar-lg">JB</div>
+        <div>
+          <h3 id="profile-display-name" style="margin-bottom: 2px;"></h3>
+          <p id="profile-verify-badge" class="info-text" style="margin-bottom: 2px;"></p>
+          <p id="profile-address-summary" class="info-text" style="margin-bottom: 0; font-size: 0.84rem;"></p>
+        </div>
+      </div>
+
+      <form id="profile-settings-form" class="sub-box">
+        <label>Surnom:</label>
+        <input type="text" id="prof-nickname" placeholder="Surnom">
+
+        <label>Foto Pwofil:</label>
+        <input type="file" id="prof-photo-file" accept="image/*">
+
+        <label>Vil:</label>
+        <input type="text" id="prof-city" placeholder="Vil">
+
+        <label>Katye:</label>
+        <input type="text" id="prof-area" placeholder="Katye">
+
+        <label>Adrès:</label>
+        <input type="text" id="prof-street" placeholder="Adrès">
+
+        <button type="submit" class="btn-success full-width">Anrejistre</button>
+      </form>
+
+      <div class="sub-box">
+        <label>Imèl Admin:</label>
+        <input type="email" id="admin-notify-email">
+        <button type="button" class="btn-secondary" onclick="saveAdminNotifyEmail()">Sove</button>
+      </div>
+
+      <div class="btn-row" style="margin-top: 12px;">
+        <button type="button" class="btn-ghost" onclick="navigateTo('verifikasyon')">ID</button>
+        <button type="button" class="btn-danger" onclick="logout()">Dekonekte</button>
+      </div>
+    </section>
+
+    <!-- ESPAS ADMIN / AJAN -->
+    <section id="admin" class="card page" style="display: none;">
+      <h2>Admin & Ajan</h2>
+      <p id="admin-fees-summary" class="ok-text"></p>
+
+      <div id="admin-deposits-panel" class="sub-box">
+        <h3>Depo</h3>
+        <ul id="admin-deposits-list" class="clean-list"></ul>
+      </div>
+
+      <div id="admin-agents-panel" class="sub-box">
+        <h3>Ajan</h3>
+        <input type="text" id="agent-name" placeholder="Non">
+        <input type="email" id="agent-email" placeholder="Imèl">
+        <label class="check-inline"><input type="checkbox" id="perm-payments" checked> Peman / Depo</label>
+        <label class="check-inline"><input type="checkbox" id="perm-kyc"> KYC</label>
+        <label class="check-inline"><input type="checkbox" id="perm-balance"> Balans</label>
+        <button type="button" class="btn-primary" onclick="addAgent()">+</button>
+        <ul id="agents-list" class="clean-list" style="margin-top: 10px;"></ul>
+      </div>
+
+      <div id="admin-balance-panel" class="sub-box">
+        <h3>Balans JB</h3>
+        <input type="email" id="bal-user-email" placeholder="Imèl kliyan">
+        <input type="number" id="bal-add-amount" placeholder="Kantite JB">
+        <button type="button" class="btn-success" onclick="addUserBalance()">+</button>
+      </div>
+
+      <div id="admin-recovery-panel" class="sub-box">
+        <h3>Rekiperasyon</h3>
+        <ul id="recovery-requests-list" class="clean-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TI FENÈT PWODWI & PEMAN -->
+  <div id="product-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div id="modal-step-choice">
+        <h3 id="modal-prod-name"></h3>
+        <p>Pri: <strong id="modal-prod-price"></strong> JB</p>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="addToCart()">+ Panye</button>
+          <button type="button" class="btn-success" onclick="goToPayment()">Peye</button>
+        </div>
+        <button type="button" class="btn-ghost full-width" onclick="closeModal()">✕</button>
+      </div>
+
+      <div id="modal-step-payment" style="display: none;">
+        <h3>Peman</h3>
+        <p><strong id="pay-total-amount"></strong> JB</p>
+        <div class="btn-row">
+          <button type="button" class="btn-balance" onclick="payWithBalance()">Balans JB</button>
+          <button type="button" class="btn-natcash" onclick="selectPaymentMethod('NatCash')">NatCash</button>
+          <button type="button" class="btn-moncash" onclick="selectPaymentMethod('MonCash')">MonCash</button>
+        </div>
+
+        <div id="payment-number-box" class="sub-box" style="display: none;">
+          <p id="payment-instruction"></p>
+          <h4 id="payment-number" class="pay-number"></h4>
+          <button type="button" class="btn-primary full-width" onclick="showProofForm()">➤</button>
+        </div>
+
+        <button type="button" class="btn-ghost full-width" onclick="closeModal()">✕</button>
+      </div>
+
+      <div id="modal-step-proof" style="display: none;">
+        <h3>Prèv</h3>
+        <form id="payment-proof-form">
+          <input type="number" id="sent-amount" required>
+          <input type="file" id="payment-screenshot" accept="image/*" required>
+          <button type="submit" class="btn-success full-width">Voye</button>
+        </form>
+        <button type="button" class="btn-ghost full-width" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TI FENÈT ENFO JWÈ SOU TAB LA -->
+  <div id="seat-inspect-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div class="profile-header-box" style="margin-bottom: 10px;">
+        <div id="inspect-avatar" class="profile-avatar-lg"></div>
+        <div>
+          <h3 id="inspect-name" style="margin-bottom: 2px;"></h3>
+          <p id="inspect-meta" class="info-text" style="margin-bottom: 0;"></p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="inspect-add-friend-btn" type="button" class="btn-success">+</button>
+        <button type="button" class="btn-ghost" onclick="closeSeatInspect()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TI FENÈT KONFIRMASYON POU KITE MATCH LA -->
+  <div id="leave-confirm-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card" style="text-align: center;">
+      <h3>Eske ou sèten pou kite match la?</h3>
+      <div class="btn-row" style="justify-content: center; margin-top: 14px;">
+        <button type="button" class="btn-danger" onclick="confirmLeaveDominoMatch()">Wi</button>
+        <button type="button" class="btn-ghost" onclick="closeLeaveConfirmModal()">Non</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>JB-WORLD</strong> — 1 JB = 1 Goud</p>
+    <p class="footer-sub">NatCash: 43387405 | MonCash: 34576669</p>
+  </footer>
+
+  <script>
+    var CURRENCY = 'JB';
+    var currentProduct = null;
+    var currentPayAmount = 0;
+    var selectedMethod = '';
+    var walletDepositMethod = 'NatCash';
+    var recoveryType = 'password';
+    var pendingRegUser = null;
+    var generatedOtp = '';
+
+    var navStack = [];
+    var currentViewId = 'landing-guest';
+    var DEFAULT_ADMIN_EMAIL = 'admin@jbworld.ht';
+
+    var cart = JSON.parse(localStorage.getItem('jb_cart') || '[]');
+    var recentActivities = JSON.parse(localStorage.getItem('jb_recent') || '[]');
+    var historyItems = JSON.parse(localStorage.getItem('jb_history') || '[]');
+    var friendsList = JSON.parse(localStorage.getItem('jb_friends') || '[]');
+    var friendRequests = JSON.parse(localStorage.getItem('jb_friend_reqs') || '[]');
+    var privateChats = JSON.parse(localStorage.getItem('jb_private_chats') || '{}');
+    var activePrivatePeer = '';
+    var chatMessages = JSON.parse(localStorage.getItem('jb_public_chat') || '[]');
+    var agentsList = JSON.parse(localStorage.getItem('jb_agents') || '[]');
+    var recoveryRequests = JSON.parse(localStorage.getItem('jb_recovery_reqs') || '[]');
+    var pendingDeposits = JSON.parse(localStorage.getItem('jb_pending_deposits') || '[]');
+    var adminRevenue = JSON.parse(localStorage.getItem('jb_admin_revenue') || '{"forfeits":0,"gameFees":0}');
+
+    var dominoMatch = null;
+    var matchedLineup = [];
+    var isPracticeMode = false;
+    var turnTimerInterval = null;
+    var turnTimeout = null;
+    var turnSecondsLeft = 10;
+    var humanTurnStartedAt = 0;
+    var bubbleTimers = {};
+
+    var dragState = null;
+    var lastDropTargets = { left: null, right: null };
+
+    function fmtJB(val) {
+      return (val || 0) + ' ' + CURRENCY;
+    }
+
+    function savePendingDeposits() {
+      localStorage.setItem('jb_pending_deposits', JSON.stringify(pendingDeposits));
+    }
+
+    function saveAdminRevenue() {
+      localStorage.setItem('jb_admin_revenue', JSON.stringify(adminRevenue));
+    }
+
+    function getAdminEmail() {
+      return localStorage.getItem('jb_admin_notify_email') || DEFAULT_ADMIN_EMAIL;
+    }
+
+    function getAccounts() {
+      return JSON.parse(localStorage.getItem('jb_accounts') || '[]');
+    }
+
+    function saveAccounts(list) {
+      localStorage.setItem('jb_accounts', JSON.stringify(list));
+    }
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem('jb_current_user') || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setCurrentUser(u) {
+      u.lastSeen = Date.now();
+      localStorage.setItem('jb_current_user', JSON.stringify(u));
+      var accounts = getAccounts();
+      for (var i = 0; i < accounts.length; i++) {
+        if (accounts[i].email.toLowerCase() === u.email.toLowerCase()) {
+          accounts[i] = u;
+          saveAccounts(accounts);
+          break;
+        }
+      }
+    }
+
+    function updateUserBalanceByEmail(email, delta) {
+      var accounts = getAccounts();
+      var updated = false;
+      for (var i = 0; i < accounts.length; i++) {
+        if (accounts[i].email.toLowerCase() === email.toLowerCase()) {
+          accounts[i].balance = (accounts[i].balance || 0) + delta;
+          updated = true;
+          var cur = getCurrentUser();
+          if (cur && cur.email.toLowerCase() === email.toLowerCase()) {
+            localStorage.setItem('jb_current_user', JSON.stringify(accounts[i]));
+          }
+          break;
+        }
+      }
+      if (updated) saveAccounts(accounts);
+      return updated;
+    }
+
+    function findAccountByNameOrNick(name) {
+      var accounts = getAccounts();
+      for (var i = 0; i < accounts.length; i++) {
+        var a = accounts[i];
+        if ((a.nickname && a.nickname.toLowerCase() === name.toLowerCase()) ||
+            (a.name && a.name.toLowerCase() === name.toLowerCase())) {
+          return a;
+        }
+      }
+      return null;
+    }
+
+    function isPlayerOnlineByName(name) {
+      var cur = getCurrentUser();
+      if (cur && ((cur.nickname && cur.nickname.toLowerCase() === name.toLowerCase()) ||
+          (cur.name && cur.name.toLowerCase() === name.toLowerCase()))) {
+        return true;
+      }
+      var acc = findAccountByNameOrNick(name);
+      if (!acc) return false;
+      var last = acc.lastSeen || 0;
+      return (Date.now() - last) < 120000;
+    }
+
+    function fillAvatarContainer(el, label, photoDataUrl) {
+      if (!el) return;
+      if (photoDataUrl) {
+        el.innerHTML = '<img src="' + photoDataUrl + '" alt="">';
+      } else {
+        el.innerHTML = '';
+        el.textContent = (label || 'JB').slice(0, 2).toUpperCase();
+      }
+    }
+
+    function getAllSitePlayersExceptMe() {
+      var cur = getCurrentUser();
+      var accounts = getAccounts();
+      var names = [];
+      for (var i = 0; i < accounts.length; i++) {
+        var acc = accounts[i];
+        if (!acc || !acc.email) continue;
+        if (cur && acc.email.toLowerCase() === cur.email.toLowerCase()) continue;
+        var label = acc.nickname || acc.name;
+        if (label && names.indexOf(label) === -1) {
+          names.push(label);
+        }
+      }
+      return names;
+    }
+
+    function getUserRoleInfo(user) {
+      if (!user) return { isAdmin: false, isAgent: false, perms: {} };
+      if (user.email.toLowerCase() === getAdminEmail().toLowerCase() || user.role === 'admin') {
+        return { isAdmin: true, isAgent: false, perms: { payments: true, kyc: true, balance: true } };
+      }
+      for (var i = 0; i < agentsList.length; i++) {
+        if (agentsList[i].email.toLowerCase() === user.email.toLowerCase()) {
+          return { isAdmin: false, isAgent: true, perms: agentsList[i].perms || {} };
+        }
+      }
+      return { isAdmin: false, isAgent: false, perms: {} };
+    }
+
+    function clearAllDominoTimers() {
+      if (turnTimerInterval) {
+        clearInterval(turnTimerInterval);
+        turnTimerInterval = null;
+      }
+      if (turnTimeout) {
+        clearTimeout(turnTimeout);
+        turnTimeout = null;
+      }
+    }
+
+    function setPlayerControlsEnabled(enabled) {
+      var drawBtn = document.getElementById('domino-draw-btn');
+      if (drawBtn) drawBtn.disabled = !enabled;
+    }
+
+    function updateTimerBadge() {
+      var el = document.getElementById('domino-timer-badge');
+      if (!el || !dominoMatch || dominoMatch.finished) return;
+      var seat = dominoMatch.seats[dominoMatch.turnIndex];
+      if (!seat) return;
+      el.textContent = seat.isHuman ? (turnSecondsLeft + 's') : (seat.name + ' • 4s');
+    }
+
+    function scheduleCurrentSeatTurn() {
+      clearAllDominoTimers();
+      if (!dominoMatch || dominoMatch.finished) return;
+      var seat = dominoMatch.seats[dominoMatch.turnIndex];
+      if (!seat) return;
+
+      renderDominoBoard();
+
+      if (seat.isHuman) {
+        humanTurnStartedAt = Date.now();
+        setPlayerControlsEnabled(true);
+        turnSecondsLeft = 10;
+        updateTimerBadge();
+        turnTimerInterval = setInterval(function() {
+          if (!dominoMatch || dominoMatch.finished) {
+            clearAllDominoTimers();
+            return;
+          }
+          turnSecondsLeft -= 1;
+          updateTimerBadge();
+          if (turnSecondsLeft <= 0) {
+            clearAllDominoTimers();
+            autoPlayForHuman();
+          }
+        }, 1000);
+      } else {
+        setPlayerControlsEnabled(false);
+        turnTimeout = setTimeout(function() {
+          if (!dominoMatch || dominoMatch.finished) return;
+          executeSeatMove(dominoMatch.turnIndex);
+        }, 4000);
+      }
+    }
+
+    function renderViewOnly(viewId, pushHistory) {
+      if (viewId !== 'games') clearAllDominoTimers();
+      if (pushHistory && currentViewId && currentViewId !== viewId) {
+        navStack.push(currentViewId);
+      }
+      currentViewId = viewId;
+
+      var allViews = [
+        document.getElementById('landing-guest'),
+        document.getElementById('login-section'),
+        document.getElementById('register-section')
+      ];
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < allViews.length; i++) {
+        if (allViews[i]) allViews[i].style.display = 'none';
+      }
+      for (var j = 0; j < pages.length; j++) {
+        pages[j].style.display = 'none';
+      }
+
+      var target = document.getElementById(viewId);
+      if (target) target.style.display = 'block';
+
+      if (viewId === 'wallet') renderWalletPage();
+      if (viewId === 'panye') renderCartPage();
+      if (viewId === 'resan') renderRecent();
+      if (viewId === 'istorik') renderHistory();
+      if (viewId === 'zanmi') renderFriendsAndOnline();
+      if (viewId === 'livechat') renderChat();
+      if (viewId === 'paramet') renderProfile();
+      if (viewId === 'admin') renderAdminPanel();
+    }
+
+    function goStepBack() {
+      var leaveModal = document.getElementById('leave-confirm-modal');
+      if (leaveModal && leaveModal.style.display === 'block') {
+        closeLeaveConfirmModal();
+        return;
+      }
+      var seatModal = document.getElementById('seat-inspect-modal');
+      if (seatModal && seatModal.style.display === 'block') {
+        closeSeatInspect();
+        return;
+      }
+      var modal = document.getElementById('product-modal');
+      if (modal && modal.style.display === 'block') {
+        closeModal();
+        return;
+      }
+      var drawer = document.getElementById('side-drawer');
+      if (drawer && drawer.style.display === 'block') {
+        drawer.style.display = 'none';
+        return;
+      }
+
+      if (navStack.length > 0) {
+        var prevId = navStack.pop();
+        renderViewOnly(prevId, false);
+      } else {
+        var user = getCurrentUser();
+        renderViewOnly(user ? 'home' : 'landing-guest', false);
+      }
+    }
+
+    function openAuthView(mode) {
+      document.getElementById('login-feedback').textContent = '';
+      renderViewOnly(mode === 'login' ? 'login-section' : 'register-section', true);
+    }
+
+    function toggleDrawer() {
+      var drawer = document.getElementById('side-drawer');
+      drawer.style.display = (drawer.style.display === 'none' || drawer.style.display === '') ? 'block' : 'none';
+    }
+
+    function navigateTo(sectionId) {
+      var user = getCurrentUser();
+      if (!user) {
+        renderViewOnly('landing-guest', false);
+        return;
+      }
+      document.getElementById('side-drawer').style.display = 'none';
+      renderViewOnly(sectionId, true);
+    }
+
+    function openWalletPage(tab) {
+      navigateTo('wallet');
+      switchWalletTab(tab || 'deposit');
+    }
+
+    function switchWalletTab(tab) {
+      document.getElementById('wallet-deposit-box').style.display = (tab === 'withdraw') ? 'none' : 'block';
+      document.getElementById('wallet-withdraw-box').style.display = (tab === 'withdraw') ? 'block' : 'none';
+      renderWalletPage();
+    }
+
+    function chooseWalletMethod(method) {
+      walletDepositMethod = method;
+      var hint = document.getElementById('wallet-method-hint');
+      hint.innerHTML = method === 'NatCash'
+        ? 'NatCash: <strong>43387405</strong>'
+        : 'MonCash: <strong>34576669</strong>';
+    }
+
+    function renderWalletPage() {
+      var user = getCurrentUser();
+      var el = document.getElementById('wallet-page-balance');
+      if (user && el) el.textContent = fmtJB(user.balance || 0);
+      var depList = document.getElementById('user-deposits-list');
+      if (!depList || !user) return;
+      depList.innerHTML = '';
+      var mine = [];
+      for (var i = 0; i < pendingDeposits.length; i++) {
+        if (pendingDeposits[i].userEmail.toLowerCase() === user.email.toLowerCase()) {
+          mine.push(pendingDeposits[i]);
+        }
+      }
+      if (mine.length === 0) {
+        depList.innerHTML = '<li>—</li>';
+        return;
+      }
+      for (var j = 0; j < mine.length; j++) {
+        var d = mine[j];
+        var li = document.createElement('li');
+        var stLabel = d.status === 'approved' ? '✅' : (d.status === 'rejected' ? '❌' : '⏳');
+        li.textContent = 'Depo +' + fmtJB(d.amount) + ' • ' + d.method + ' ' + stLabel;
+        depList.appendChild(li);
+      }
+    }
+
+    document.getElementById('deposit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = getCurrentUser();
+      if (!user) return;
+      var amt = Number(document.getElementById('deposit-amount').value);
+      var fileInput = document.getElementById('deposit-proof');
+      if (!amt || amt < 50 || !fileInput.files || !fileInput.files[0]) return;
+
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingDeposits.unshift({
+          id: 'DEP-' + Date.now(),
+          userEmail: user.email,
+          userName: user.nickname || user.name,
+          amount: amt,
+          method: walletDepositMethod,
+          proofDataUrl: ev.target.result,
+          status: 'pending'
+        });
+        savePendingDeposits();
+        addHistory('Rechaj / Depo +' + fmtJB(amt) + ' (' + walletDepositMethod + ') ⏳');
+        document.getElementById('deposit-form').reset();
+        renderWalletPage();
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    });
+
+    document.getElementById('withdraw-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = getCurrentUser();
+      if (!user) return;
+      var method = document.getElementById('withdraw-method').value;
+      var phone = document.getElementById('withdraw-phone').value.trim();
+      var amt = Number(document.getElementById('withdraw-amount').value);
+      if (!phone || !amt || amt < 100 || (user.balance || 0) < amt) return;
+
+      user.balance = (user.balance || 0) - amt;
+      setCurrentUser(user);
+      addHistory('Retrè -' + fmtJB(amt) + ' • ' + method + ' (' + phone + ')');
+      document.getElementById('withdraw-form').reset();
+      refreshAuthState(false);
+      renderWalletPage();
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('login-email').value.trim();
+      var pass = document.getElementById('login-pass').value;
+      var feedback = document.getElementById('login-feedback');
+      var accounts = getAccounts();
+      var found = null;
+
+      for (var i = 0; i < accounts.length; i++) {
+        if (accounts[i].email.toLowerCase() === email.toLowerCase()) {
+          found = accounts[i];
+          break;
+        }
+      }
+
+      if (!found && email.toLowerCase() === getAdminEmail().toLowerCase() && pass.length >= 8) {
+        found = {
+          name: 'Admin JB-WORLD',
+          nickname: 'Admin',
+          email: email,
+          password: pass,
+          balance: 0,
+          kycStatus: 'verified',
+          docRef: 'ADMIN-MASTER',
+          role: 'admin',
+          address: { city: '', area: '', street: '' },
+          avatarDataUrl: '',
+          lastSeen: Date.now()
+        };
+        accounts.push(found);
+        saveAccounts(accounts);
+      }
+
+      if (!found) {
+        feedback.textContent = 'Kont pa egziste.';
+        return;
+      }
+      if (found.password !== pass) {
+        feedback.textContent = 'Modpas pa bon.';
+        return;
+      }
+
+      found.lastSeen = Date.now();
+      feedback.textContent = '';
+      setCurrentUser(found);
+      addActivity(found.name);
+      navStack = [];
+      refreshAuthState(true);
+    });
+
+    function openRecovery(type) {
+      recoveryType = type;
+      document.getElementById('recovery-box').style.display = 'block';
+      document.getElementById('recovery-status').textContent = '';
+      document.getElementById('recovery-title').textContent = type === 'password' ? 'Modpas Bliye' : 'Imèl Bliye';
+      document.getElementById('recovery-desc').textContent = getAdminEmail();
+    }
+
+    function closeRecovery() {
+      document.getElementById('recovery-box').style.display = 'none';
+    }
+
+    document.getElementById('recovery-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      recoveryRequests.unshift({
+        id: 'REQ-' + Date.now(),
+        type: recoveryType,
+        name: document.getElementById('rec-name').value.trim(),
+        email: document.getElementById('rec-email').value.trim(),
+        docRef: document.getElementById('rec-doc-ref').value.trim(),
+        status: 'pending'
+      });
+      localStorage.setItem('jb_recovery_reqs', JSON.stringify(recoveryRequests));
+      document.getElementById('recovery-status').textContent = '✓';
+      document.getElementById('recovery-form').reset();
+    });
+
+    document.getElementById('reset-pass-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('reset-email').value.trim();
+      var p1 = document.getElementById('reset-pass1').value;
+      var p2 = document.getElementById('reset-pass2').value;
+      if (p1.length < 8 || p1 !== p2) return;
+
+      var accounts = getAccounts();
+      for (var i = 0; i < accounts.length; i++) {
+        if (accounts[i].email.toLowerCase() === email.toLowerCase()) {
+          accounts[i].password = p1;
+          saveAccounts(accounts);
+          document.getElementById('reset-pass-box').style.display = 'none';
+          document.getElementById('reset-pass-form').reset();
+          break;
+        }
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('reg-name').value.trim();
+      var email = document.getElementById('reg-email').value.trim();
+      var p1 = document.getElementById('reg-pass1').value;
+      var p2 = document.getElementById('reg-pass2').value;
+      var errEl = document.getElementById('reg-error');
+
+      if (p1.length < 8) {
+        errEl.textContent = '8+ karaktè.';
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = 'Modpas pa menm.';
+        return;
+      }
+
+      errEl.textContent = '';
+      pendingRegUser = {
+        name: name,
+        nickname: name.split(' ')[0] || name,
+        email: email,
+        password: p1,
+        balance: 0,
+        kycStatus: 'unverified',
+        docRef: '',
+        address: { city: '', area: '', street: '' },
+        avatarDataUrl: '',
+        lastSeen: Date.now()
+      };
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('otp-box').style.display = 'block';
+      document.getElementById('otp-hint').textContent = email + ' • ' + generatedOtp;
+    });
+
+    function resendOtp() {
+      if (!pendingRegUser) return;
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('otp-hint').textContent = pendingRegUser.email + ' • ' + generatedOtp;
+    }
+
+    document.getElementById('otp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('otp-input').value.trim() === generatedOtp && pendingRegUser) {
+        var accounts = getAccounts();
+        accounts.push(pendingRegUser);
+        saveAccounts(accounts);
+        setCurrentUser(pendingRegUser);
+        addActivity(pendingRegUser.name);
+        pendingRegUser = null;
+        document.getElementById('otp-input').value = '';
+        document.getElementById('otp-box').style.display = 'none';
+        document.getElementById('register-form').reset();
+        navStack = [];
+        refreshAuthState(true);
+      }
+    });
+
+    function refreshAuthState(switchMainView) {
+      var user = getCurrentUser();
+      var statusEl = document.getElementById('user-status');
+      var walletBar = document.getElementById('user-wallet-bar');
+      var balText = document.getElementById('user-balance-text');
+      var menuBtn = document.getElementById('menu-toggle-btn');
+      var adminItem = document.getElementById('drawer-admin-item');
+
+      if (user) {
+        user.lastSeen = Date.now();
+        setCurrentUser(user);
+        var roleInfo = getUserRoleInfo(user);
+        statusEl.textContent = (user.nickname || user.name) + (roleInfo.isAdmin ? ' • Admin' : roleInfo.isAgent ? ' • Ajan' : '');
+        walletBar.style.display = 'inline-flex';
+        balText.textContent = fmtJB(user.balance || 0);
+        menuBtn.style.display = 'inline-block';
+        adminItem.style.display = (roleInfo.isAdmin || roleInfo.isAgent) ? 'block' : 'none';
+        updateKycUI();
+        if (switchMainView) renderViewOnly('home', false);
+      } else {
+        statusEl.textContent = 'Vizitè';
+        walletBar.style.display = 'none';
+        menuBtn.style.display = 'none';
+        adminItem.style.display = 'none';
+        document.getElementById('side-drawer').style.display = 'none';
+        navStack = [];
+        renderViewOnly('landing-guest', false);
+      }
+      updateCartCount();
+    }
+
+    function logout() {
+      clearAllDominoTimers();
+      localStorage.removeItem('jb_current_user');
+      navStack = [];
+      refreshAuthState(true);
+    }
+
+    function selectGame(gameName) {
+      var box = document.getElementById('selected-game-box');
+      var title = document.getElementById('selected-game-title');
+      var container = document.getElementById('selected-game-products');
+      title.textContent = gameName;
+      container.innerHTML = '';
+
+      var gamePackages = {
+        'Free Fire': [
+          { name: 'Free Fire 100 + 10 Dyamant', price: 175 },
+          { name: 'Free Fire 310 + 31 Dyamant', price: 500 },
+          { name: 'Free Fire 520 + 52 Dyamant', price: 850 }
+        ],
+        'PUBG Mobile': [
+          { name: 'PUBG 60 UC', price: 180 },
+          { name: 'PUBG 325 UC', price: 850 }
+        ],
+        'Call of Duty': [
+          { name: 'COD 80 CP', price: 190 },
+          { name: 'COD 420 CP', price: 900 }
+        ],
+        'Dream League Soccer': [
+          { name: 'DLS 26 Pak Pyès & Dyamant', price: 450 }
+        ]
+      };
+
+      var list = gamePackages[gameName] || [];
+      for (var i = 0; i < list.length; i++) {
+        (function(item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-item';
+          btn.textContent = item.name + ' — ' + fmtJB(item.price);
+          btn.onclick = function() { openProductModal(item.name, item.price); };
+          container.appendChild(btn);
+        })(list[i]);
+      }
+      box.style.display = 'block';
+    }
+
+    function openKadinoInfo() {
+      clearAllDominoTimers();
+      dominoMatch = null;
+      document.getElementById('domino-setup-box').style.display = 'none';
+      document.getElementById('domino-play-box').style.display = 'none';
+      document.getElementById('kadino-box').style.display = 'block';
+    }
+
+    function openDominoSetup(modeName, practice) {
+      clearAllDominoTimers();
+      isPracticeMode = !!practice;
+      document.getElementById('kadino-box').style.display = 'none';
+      document.getElementById('domino-play-box').style.display = 'none';
+      document.getElementById('domino-mode-label').textContent = modeName;
+      document.getElementById('domino-stake-group').style.display = isPracticeMode ? 'none' : 'block';
+      document.getElementById('domino-setup-box').style.display = 'block';
+      document.getElementById('domino-search-status').textContent = '';
+      document.getElementById('invite-action-feedback').textContent = '';
+      populateInviteSelect();
+      toggleInviteSelect();
+      refreshGameInviteLink();
+    }
+
+    function buildInviteUrl() {
+      var user = getCurrentUser();
+      var hostName = user ? (user.nickname || user.name) : 'JB-WORLD';
+      var fmtVal = document.getElementById('domino-player-count').value;
+      var stakeVal = isPracticeMode ? 0 : (document.getElementById('domino-stake-input').value || 0);
+      var base = window.location.href.split('#')[0];
+      return base + '#join-domino=' + encodeURIComponent(hostName) + '&fmt=' + fmtVal + '&miz=' + stakeVal;
+    }
+
+    function refreshGameInviteLink() {
+      var box = document.getElementById('invite-link-preview');
+      if (box) box.textContent = buildInviteUrl();
+    }
+
+    function copyTextToClipboard(txt, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(onDone).catch(function() {
+          fallbackCopy(txt);
+          onDone();
+        });
+      } else {
+        fallbackCopy(txt);
+        onDone();
+      }
+    }
+
+    function fallbackCopy(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function copyGameInviteLink() {
+      refreshGameInviteLink();
+      var link = buildInviteUrl();
+      copyTextToClipboard(link, function() {
+        document.getElementById('invite-action-feedback').textContent = '✓';
+      });
+    }
+
+    function sendInviteToLiveChat() {
+      refreshGameInviteLink();
+      var link = buildInviteUrl();
+      var user = getCurrentUser();
+      var sender = user ? (user.nickname || user.name) : 'JB';
+      var stakeVal = isPracticeMode ? 0 : Number(document.getElementById('domino-stake-input').value || 0);
+      chatMessages.push({
+        sender: sender,
+        avatar: user ? (user.avatarDataUrl || '') : '',
+        text: 'Domino (' + fmtJB(stakeVal) + '): ',
+        inviteLink: link
+      });
+      localStorage.setItem('jb_public_chat', JSON.stringify(chatMessages));
+      document.getElementById('invite-action-feedback').textContent = '✓ Live Chat';
+      navigateTo('livechat');
+    }
+
+    function populateInviteSelect() {
+      var sel = document.getElementById('domino-invite-target');
+      sel.innerHTML = '';
+      var allSiteOthers = getAllSitePlayersExceptMe();
+
+      if (allSiteOthers.length === 0) {
+        var emptyOpt = document.createElement('option');
+        emptyOpt.value = '';
+        emptyOpt.textContent = '—';
+        sel.appendChild(emptyOpt);
+        return;
+      }
+
+      for (var k = 0; k < allSiteOthers.length; k++) {
+        var pName = allSiteOthers[k];
+        var online = isPlayerOnlineByName(pName);
+        var opt = document.createElement('option');
+        opt.value = pName;
+        opt.textContent = pName + ' (' + (online ? 'Anliy' : 'Pa Anliy') + ')';
+        sel.appendChild(opt);
+      }
+    }
+
+    function toggleInviteSelect() {
+      var mode = document.getElementById('domino-find-mode').value;
+      var box = document.getElementById('domino-invite-box');
+      if (mode === 'invite') {
+        populateInviteSelect();
+        refreshGameInviteLink();
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function getNeededOpponentsCount(formatVal) {
+      return formatVal === '2' ? 1 : 3;
+    }
+
+    function searchOnlinePlayers() {
+      var fmtVal = document.getElementById('domino-player-count').value;
+      var needed = getNeededOpponentsCount(fmtVal);
+      var findMode = document.getElementById('domino-find-mode').value;
+      var allOthers = getAllSitePlayersExceptMe();
+      var onlineOnly = [];
+      for (var o = 0; o < allOthers.length; o++) {
+        if (isPlayerOnlineByName(allOthers[o])) onlineOnly.push(allOthers[o]);
+      }
+
+      var chosen = [];
+      if (findMode === 'invite') {
+        var invited = document.getElementById('domino-invite-target').value;
+        if (invited && isPlayerOnlineByName(invited)) chosen.push(invited);
+      }
+      for (var i = 0; i < onlineOnly.length && chosen.length < needed; i++) {
+        if (chosen.indexOf(onlineOnly[i]) === -1) chosen.push(onlineOnly[i]);
+      }
+      matchedLineup = chosen;
+      document.getElementById('domino-search-status').textContent = chosen.length + '/' + needed;
+    }
+
+    function createUniqueDominoSet() {
+      var tiles = [];
+      for (var a = 0; a <= 6; a++) {
+        for (var b = a; b <= 6; b++) {
+          tiles.push([a, b]);
+        }
+      }
+      for (var i = tiles.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = tiles[i];
+        tiles[i] = tiles[j];
+        tiles[j] = tmp;
+      }
+      return tiles;
+    }
+
+    function buildPipHalf(num) {
+      var half = document.createElement('div');
+      half.className = 'domino-half' + (num === 6 ? ' six-grid' : '');
+
+      if (num === 6) {
+        for (var p6 = 0; p6 < 6; p6++) {
+          var dot6 = document.createElement('span');
+          dot6.className = 'pip red-pip';
+          half.appendChild(dot6);
+        }
+        return half;
+      }
+
+      var positions = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8] };
+      var activeCells = positions[num] || [];
+      for (var cell = 0; cell < 9; cell++) {
+        var sp = document.createElement('span');
+        if (activeCells.indexOf(cell) !== -1) {
+          sp.className = 'pip' + (num === 1 ? ' red-pip' : '');
+        }
+        half.appendChild(sp);
+      }
+      return half;
+    }
+
+    function createHandTileElement(tile, tileIndex) {
+      var el = document.createElement('div');
+      el.className = 'real-domino hand-tile';
+      el.appendChild(buildPipHalf(tile[0]));
+      var divLine = document.createElement('div');
+      divLine.className = 'domino-divider-h';
+      el.appendChild(divLine);
+      el.appendChild(buildPipHalf(tile[1]));
+      el.style.cursor = 'pointer';
+
+      el.addEventListener('pointerdown', function(ev) {
+        if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+        ev.preventDefault();
+        beginTileDrag(tileIndex, tile, el, ev.clientX, ev.clientY);
+      });
+
+      return el;
+    }
+
+    function canTilePlayLeft(tile) {
+      return dominoMatch && (tile[0] === dominoMatch.leftEnd || tile[1] === dominoMatch.leftEnd);
+    }
+
+    function canTilePlayRight(tile) {
+      return dominoMatch && (tile[0] === dominoMatch.rightEnd || tile[1] === dominoMatch.rightEnd);
+    }
+
+    function beginTileDrag(tileIndex, tile, sourceEl, clientX, clientY) {
+      var ghost = document.createElement('div');
+      ghost.className = 'real-domino hand-tile dragging-tile';
+      ghost.appendChild(buildPipHalf(tile[0]));
+      var divLine = document.createElement('div');
+      divLine.className = 'domino-divider-h';
+      ghost.appendChild(divLine);
+      ghost.appendChild(buildPipHalf(tile[1]));
+      ghost.style.left = (clientX - 21) + 'px';
+      ghost.style.top = (clientY - 39) + 'px';
+      document.body.appendChild(ghost);
+
+      dragState = {
+        tileIndex: tileIndex,
+        tile: tile,
+        sourceEl: sourceEl,
+        ghost: ghost,
+        startX: clientX,
+        startY: clientY,
+        moved: false,
+        x: clientX,
+        y: clientY
+      };
+      renderDominoChainCanvas();
+    }
+
+    window.addEventListener('pointermove', function(ev) {
+      if (!dragState) return;
+      var dx = ev.clientX - dragState.startX;
+      var dy = ev.clientY - dragState.startY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) dragState.moved = true;
+      dragState.x = ev.clientX;
+      dragState.y = ev.clientY;
+      dragState.ghost.style.left = (ev.clientX - 21) + 'px';
+      dragState.ghost.style.top = (ev.clientY - 39) + 'px';
+    });
+
+    window.addEventListener('pointerup', function(ev) {
+      if (!dragState) return;
+      var st = dragState;
+      dragState = null;
+      if (st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) {
+        renderDominoChainCanvas();
+        return;
+      }
+
+      var canL = canTilePlayLeft(st.tile);
+      var canR = canTilePlayRight(st.tile);
+      if (!canL && !canR) {
+        renderDominoChainCanvas();
+        return;
+      }
+
+      var canvas = document.getElementById('domino-canvas');
+      var rect = canvas ? canvas.getBoundingClientRect() : null;
+      var px = ev.clientX - (rect ? rect.left : 0);
+      var py = ev.clientY - (rect ? rect.top : 0);
+
+      function distToTarget(tgt) {
+        if (!tgt) return Infinity;
+        return Math.hypot(px - tgt.x, py - tgt.y);
+      }
+
+      var chosenSide = null;
+      if (st.moved && rect && px >= 0 && px <= rect.width && py >= 0 && py <= rect.height) {
+        if (canL && canR) {
+          chosenSide = (distToTarget(lastDropTargets.left) <= distToTarget(lastDropTargets.right)) ? 'left' : 'right';
+        } else if (canL) {
+          chosenSide = 'left';
+        } else if (canR) {
+          chosenSide = 'right';
+        }
+      } else {
+        if (canR) chosenSide = 'right';
+        else if (canL) chosenSide = 'left';
+      }
+
+      if (chosenSide) {
+        playTileOnSide(st.tileIndex, chosenSide);
+      } else {
+        renderDominoChainCanvas();
+      }
+    });
+
+    function drawCanvasPips(ctx, cx, cy, size, num) {
+      if (num === 0) return;
+      var r = Math.max(2.1, size * 0.115);
+      ctx.fillStyle = (num === 6 || num === 1) ? '#dc2626' : '#111827';
+
+      function dot(dx, dy) {
+        ctx.beginPath();
+        ctx.arc(cx + dx * size, cy + dy * size, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (num === 1) dot(0, 0);
+      else if (num === 2) { dot(-0.24, -0.24); dot(0.24, 0.24); }
+      else if (num === 3) { dot(-0.24, -0.24); dot(0, 0); dot(0.24, 0.24); }
+      else if (num === 4) { dot(-0.24, -0.22); dot(0.24, -0.22); dot(-0.24, 0.22); dot(0.24, 0.22); }
+      else if (num === 5) { dot(-0.24, -0.22); dot(0.24, -0.22); dot(0, 0); dot(-0.24, 0.22); dot(0.24, 0.22); }
+      else if (num === 6) { dot(-0.25, -0.2); dot(0, -0.2); dot(0.25, -0.2); dot(-0.25, 0.2); dot(0, 0.2); dot(0.25, 0.2); }
+    }
+
+    function drawSinglePlacedTile(ctx, x, y, w, h, topOrLeftVal, bottomOrRightVal, vertical) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.fillRect(x + 1.5, y + 2.5, w, h);
+
+      var grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, '#fffdf8');
+      grad.addColorStop(1, '#e4ddd0');
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#9c8f78';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      if (!vertical) {
+        var midX = x + w / 2;
+        ctx.beginPath();
+        ctx.moveTo(midX, y + 3);
+        ctx.lineTo(midX, y + h - 3);
+        ctx.stroke();
+        drawCanvasPips(ctx, x + w * 0.25, y + h * 0.5, Math.min(w * 0.44, h * 0.85), topOrLeftVal);
+        drawCanvasPips(ctx, x + w * 0.75, y + h * 0.5, Math.min(w * 0.44, h * 0.85), bottomOrRightVal);
+      } else {
+        var midY = y + h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 3, midY);
+        ctx.lineTo(x + w - 3, midY);
+        ctx.stroke();
+        drawCanvasPips(ctx, x + w * 0.5, y + h * 0.25, Math.min(w * 0.85, h * 0.44), topOrLeftVal);
+        drawCanvasPips(ctx, x + w * 0.5, y + h * 0.75, Math.min(w * 0.85, h * 0.44), bottomOrRightVal);
+      }
+      ctx.restore();
+    }
+
+    function renderDominoChainCanvas() {
+      var canvas = document.getElementById('domino-canvas');
+      if (!canvas || !dominoMatch) return;
+      var stage = canvas.parentElement;
+      var cssW = stage.clientWidth || 240;
+      var cssH = stage.clientHeight || 230;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var chain = dominoMatch.chain || [];
+      if (chain.length === 0) return;
+
+      var uLong = 42;
+      var uShort = 21;
+      var placements = [];
+
+      function addRect(x, y, w, h, a, b, vertical) {
+        placements.push({ x: x, y: y, w: w, h: h, a: a, b: b, vertical: vertical });
+      }
+
+      var first = chain[0];
+      var firstIsDouble = (first[0] === first[1]);
+      var fw = firstIsDouble ? uShort : uLong;
+      var fh = firstIsDouble ? uLong : uShort;
+      addRect(-fw / 2, -fh / 2, fw, fh, first[0], first[1], firstIsDouble);
+
+      var rightCursorX = fw / 2;
+      var rightRowY = 0;
+      var rightDir = 1;
+      var rightInRow = 1;
+
+      var leftCursorX = -fw / 2;
+      var leftRowY = 0;
+      var leftDir = -1;
+      var leftInRow = 1;
+
+      var maxPerRow = 4;
+      var rowGap = uLong + uShort;
+
+      for (var i = 1; i < chain.length; i++) {
+        var t = chain[i];
+        var isDouble = (t[0] === t[1]);
+
+        if (t._side === 'left') {
+          if (leftInRow >= maxPerRow) {
+            leftInRow = 1;
+            var stepUpY = leftRowY - rowGap;
+            var connX = (leftDir < 0) ? (leftCursorX - uShort) : leftCursorX;
+            addRect(connX, stepUpY, uShort, rowGap, t[0], t[1], true);
+            leftRowY = stepUpY;
+            leftCursorX = (leftDir < 0) ? leftCursorX : (leftCursorX + uShort);
+            leftDir = -leftDir;
+            continue;
+          }
+          var lw = isDouble ? uShort : uLong;
+          var lh = isDouble ? uLong : uShort;
+          var lx = (leftDir < 0) ? (leftCursorX - lw) : leftCursorX;
+          var ly = leftRowY - lh / 2;
+          addRect(lx, ly, lw, lh, t[0], t[1], isDouble);
+          leftCursorX = (leftDir < 0) ? lx : (lx + lw);
+          leftInRow++;
+        } else {
+          if (rightInRow >= maxPerRow) {
+            rightInRow = 1;
+            var stepDownY = rightRowY + rowGap;
+            var rConnX = (rightDir > 0) ? (rightCursorX - uShort) : rightCursorX;
+            addRect(rConnX, rightRowY, uShort, rowGap, t[0], t[1], true);
+            rightRowY = stepDownY;
+            rightCursorX = (rightDir > 0) ? rightCursorX : (rightCursorX - uShort);
+            rightDir = -rightDir;
+            continue;
+          }
+          var rw = isDouble ? uShort : uLong;
+          var rh = isDouble ? uLong : uShort;
+          var rx = (rightDir > 0) ? rightCursorX : (rightCursorX - rw);
+          var ry = rightRowY - rh / 2;
+          addRect(rx, ry, rw, rh, t[0], t[1], isDouble);
+          rightCursorX = (rightDir > 0) ? (rx + rw) : rx;
+          rightInRow++;
+        }
+      }
+
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var p = 0; p < placements.length; p++) {
+        var pl = placements[p];
+        if (pl.x < minX) minX = pl.x;
+        if (pl.x + pl.w > maxX) maxX = pl.x + pl.w;
+        if (pl.y < minY) minY = pl.y;
+        if (pl.y + pl.h > maxY) maxY = pl.y + pl.h;
+      }
+
+      var spanW = Math.max(1, maxX - minX);
+      var spanH = Math.max(1, maxY - minY);
+      var pad = 16;
+      var scale = Math.min(1.15, (cssW - pad) / spanW, (cssH - pad) / spanH);
+
+      var centerX = (minX + maxX) / 2;
+      var centerY = (minY + maxY) / 2;
+
+      function toCanvasPt(wx, wy) {
+        return {
+          x: cssW / 2 + (wx - centerX) * scale,
+          y: cssH / 2 + (wy - centerY) * scale
+        };
+      }
+
+      lastDropTargets.left = toCanvasPt(leftCursorX, leftRowY);
+      lastDropTargets.right = toCanvasPt(rightCursorX, rightRowY);
+
+      ctx.save();
+      ctx.translate(cssW / 2, cssH / 2);
+      ctx.scale(scale, scale);
+      ctx.translate(-centerX, -centerY);
+
+      for (var k = 0; k < placements.length; k++) {
+        var item = placements[k];
+        drawSinglePlacedTile(ctx, item.x, item.y, item.w, item.h, item.a, item.b, item.vertical);
+      }
+
+      if (dragState && !dominoMatch.finished && dominoMatch.turnIndex === 0) {
+        if (canTilePlayLeft(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(leftCursorX, leftRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.88)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        if (canTilePlayRight(dragState.tile)) {
+          ctx.beginPath();
+          ctx.arc(rightCursorX, rightRowY, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.88)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function startDominoMatch() {
+      var user = getCurrentUser();
+      if (!user) return;
+      var fmtVal = document.getElementById('domino-player-count').value;
+      var totalPlayers = (fmtVal === '2') ? 2 : 4;
+      var teamMode = (fmtVal === '4_2v2') ? '2v2' : (fmtVal === '4_1v4' ? '1v4' : '1v1');
+      var stake = isPracticeMode ? 0 : Number(document.getElementById('domino-stake-input').value);
+
+      if (!isPracticeMode) {
+        if (!stake || stake < 10) return;
+        var bal = user.balance || 0;
+        if (bal < stake) return;
+        user.balance = bal - stake;
+        setCurrentUser(user);
+        refreshAuthState(false);
+      }
+
+      if (matchedLineup.length === 0) searchOnlinePlayers();
+      var oppNames = matchedLineup.slice(0, totalPlayers - 1);
+      var defaults = ['#1', '#2', '#3'];
+      while (oppNames.length < totalPlayers - 1) {
+        oppNames.push(defaults[oppNames.length] || ('#' + (oppNames.length + 1)));
+      }
+
+      var deck = createUniqueDominoSet();
+      var myNick = user.nickname || user.name || 'JB';
+      var myPhoto = user.avatarDataUrl || '';
+
+      var seats = [];
+      seats.push({
+        id: 'bottom',
+        posLabel: 'Anba',
+        name: myNick,
+        avatarDataUrl: myPhoto,
+        isHuman: true,
+        team: 'A',
+        hand: deck.splice(0, 7),
+        active: true
+      });
+
+      function buildOppSeat(id, posLabel, oppName, team) {
+        var acc = findAccountByNameOrNick(oppName);
+        return {
+          id: id,
+          posLabel: posLabel,
+          name: oppName,
+          avatarDataUrl: acc ? (acc.avatarDataUrl || '') : '',
+          isHuman: false,
+          team: team,
+          hand: deck.splice(0, 7),
+          active: true
+        };
+      }
+
+      if (totalPlayers === 2) {
+        seats.push(buildOppSeat('top', 'Anfas', oppNames[0], 'B'));
+      } else {
+        seats.push(buildOppSeat('right', 'Adwat', oppNames[0], 'B'));
+        seats.push(buildOppSeat('top', 'Anfas', oppNames[1], teamMode === '2v2' ? 'A' : 'C'));
+        seats.push(buildOppSeat('left', 'Agòch', oppNames[2], 'B'));
+      }
+
+      var firstTile = deck.shift() || [6, 6];
+      dominoMatch = {
+        mode: document.getElementById('domino-mode-label').textContent,
+        practice: isPracticeMode,
+        teamMode: teamMode,
+        totalPlayers: totalPlayers,
+        stake: stake,
+        pot: isPracticeMode ? 0 : (stake * totalPlayers),
+        leftEnd: firstTile[0],
+        rightEnd: firstTile[1],
+        chain: [{ 0: firstTile[0], 1: firstTile[1], _side: 'center' }],
+        deck: deck,
+        seats: seats,
+        turnIndex: 0,
+        lastPlaySeatIndex: 0,
+        consecutivePasses: 0,
+        finished: false
+      };
+
+      if (!isPracticeMode) {
+        addHistory('Match Domino • Miz ' + fmtJB(stake));
+      }
+
+      document.getElementById('kadino-box').style.display = 'none';
+      document.getElementById('domino-setup-box').style.display = 'none';
+      document.getElementById('domino-play-box').style.display = 'block';
+      document.getElementById('domino-winner-panel').style.display = 'none';
+      document.getElementById('domino-draw-btn').style.display = 'inline-block';
+      scheduleCurrentSeatTurn();
+    }
+
+    function renderBacksInto(containerId, count, orientation) {
+      var box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = '';
+      for (var i = 0; i < count; i++) {
+        var sp = document.createElement('span');
+        sp.className = (orientation === 'h') ? 'd-back-h' : 'd-back-v';
+        box.appendChild(sp);
+      }
+    }
+
+    function renderDominoBoard() {
+      if (!dominoMatch) return;
+      var curSeat = dominoMatch.seats[dominoMatch.turnIndex];
+
+      document.getElementById('domino-ends-badge').textContent =
+        '[' + dominoMatch.leftEnd + '] • [' + dominoMatch.rightEnd + '] • ' + dominoMatch.deck.length;
+      document.getElementById('domino-pot-display').textContent = dominoMatch.practice ? '0 JB' : fmtJB(dominoMatch.pot);
+      updateTimerBadge();
+
+      var topSeat = null, leftSeat = null, rightSeat = null;
+      var bottomSeat = dominoMatch.seats[0];
+      for (var s = 0; s < dominoMatch.seats.length; s++) {
+        if (dominoMatch.seats[s].id === 'top') topSeat = dominoMatch.seats[s];
+        if (dominoMatch.seats[s].id === 'left') leftSeat = dominoMatch.seats[s];
+        if (dominoMatch.seats[s].id === 'right') rightSeat = dominoMatch.seats[s];
+      }
+
+      var zTop = document.getElementById('seat-zone-top');
+      if (topSeat) {
+        zTop.style.display = 'flex';
+        document.getElementById('seat-btn-top').className = 'seat-tap-btn' + ((curSeat && curSeat.id === 'top' && !dominoMatch.finished) ? ' active-turn' : '');
+        fillAvatarContainer(document.getElementById('avatar-top'), topSeat.name, topSeat.avatarDataUrl);
+        document.getElementById('name-top').textContent = topSeat.name;
+        document.getElementById('count-top').textContent = topSeat.hand.length;
+        renderBacksInto('backs-top', topSeat.hand.length, 'v');
+      } else {
+        zTop.style.display = 'none';
+      }
+
+      var zLeft = document.getElementById('seat-zone-left');
+      if (leftSeat) {
+        zLeft.style.display = 'flex';
+        document.getElementById('seat-btn-left').className = 'seat-tap-btn vertical-badge' + ((curSeat && curSeat.id === 'left' && !dominoMatch.finished) ? ' active-turn' : '');
+        fillAvatarContainer(document.getElementById('avatar-left'), leftSeat.name, leftSeat.avatarDataUrl);
+        document.getElementById('count-left').textContent = leftSeat.hand.length;
+        renderBacksInto('backs-left', leftSeat.hand.length, 'h');
+      } else {
+        zLeft.style.display = 'none';
+      }
+
+      var zRight = document.getElementById('seat-zone-right');
+      if (rightSeat) {
+        zRight.style.display = 'flex';
+        document.getElementById('seat-btn-right').className = 'seat-tap-btn vertical-badge' + ((curSeat && curSeat.id === 'right' && !dominoMatch.finished) ? ' active-turn' : '');
+        fillAvatarContainer(document.getElementById('avatar-right'), rightSeat.name, rightSeat.avatarDataUrl);
+        document.getElementById('count-right').textContent = rightSeat.hand.length;
+        renderBacksInto('backs-right', rightSeat.hand.length, 'h');
+      } else {
+        zRight.style.display = 'none';
+      }
+
+      document.getElementById('seat-btn-bottom').className = 'seat-tap-btn' + ((curSeat && curSeat.id === 'bottom' && !dominoMatch.finished) ? ' active-turn' : '');
+      fillAvatarContainer(document.getElementById('avatar-bottom'), bottomSeat.name, bottomSeat.avatarDataUrl);
+      document.getElementById('name-bottom').textContent = bottomSeat.name;
+
+      renderDominoChainCanvas();
+
+      var handEl = document.getElementById('domino-hand');
+      handEl.innerHTML = '';
+      for (var h = 0; h < bottomSeat.hand.length; h++) {
+        handEl.appendChild(createHandTileElement(bottomSeat.hand[h], h));
+      }
+    }
+
+    function showSeatBubble(seatId, text) {
+      var el = document.getElementById('bubble-' + seatId);
+      if (!el || !text) return;
+      el.textContent = text;
+      el.style.display = 'block';
+      if (bubbleTimers[seatId]) clearTimeout(bubbleTimers[seatId]);
+      bubbleTimers[seatId] = setTimeout(function() {
+        el.style.display = 'none';
+      }, 3000);
+    }
+
+    function toggleQuickMsgComposer() {
+      var comp = document.getElementById('quick-msg-composer');
+      var isOpen = comp.classList.contains('open');
+      if (isOpen) {
+        comp.classList.remove('open');
+      } else {
+        comp.classList.add('open');
+        var inp = document.getElementById('table-quick-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    function toggleEmojiStrip() {
+      var strip = document.getElementById('table-emoji-strip');
+      strip.style.display = (strip.style.display === 'none' || strip.style.display === '') ? 'flex' : 'none';
+    }
+
+    function sendTableBubble(rawText) {
+      var txt = (rawText || '').trim();
+      if (!txt || !dominoMatch) return;
+      showSeatBubble('bottom', txt);
+      document.getElementById('table-quick-input').value = '';
+      document.getElementById('quick-msg-composer').classList.remove('open');
+      document.getElementById('table-emoji-strip').style.display = 'none';
+
+      var others = ['top', 'left', 'right'];
+      var sampleEmojis = ['🔥', '😎', '👏', '😂', '💪', '🤝'];
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        var st = dominoMatch.seats[i];
+        if (!st.isHuman && others.indexOf(st.id) !== -1 && Math.random() < 0.45) {
+          (function(sid, em) {
+            setTimeout(function() {
+              if (dominoMatch && !dominoMatch.finished) showSeatBubble(sid, em);
+            }, 900);
+          })(st.id, sampleEmojis[Math.floor(Math.random() * sampleEmojis.length)]);
+        }
+      }
+    }
+
+    function inspectTableSeat(seatId) {
+      if (!dominoMatch) return;
+      var targetSeat = null;
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        if (dominoMatch.seats[i].id === seatId) {
+          targetSeat = dominoMatch.seats[i];
+          break;
+        }
+      }
+      if (!targetSeat) return;
+
+      fillAvatarContainer(document.getElementById('inspect-avatar'), targetSeat.name, targetSeat.avatarDataUrl);
+      document.getElementById('inspect-name').textContent = targetSeat.name;
+      var acc = findAccountByNameOrNick(targetSeat.name);
+      var loc = (acc && acc.address && acc.address.city) ? (' • ' + acc.address.city) : '';
+      document.getElementById('inspect-meta').textContent = targetSeat.posLabel + ' • ' + targetSeat.hand.length + loc;
+
+      var addBtn = document.getElementById('inspect-add-friend-btn');
+      if (targetSeat.isHuman) {
+        addBtn.style.display = 'none';
+      } else {
+        addBtn.style.display = 'inline-block';
+        var already = friendsList.indexOf(targetSeat.name) !== -1;
+        addBtn.textContent = already ? '✓' : '+';
+        addBtn.onclick = function() {
+          if (friendsList.indexOf(targetSeat.name) === -1) {
+            friendsList.push(targetSeat.name);
+            localStorage.setItem('jb_friends', JSON.stringify(friendsList));
+          }
+          addBtn.textContent = '✓';
+        };
+      }
+
+      document.getElementById('seat-inspect-modal').style.display = 'block';
+    }
+
+    function closeSeatInspect() {
+      document.getElementById('seat-inspect-modal').style.display = 'none';
+    }
+
+    function advanceTurnClockwise() {
+      if (!dominoMatch || dominoMatch.finished) return;
+      var len = dominoMatch.seats.length;
+      var nextIdx = (dominoMatch.turnIndex + 1) % len;
+      var hops = 0;
+      while (!dominoMatch.seats[nextIdx].active && hops < len) {
+        nextIdx = (nextIdx + 1) % len;
+        hops++;
+      }
+      dominoMatch.turnIndex = nextIdx;
+      scheduleCurrentSeatTurn();
+    }
+
+    function applyTileToChainOnSide(tile, preferredSide) {
+      var a = tile[0], b = tile[1];
+      var L = dominoMatch.leftEnd, R = dominoMatch.rightEnd;
+
+      if (preferredSide === 'right' && (a === R || b === R)) {
+        var leftValR = R;
+        var rightValR = (a === R) ? b : a;
+        dominoMatch.chain.push({ 0: leftValR, 1: rightValR, _side: 'right' });
+        dominoMatch.rightEnd = rightValR;
+        dominoMatch.consecutivePasses = 0;
+        return [leftValR, rightValR];
+      }
+
+      if (preferredSide === 'left' && (a === L || b === L)) {
+        var rightValL = L;
+        var leftValL = (a === L) ? b : a;
+        dominoMatch.chain.unshift({ 0: leftValL, 1: rightValL, _side: 'left' });
+        dominoMatch.leftEnd = leftValL;
+        dominoMatch.consecutivePasses = 0;
+        return [leftValL, rightValL];
+      }
+
+      if (a === R || b === R) {
+        var lvR = R;
+        var rvR = (a === R) ? b : a;
+        dominoMatch.chain.push({ 0: lvR, 1: rvR, _side: 'right' });
+        dominoMatch.rightEnd = rvR;
+        dominoMatch.consecutivePasses = 0;
+        return [lvR, rvR];
+      }
+
+      if (a === L || b === L) {
+        var rvL = L;
+        var lvL = (a === L) ? b : a;
+        dominoMatch.chain.unshift({ 0: lvL, 1: rvL, _side: 'left' });
+        dominoMatch.leftEnd = lvL;
+        dominoMatch.consecutivePasses = 0;
+        return [lvL, rvL];
+      }
+
+      return null;
+    }
+
+    function triggerHumanPassWithMessageIfAfter3s() {
+      var elapsedMs = Date.now() - humanTurnStartedAt;
+      if (elapsedMs >= 3000) {
+        showSeatBubble('bottom', 'Ou pase');
+      } else {
+        var remDelay = 3000 - elapsedMs;
+        setTimeout(function() {
+          if (dominoMatch && !dominoMatch.finished) {
+            showSeatBubble('bottom', 'Ou pase');
+          }
+        }, remDelay);
+      }
+    }
+
+    function autoPlayForHuman() {
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+      var myHand = dominoMatch.seats[0].hand;
+      var L = dominoMatch.leftEnd, R = dominoMatch.rightEnd;
+      var playableIdx = -1;
+      for (var i = 0; i < myHand.length; i++) {
+        var t = myHand[i];
+        if (t[0] === R || t[1] === R || t[0] === L || t[1] === L) {
+          playableIdx = i;
+          break;
+        }
+      }
+      if (playableIdx !== -1) {
+        playTileOnSide(playableIdx, 'right');
+      } else {
+        drawOrPassTurn();
+      }
+    }
+
+    function sumHandPoints(hand) {
+      var total = 0;
+      for (var i = 0; i < hand.length; i++) total += (hand[i][0] || 0) + (hand[i][1] || 0);
+      return total;
+    }
+
+    function resolveTieWithPosePriority(tiedSeats) {
+      var poseSeatIndex = (typeof dominoMatch.lastPlaySeatIndex === 'number')
+        ? dominoMatch.lastPlaySeatIndex
+        : dominoMatch.turnIndex;
+
+      var len = dominoMatch.seats.length;
+      for (var step = 0; step < len; step++) {
+        var idx = (poseSeatIndex - step + len) % len;
+        var candidate = dominoMatch.seats[idx];
+        for (var t = 0; t < tiedSeats.length; t++) {
+          if (tiedSeats[t] === candidate) {
+            return candidate;
+          }
+        }
+      }
+      return tiedSeats[0];
+    }
+
+    function checkAndResolveBlockedDomino() {
+      var activeCount = 0;
+      for (var i = 0; i < dominoMatch.seats.length; i++) {
+        if (dominoMatch.seats[i].active) activeCount++;
+      }
+      if (dominoMatch.deck.length === 0 && dominoMatch.consecutivePasses >= activeCount) {
+        if (dominoMatch.teamMode === '2v2' && dominoMatch.seats.length >= 4) {
+          var ptsA = sumHandPoints(dominoMatch.seats[0].hand) + sumHandPoints(dominoMatch.seats[2].hand);
+          var ptsB = sumHandPoints(dominoMatch.seats[1].hand) + sumHandPoints(dominoMatch.seats[3].hand);
+          if (ptsA < ptsB) {
+            finishDominoWithWinner('player', dominoMatch.seats[0].name + ' & ' + dominoMatch.seats[2].name);
+          } else if (ptsB < ptsA) {
+            finishDominoWithWinner('opponent', dominoMatch.seats[1].name + ' & ' + dominoMatch.seats[3].name);
+          } else {
+            var poseSeat = dominoMatch.seats[dominoMatch.lastPlaySeatIndex || 0];
+            if (poseSeat && poseSeat.team === 'A') {
+              finishDominoWithWinner('player', dominoMatch.seats[0].name + ' & ' + dominoMatch.seats[2].name);
+            } else {
+              finishDominoWithWinner('opponent', dominoMatch.seats[1].name + ' & ' + dominoMatch.seats[3].name);
+            }
+          }
+          return true;
+        }
+
+        var minPts = Infinity;
+        for (var j = 0; j < dominoMatch.seats.length; j++) {
+          var p = sumHandPoints(dominoMatch.seats[j].hand);
+          if (p < minPts) minPts = p;
+        }
+
+        var tied = [];
+        for (var k = 0; k < dominoMatch.seats.length; k++) {
+          if (sumHandPoints(dominoMatch.seats[k].hand) === minPts) {
+            tied.push(dominoMatch.seats[k]);
+          }
+        }
+
+        var winnerSeat = (tied.length === 1) ? tied[0] : resolveTieWithPosePriority(tied);
+        finishDominoWithWinner(winnerSeat.isHuman ? 'player' : 'opponent', winnerSeat.name);
+        return true;
+      }
+      return false;
+    }
+
+    function playTileOnSide(index, side) {
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+      var seat = dominoMatch.seats[0];
+      var res = applyTileToChainOnSide(seat.hand[index], side);
+      if (!res) return;
+
+      clearAllDominoTimers();
+      seat.hand.splice(index, 1);
+      dominoMatch.lastPlaySeatIndex = 0;
+
+      if (seat.hand.length === 0) {
+        finishDominoWithWinner('player', seat.name);
+        return;
+      }
+      advanceTurnClockwise();
+    }
+
+    function drawOrPassTurn() {
+      if (!dominoMatch || dominoMatch.finished || dominoMatch.turnIndex !== 0) return;
+      clearAllDominoTimers();
+      var seat = dominoMatch.seats[0];
+      if (dominoMatch.deck.length > 0) {
+        seat.hand.push(dominoMatch.deck.shift());
+        dominoMatch.consecutivePasses = 0;
+        scheduleCurrentSeatTurn();
+      } else {
+        dominoMatch.consecutivePasses += 1;
+        triggerHumanPassWithMessageIfAfter3s();
+        if (checkAndResolveBlockedDomino()) return;
+        advanceTurnClockwise();
+      }
+    }
+
+    function executeSeatMove(seatIdx) {
+      var seat = dominoMatch.seats[seatIdx];
+      if (!seat || !seat.active) {
+        advanceTurnClockwise();
+        return;
+      }
+      var playedIdx = -1;
+      for (var k = 0; k < seat.hand.length; k++) {
+        var t = seat.hand[k];
+        if (t[0] === dominoMatch.rightEnd || t[1] === dominoMatch.rightEnd || t[0] === dominoMatch.leftEnd || t[1] === dominoMatch.leftEnd) {
+          playedIdx = k;
+          break;
+        }
+      }
+      if (playedIdx !== -1) {
+        var chosen = seat.hand.splice(playedIdx, 1)[0];
+        applyTileToChainOnSide(chosen, 'right');
+        dominoMatch.lastPlaySeatIndex = seatIdx;
+        if (seat.hand.length === 0) {
+          finishDominoWithWinner(seat.isHuman ? 'player' : 'opponent', seat.name);
+          return;
+        }
+      } else if (dominoMatch.deck.length > 0) {
+        seat.hand.push(dominoMatch.deck.shift());
+        dominoMatch.consecutivePasses = 0;
+      } else {
+        dominoMatch.consecutivePasses += 1;
+      }
+      if (checkAndResolveBlockedDomino()) return;
+      advanceTurnClockwise();
+    }
+
+    function finishDominoWithWinner(winnerType, winnerDisplayName) {
+      clearAllDominoTimers();
+      setPlayerControlsEnabled(false);
+      dominoMatch.finished = true;
+
+      if (!dominoMatch.practice) {
+        var grossPot = dominoMatch.pot;
+        var fee = Math.round(grossPot * 0.10);
+        var winnerPayout = grossPot - fee;
+        adminRevenue.gameFees = (adminRevenue.gameFees || 0) + fee;
+        saveAdminRevenue();
+
+        if (winnerType === 'player') {
+          var user = getCurrentUser();
+          if (user) {
+            user.balance = (user.balance || 0) + winnerPayout;
+            setCurrentUser(user);
+            refreshAuthState(false);
+          }
+          addHistory('Genyen Domino • Miz ' + fmtJB(dominoMatch.stake) + ' (+' + fmtJB(winnerPayout) + ')');
+        } else {
+          addHistory('Pèdi Domino • Miz ' + fmtJB(dominoMatch.stake) + ' (' + winnerDisplayName + ')');
+        }
+      } else {
+        addHistory('Antrenman Domino • ' + winnerDisplayName + ' genyen');
+      }
+
+      renderDominoBoard();
+      document.getElementById('domino-draw-btn').style.display = 'none';
+      document.getElementById('domino-winner-name').textContent = winnerDisplayName + ' genyen';
+      document.getElementById('domino-winner-panel').style.display = 'block';
+    }
+
+    function replayDominoMatch() {
+      startDominoMatch();
+    }
+
+    function returnFromDominoGame() {
+      clearAllDominoTimers();
+      dominoMatch = null;
+      document.getElementById('domino-play-box').style.display = 'none';
+      document.getElementById('domino-winner-panel').style.display = 'none';
+      document.getElementById('domino-setup-box').style.display = 'block';
+    }
+
+    function openLeaveConfirmModal() {
+      if (!dominoMatch || dominoMatch.finished) return;
+      document.getElementById('leave-confirm-modal').style.display = 'block';
+    }
+
+    function closeLeaveConfirmModal() {
+      document.getElementById('leave-confirm-modal').style.display = 'none';
+    }
+
+    function confirmLeaveDominoMatch() {
+      closeLeaveConfirmModal();
+      clearAllDominoTimers();
+      if (!dominoMatch || dominoMatch.finished) return;
+      if (!dominoMatch.practice) {
+        var forfeitedStake = dominoMatch.stake;
+        dominoMatch.pot = Math.max(0, dominoMatch.pot - forfeitedStake);
+        adminRevenue.forfeits = (adminRevenue.forfeits || 0) + forfeitedStake;
+        saveAdminRevenue();
+        addHistory('Kite Match Domino • Pèdi Miz ' + fmtJB(forfeitedStake));
+      }
+      dominoMatch = null;
+      document.getElementById('domino-play-box').style.display = 'none';
+      document.getElementById('domino-setup-box').style.display = 'block';
+    }
+
+    window.addEventListener('resize', function() {
+      if (dominoMatch && !dominoMatch.finished) renderDominoChainCanvas();
+    });
+
+    function openProductModal(name, price) {
+      currentProduct = { name: name, price: price };
+      currentPayAmount = price;
+      document.getElementById('modal-prod-name').textContent = name;
+      document.getElementById('modal-prod-price').textContent = price;
+      document.getElementById('modal-step-choice').style.display = 'block';
+      document.getElementById('modal-step-payment').style.display = 'none';
+      document.getElementById('modal-step-proof').style.display = 'none';
+      document.getElementById('payment-number-box').style.display = 'none';
+      document.getElementById('product-modal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').style.display = 'none';
+    }
+
+    function addToCart() {
+      if (!currentProduct) return;
+      cart.push(currentProduct);
+      localStorage.setItem('jb_cart', JSON.stringify(cart));
+      updateCartCount();
+      closeModal();
+    }
+
+    function updateCartCount() {
+      var el = document.getElementById('drawer-cart-count');
+      if (el) el.textContent = cart.length;
+    }
+
+    function renderCartPage() {
+      var list = document.getElementById('panye-list');
+      var totalEl = document.getElementById('panye-total');
+      list.innerHTML = '';
+      var total = 0;
+      if (cart.length === 0) {
+        list.innerHTML = '<li>—</li>';
+      } else {
+        for (var i = 0; i < cart.length; i++) {
+          var li = document.createElement('li');
+          li.textContent = cart[i].name + ' — ' + fmtJB(cart[i].price);
+          list.appendChild(li);
+          total += cart[i].price;
+        }
+      }
+      totalEl.textContent = total;
+    }
+
+    function clearCart() {
+      cart = [];
+      localStorage.setItem('jb_cart', JSON.stringify(cart));
+      updateCartCount();
+      renderCartPage();
+    }
+
+    function payFromCartPage() {
+      if (cart.length === 0) return;
+      var total = 0;
+      for (var i = 0; i < cart.length; i++) total += cart[i].price;
+      currentPayAmount = total;
+      currentProduct = { name: 'Panye', price: total };
+      document.getElementById('modal-step-choice').style.display = 'none';
+      document.getElementById('modal-step-payment').style.display = 'block';
+      document.getElementById('modal-step-proof').style.display = 'none';
+      document.getElementById('payment-number-box').style.display = 'none';
+      document.getElementById('pay-total-amount').textContent = currentPayAmount;
+      document.getElementById('product-modal').style.display = 'block';
+    }
+
+    function goToPayment() {
+      document.getElementById('modal-step-choice').style.display = 'none';
+      document.getElementById('modal-step-payment').style.display = 'block';
+      document.getElementById('pay-total-amount').textContent = currentPayAmount;
+    }
+
+    function payWithBalance() {
+      var user = getCurrentUser();
+      if (!user || (user.balance || 0) < currentPayAmount) return;
+      user.balance = (user.balance || 0) - currentPayAmount;
+      setCurrentUser(user);
+      addHistory('Acha: ' + (currentProduct ? currentProduct.name : 'Kòmand') + ' -' + fmtJB(currentPayAmount));
+      refreshAuthState(false);
+      closeModal();
+    }
+
+    function selectPaymentMethod(method) {
+      selectedMethod = method;
+      document.getElementById('payment-instruction').textContent = method;
+      document.getElementById('payment-number').textContent = method === 'NatCash' ? '43387405' : '34576669';
+      document.getElementById('payment-number-box').style.display = 'block';
+    }
+
+    function showProofForm() {
+      document.getElementById('modal-step-payment').style.display = 'none';
+      document.getElementById('modal-step-proof').style.display = 'block';
+      document.getElementById('sent-amount').value = currentPayAmount;
+    }
+
+    document.getElementById('payment-proof-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var amount = document.getElementById('sent-amount').value;
+      addHistory('Prèv Peman: ' + (currentProduct ? currentProduct.name : 'Kòmand') + ' ' + fmtJB(amount) + ' ⏳');
+      document.getElementById('payment-proof-form').reset();
+      closeModal();
+    });
+
+    function addActivity(text) {
+      recentActivities.unshift(text);
+      recentActivities = recentActivities.slice(0, 15);
+      localStorage.setItem('jb_recent', JSON.stringify(recentActivities));
+    }
+
+    function renderRecent() {
+      var list = document.getElementById('resan-list');
+      list.innerHTML = '';
+      for (var i = 0; i < recentActivities.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = recentActivities[i];
+        list.appendChild(li);
+      }
+    }
+
+    function addHistory(text) {
+      historyItems.unshift(text);
+      localStorage.setItem('jb_history', JSON.stringify(historyItems));
+    }
+
+    function renderHistory() {
+      var list = document.getElementById('istorik-list');
+      list.innerHTML = '';
+      if (historyItems.length === 0) {
+        list.innerHTML = '<li>—</li>';
+        return;
+      }
+      for (var i = 0; i < historyItems.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = historyItems[i];
+        list.appendChild(li);
+      }
+    }
+
+    function joinCompetition(compName) {
+      addHistory('Konpetisyon: ' + compName);
+    }
+
+    function buildSocialInviteUrl() {
+      var user = getCurrentUser();
+      var refName = user ? (user.nickname || user.name) : 'JB-WORLD';
+      var base = window.location.href.split('#')[0];
+      return base + '#invite=' + encodeURIComponent(refName);
+    }
+
+    function copySocialInviteLink() {
+      var link = buildSocialInviteUrl();
+      document.getElementById('social-invite-link').textContent = link;
+      copyTextToClipboard(link, function() {
+        document.getElementById('social-invite-status').textContent = '✓';
+      });
+    }
+
+    function shareSocialInviteLink() {
+      var link = buildSocialInviteUrl();
+      document.getElementById('social-invite-link').textContent = link;
+      if (navigator.share) {
+        navigator.share({ title: 'JB-WORLD', url: link }).catch(function() {
+          copyTextToClipboard(link, function() {
+            document.getElementById('social-invite-status').textContent = '✓';
+          });
+        });
+      } else {
+        copyTextToClipboard(link, function() {
+          document.getElementById('social-invite-status').textContent = '✓';
+        });
+      }
+    }
+
+    document.getElementById('add-friend-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var input = document.getElementById('friend-name-input');
+      var val = input.value.trim();
+      if (!val) return;
+      if (friendsList.indexOf(val) === -1) {
+        friendsList.push(val);
+        localStorage.setItem('jb_friends', JSON.stringify(friendsList));
+      }
+      input.value = '';
+      renderFriendsAndOnline();
+    });
+
+    function removeFriendByName(fname) {
+      var next = [];
+      for (var i = 0; i < friendsList.length; i++) {
+        if (friendsList[i] !== fname) next.push(friendsList[i]);
+      }
+      friendsList = next;
+      localStorage.setItem('jb_friends', JSON.stringify(friendsList));
+      renderFriendsAndOnline();
+    }
+
+    function renderFriendsAndOnline() {
+      var invBox = document.getElementById('social-invite-link');
+      if (invBox) invBox.textContent = buildSocialInviteUrl();
+
+      var fList = document.getElementById('friends-list');
+      fList.innerHTML = '';
+      if (friendsList.length === 0) {
+        fList.innerHTML = '<li>—</li>';
+      } else {
+        for (var i = 0; i < friendsList.length; i++) {
+          (function(fname) {
+            var li = document.createElement('li');
+            li.className = 'row-between';
+
+            var left = document.createElement('div');
+            left.className = 'btn-row';
+            var av = document.createElement('span');
+            av.className = 'avatar-circle';
+            var acc = findAccountByNameOrNick(fname);
+            fillAvatarContainer(av, fname, acc ? acc.avatarDataUrl : '');
+            var span = document.createElement('span');
+            span.textContent = fname;
+
+            var statusBadge = document.createElement('span');
+            var online = isPlayerOnlineByName(fname);
+            statusBadge.className = online ? 'online-pill' : 'offline-pill';
+            statusBadge.textContent = online ? 'Anliy' : 'Pa Anliy';
+
+            left.appendChild(av);
+            left.appendChild(span);
+            left.appendChild(statusBadge);
+
+            var row = document.createElement('div');
+            row.className = 'btn-row';
+
+            var btnChat = document.createElement('button');
+            btnChat.type = 'button';
+            btnChat.className = 'btn-primary';
+            btnChat.textContent = '✉';
+            btnChat.onclick = function() { openPrivateChat(fname); };
+
+            var btnInvite = document.createElement('button');
+            btnInvite.type = 'button';
+            btnInvite.className = 'btn-success';
+            btnInvite.textContent = '▶';
+            btnInvite.onclick = function() { invitePlayerToDomino(fname); };
+
+            var btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.className = 'btn-danger';
+            btnDel.textContent = '✕';
+            btnDel.onclick = function() { removeFriendByName(fname); };
+
+            row.appendChild(btnChat);
+            row.appendChild(btnInvite);
+            row.appendChild(btnDel);
+            li.appendChild(left);
+            li.appendChild(row);
+            fList.appendChild(li);
+          })(friendsList[i]);
+        }
+      }
+
+      var oList = document.getElementById('online-players-list');
+      oList.innerHTML = '';
+      var allSiteOthers = getAllSitePlayersExceptMe();
+      if (allSiteOthers.length === 0) {
+        oList.innerHTML = '<li>—</li>';
+      } else {
+        for (var j = 0; j < allSiteOthers.length; j++) {
+          (function(pname) {
+            var li = document.createElement('li');
+            li.className = 'row-between';
+
+            var left = document.createElement('div');
+            left.className = 'btn-row';
+            var av = document.createElement('span');
+            av.className = 'avatar-circle';
+            var acc = findAccountByNameOrNick(pname);
+            fillAvatarContainer(av, pname, acc ? acc.avatarDataUrl : '');
+            var nameSpan = document.createElement('span');
+            nameSpan.textContent = pname;
+
+            var online = isPlayerOnlineByName(pname);
+            var pill = document.createElement('span');
+            pill.className = online ? 'online-pill' : 'offline-pill';
+            pill.textContent = online ? 'Anliy' : 'Pa Anliy';
+
+            left.appendChild(av);
+            left.appendChild(nameSpan);
+            left.appendChild(pill);
+
+            var row = document.createElement('div');
+            row.className = 'btn-row';
+            if (friendsList.indexOf(pname) === -1) {
+              var btnAdd = document.createElement('button');
+              btnAdd.type = 'button';
+              btnAdd.className = 'btn-success';
+              btnAdd.textContent = '+';
+              btnAdd.onclick = function() {
+                friendsList.push(pname);
+                localStorage.setItem('jb_friends', JSON.stringify(friendsList));
+                var curUser = getCurrentUser();
+                friendRequests.unshift({ from: curUser ? (curUser.nickname || curUser.name) : 'JB', to: pname });
+                localStorage.setItem('jb_friend_reqs', JSON.stringify(friendRequests));
+                renderFriendsAndOnline();
+              };
+              row.appendChild(btnAdd);
+            } else {
+              var btnRm = document.createElement('button');
+              btnRm.type = 'button';
+              btnRm.className = 'btn-danger';
+              btnRm.textContent = '✕';
+              btnRm.onclick = function() { removeFriendByName(pname); };
+              row.appendChild(btnRm);
+            }
+
+            var btnPChat = document.createElement('button');
+            btnPChat.type = 'button';
+            btnPChat.className = 'btn-primary';
+            btnPChat.textContent = '✉';
+            btnPChat.onclick = function() { openPrivateChat(pname); };
+
+            row.appendChild(btnPChat);
+            li.appendChild(left);
+            li.appendChild(row);
+            oList.appendChild(li);
+          })(allSiteOthers[j]);
+        }
+      }
+    }
+
+    function invitePlayerToDomino(playerName) {
+      matchedLineup = isPlayerOnlineByName(playerName) ? [playerName] : [];
+      navigateTo('games');
+      openDominoSetup('Domino Battle', false);
+      document.getElementById('domino-find-mode').value = 'invite';
+      toggleInviteSelect();
+      document.getElementById('domino-invite-target').value = playerName;
+    }
+
+    function openPrivateChat(peerName) {
+      activePrivatePeer = peerName;
+      document.getElementById('private-chat-panel').style.display = 'block';
+      document.getElementById('private-chat-title').textContent = peerName;
+      renderPrivateChatMessages();
+    }
+
+    function closePrivateChat() {
+      activePrivatePeer = '';
+      document.getElementById('private-chat-panel').style.display = 'none';
+    }
+
+    function renderPrivateChatMessages() {
+      var box = document.getElementById('private-chat-box');
+      box.innerHTML = '';
+      var msgs = privateChats[activePrivatePeer] || [];
+      for (var i = 0; i < msgs.length; i++) {
+        var div = document.createElement('div');
+        div.className = 'chat-msg';
+        var av = document.createElement('span');
+        av.className = 'avatar-circle';
+        var acc = findAccountByNameOrNick(msgs[i].sender);
+        fillAvatarContainer(av, msgs[i].sender, acc ? acc.avatarDataUrl : '');
+        var txtWrap = document.createElement('div');
+        var st = document.createElement('strong');
+        st.textContent = msgs[i].sender + ': ';
+        var sp = document.createElement('span');
+        sp.textContent = msgs[i].text;
+        txtWrap.appendChild(st);
+        txtWrap.appendChild(sp);
+        div.appendChild(av);
+        div.appendChild(txtWrap);
+        box.appendChild(div);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('private-chat-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!activePrivatePeer) return;
+      var user = getCurrentUser();
+      var input = document.getElementById('private-chat-input');
+      var text = input.value.trim();
+      if (!text) return;
+
+      var myLabel = (user && user.nickname) ? user.nickname : (user ? user.name : 'JB');
+      if (!privateChats[activePrivatePeer]) privateChats[activePrivatePeer] = [];
+      privateChats[activePrivatePeer].push({ sender: myLabel, text: text });
+      localStorage.setItem('jb_private_chats', JSON.stringify(privateChats));
+      input.value = '';
+      renderPrivateChatMessages();
+    });
+
+    function joinFromLiveChatInvite(hostName, fmtVal, mizVal) {
+      navigateTo('games');
+      var stakeNum = Number(mizVal || 0);
+      openDominoSetup(stakeNum > 0 ? 'Domino Battle' : 'Antrenman Gratis Domino', stakeNum <= 0);
+      if (fmtVal) document.getElementById('domino-player-count').value = fmtVal;
+      if (stakeNum > 0) document.getElementById('domino-stake-input').value = stakeNum;
+      matchedLineup = hostName ? [hostName] : [];
+      startDominoMatch();
+    }
+
+    function renderChat() {
+      var box = document.getElementById('chat-messages-box');
+      box.innerHTML = '';
+      for (var i = 0; i < chatMessages.length; i++) {
+        (function(m) {
+          var div = document.createElement('div');
+          div.className = 'chat-msg';
+          var av = document.createElement('span');
+          av.className = 'avatar-circle';
+          var acc = findAccountByNameOrNick(m.sender);
+          fillAvatarContainer(av, m.sender, m.avatar || (acc ? acc.avatarDataUrl : ''));
+
+          var txtWrap = document.createElement('div');
+          var strong = document.createElement('strong');
+          strong.textContent = m.sender + ': ';
+          var span = document.createElement('span');
+          span.textContent = m.text;
+          txtWrap.appendChild(strong);
+          txtWrap.appendChild(span);
+
+          if (m.inviteLink) {
+            var joinBtn = document.createElement('button');
+            joinBtn.type = 'button';
+            joinBtn.className = 'btn-success';
+            joinBtn.style.padding = '4px 9px';
+            joinBtn.style.fontSize = '0.78rem';
+            joinBtn.textContent = '▶';
+            joinBtn.onclick = function() {
+              var q = m.inviteLink.split('#join-domino=')[1] || '';
+              var parts = q.split('&');
+              var host = decodeURIComponent(parts[0] || '');
+              var fmt = (parts[1] || '').replace('fmt=', '');
+              var miz = (parts[2] || '').replace('miz=', '');
+              joinFromLiveChatInvite(host, fmt, miz);
+            };
+            txtWrap.appendChild(joinBtn);
+          }
+
+          div.appendChild(av);
+          div.appendChild(txtWrap);
+          box.appendChild(div);
+        })(chatMessages[i]);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('chat-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = getCurrentUser();
+      var input = document.getElementById('chat-message-input');
+      var text = input.value.trim();
+      if (!text) return;
+      var displayName = (user && user.nickname) ? user.nickname : (user ? user.name : 'JB');
+      chatMessages.push({
+        sender: displayName,
+        avatar: user ? (user.avatarDataUrl || '') : '',
+        text: text
+      });
+      localStorage.setItem('jb_public_chat', JSON.stringify(chatMessages));
+      input.value = '';
+      renderChat();
+    });
+
+    document.getElementById('kyc-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = getCurrentUser();
+      if (!user) return;
+      user.kycStatus = 'pending';
+      user.docType = document.getElementById('doc-type').value;
+      user.docRef = document.getElementById('doc-ref').value.trim();
+      setCurrentUser(user);
+      updateKycUI();
+      renderProfile();
+    });
+
+    function updateKycUI() {
+      var user = getCurrentUser();
+      var statusEl = document.getElementById('kyc-status');
+      var transfeBox = document.getElementById('transfe-form-box');
+      if (!user || !statusEl) return;
+
+      if (user.kycStatus === 'verified') {
+        statusEl.textContent = '✅';
+        transfeBox.style.display = 'block';
+      } else if (user.kycStatus === 'pending') {
+        statusEl.textContent = '⏳';
+        transfeBox.style.display = 'none';
+      } else {
+        statusEl.textContent = '❌';
+        transfeBox.style.display = 'none';
+      }
+    }
+
+    function submitTransfer() {
+      var target = document.getElementById('transfe-target').value.trim();
+      var amount = Number(document.getElementById('transfe-amount').value);
+      var user = getCurrentUser();
+      if (!target || !amount || amount <= 0 || !user || (user.balance || 0) < amount) return;
+      user.balance = (user.balance || 0) - amount;
+      setCurrentUser(user);
+      addHistory('Transfè → ' + target + ' -' + fmtJB(amount));
+      refreshAuthState(false);
+    }
+
+    function renderProfile() {
+      var user = getCurrentUser();
+      if (!user) return;
+
+      var nick = user.nickname || user.name;
+      document.getElementById('profile-display-name').textContent = nick;
+      var vIcon = user.kycStatus === 'verified' ? '✅' : (user.kycStatus === 'pending' ? '⏳' : '❌');
+      document.getElementById('profile-verify-badge').textContent = 'ID ' + vIcon;
+
+      var addr = user.address || {};
+      var addrParts = [];
+      if (addr.street) addrParts.push(addr.street);
+      if (addr.area) addrParts.push(addr.area);
+      if (addr.city) addrParts.push(addr.city);
+      document.getElementById('profile-address-summary').textContent = addrParts.join(', ');
+
+      fillAvatarContainer(document.getElementById('profile-avatar-preview'), nick, user.avatarDataUrl || '');
+
+      document.getElementById('prof-nickname').value = user.nickname || '';
+      document.getElementById('prof-city').value = addr.city || '';
+      document.getElementById('prof-area').value = addr.area || '';
+      document.getElementById('prof-street').value = addr.street || '';
+      document.getElementById('admin-notify-email').value = getAdminEmail();
+    }
+
+    document.getElementById('profile-settings-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = getCurrentUser();
+      if (!user) return;
+
+      var nick = document.getElementById('prof-nickname').value.trim();
+      var city = document.getElementById('prof-city').value.trim();
+      var area = document.getElementById('prof-area').value.trim();
+      var street = document.getElementById('prof-street').value.trim();
+      var fileInput = document.getElementById('prof-photo-file');
+
+      user.nickname = nick || user.name;
+      user.address = { city: city, area: area, street: street };
+
+      function finalizeSave() {
+        setCurrentUser(user);
+        refreshAuthState(false);
+        renderProfile();
+      }
+
+      if (fileInput.files && fileInput.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          user.avatarDataUrl = ev.target.result;
+          finalizeSave();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalizeSave();
+      }
+    });
+
+    function saveAdminNotifyEmail() {
+      var val = document.getElementById('admin-notify-email').value.trim();
+      if (val) localStorage.setItem('jb_admin_notify_email', val);
+    }
+
+    function renderAdminPanel() {
+      var user = getCurrentUser();
+      var roleInfo = getUserRoleInfo(user);
+
+      document.getElementById('admin-fees-summary').textContent =
+        '10%: ' + fmtJB(adminRevenue.gameFees || 0) + ' • Kite: ' + fmtJB(adminRevenue.forfeits || 0);
+
+      document.getElementById('admin-deposits-panel').style.display = (roleInfo.isAdmin || roleInfo.perms.payments) ? 'block' : 'none';
+      document.getElementById('admin-agents-panel').style.display = roleInfo.isAdmin ? 'block' : 'none';
+      document.getElementById('admin-balance-panel').style.display = (roleInfo.isAdmin || roleInfo.perms.balance) ? 'block' : 'none';
+      document.getElementById('admin-recovery-panel').style.display = roleInfo.isAdmin ? 'block' : 'none';
+
+      renderPendingDeposits();
+      renderAgentsList();
+      renderRecoveryRequests();
+    }
+
+    function renderPendingDeposits() {
+      var list = document.getElementById('admin-deposits-list');
+      list.innerHTML = '';
+      for (var i = 0; i < pendingDeposits.length; i++) {
+        (function(dep) {
+          var li = document.createElement('li');
+          var topRow = document.createElement('div');
+          topRow.className = 'row-between';
+
+          var titleSpan = document.createElement('strong');
+          titleSpan.textContent = dep.userName + ' • +' + fmtJB(dep.amount) + ' • ' + dep.method;
+
+          var badge = document.createElement('span');
+          badge.className = dep.status === 'pending' ? 'pending-pill' : 'online-pill';
+          badge.textContent = dep.status === 'pending' ? '⏳' : (dep.status === 'approved' ? '✅' : '❌');
+
+          topRow.appendChild(titleSpan);
+          topRow.appendChild(badge);
+          li.appendChild(topRow);
+
+          if (dep.proofDataUrl) {
+            var img = document.createElement('img');
+            img.src = dep.proofDataUrl;
+            img.alt = '';
+            img.className = 'proof-preview';
+            li.appendChild(img);
+          }
+
+          if (dep.status === 'pending') {
+            var btnRow = document.createElement('div');
+            btnRow.className = 'btn-row';
+            btnRow.style.marginTop = '8px';
+
+            var btnApprove = document.createElement('button');
+            btnApprove.type = 'button';
+            btnApprove.className = 'btn-success';
+            btnApprove.textContent = '✓';
+            btnApprove.onclick = function() { approveDepositRequest(dep.id); };
+
+            var btnReject = document.createElement('button');
+            btnReject.type = 'button';
+            btnReject.className = 'btn-danger';
+            btnReject.textContent = '✕';
+            btnReject.onclick = function() { rejectDepositRequest(dep.id); };
+
+            btnRow.appendChild(btnApprove);
+            btnRow.appendChild(btnReject);
+            li.appendChild(btnRow);
+          }
+          list.appendChild(li);
+        })(pendingDeposits[i]);
+      }
+    }
+
+    function approveDepositRequest(depId) {
+      for (var i = 0; i < pendingDeposits.length; i++) {
+        if (pendingDeposits[i].id === depId && pendingDeposits[i].status === 'pending') {
+          var d = pendingDeposits[i];
+          if (!updateUserBalanceByEmail(d.userEmail, d.amount)) return;
+          d.status = 'approved';
+          savePendingDeposits();
+          refreshAuthState(false);
+          renderPendingDeposits();
+          break;
+        }
+      }
+    }
+
+    function rejectDepositRequest(depId) {
+      for (var i = 0; i < pendingDeposits.length; i++) {
+        if (pendingDeposits[i].id === depId && pendingDeposits[i].status === 'pending') {
+          pendingDeposits[i].status = 'rejected';
+          savePendingDeposits();
+          renderPendingDeposits();
+          break;
+        }
+      }
+    }
+
+    function addAgent() {
+      var name = document.getElementById('agent-name').value.trim();
+      var email = document.getElementById('agent-email').value.trim();
+      if (!name || !email) return;
+      agentsList.push({
+        name: name,
+        email: email,
+        perms: {
+          payments: document.getElementById('perm-payments').checked,
+          kyc: document.getElementById('perm-kyc').checked,
+          balance: document.getElementById('perm-balance').checked
+        }
+      });
+      localStorage.setItem('jb_agents', JSON.stringify(agentsList));
+      document.getElementById('agent-name').value = '';
+      document.getElementById('agent-email').value = '';
+      renderAgentsList();
+    }
+
+    function renderAgentsList() {
+      var list = document.getElementById('agents-list');
+      list.innerHTML = '';
+      for (var i = 0; i < agentsList.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = agentsList[i].name + ' (' + agentsList[i].email + ')';
+        list.appendChild(li);
+      }
+    }
+
+    function addUserBalance() {
+      var email = document.getElementById('bal-user-email').value.trim();
+      var amt = Number(document.getElementById('bal-add-amount').value);
+      if (!email || !amt) return;
+      if (updateUserBalanceByEmail(email, amt)) refreshAuthState(false);
+    }
+
+    function renderRecoveryRequests() {
+      var list = document.getElementById('recovery-requests-list');
+      list.innerHTML = '';
+      for (var i = 0; i < recoveryRequests.length; i++) {
+        (function(req) {
+          var li = document.createElement('li');
+          var info = document.createElement('div');
+          info.textContent = req.name + ' • ' + req.email + ' • ' + req.docRef;
+          li.appendChild(info);
+
+          if (req.status === 'pending') {
+            var row = document.createElement('div');
+            row.className = 'btn-row';
+            row.style.marginTop = '8px';
+
+            var btnVerify = document.createElement('button');
+            btnVerify.type = 'button';
+            btnVerify.className = 'btn-success';
+            btnVerify.textContent = '✓';
+            btnVerify.onclick = function() { verifyRecoveryMatch(req.id); };
+
+            var btnReject = document.createElement('button');
+            btnReject.type = 'button';
+            btnReject.className = 'btn-danger';
+            btnReject.textContent = '✕';
+            btnReject.onclick = function() { rejectRecoveryMatch(req.id); };
+
+            row.appendChild(btnVerify);
+            row.appendChild(btnReject);
+            li.appendChild(row);
+          }
+          list.appendChild(li);
+        })(recoveryRequests[i]);
+      }
+    }
+
+    function verifyRecoveryMatch(reqId) {
+      var accounts = getAccounts();
+      for (var i = 0; i < recoveryRequests.length; i++) {
+        if (recoveryRequests[i].id === reqId) {
+          var r = recoveryRequests[i];
+          var oldAcc = null;
+          for (var j = 0; j < accounts.length; j++) {
+            if (accounts[j].email.toLowerCase() === r.email.toLowerCase() || accounts[j].name.toLowerCase() === r.name.toLowerCase()) {
+              oldAcc = accounts[j];
+              break;
+            }
+          }
+          if (oldAcc && oldAcc.docRef && oldAcc.docRef.toLowerCase() === r.docRef.toLowerCase()) {
+            r.status = 'verified_match';
+            localStorage.setItem('jb_recovery_reqs', JSON.stringify(recoveryRequests));
+            renderRecoveryRequests();
+            document.getElementById('reset-pass-box').style.display = 'block';
+            document.getElementById('reset-email').value = oldAcc.email;
+          }
+          break;
+        }
+      }
+    }
+
+    function rejectRecoveryMatch(reqId) {
+      for (var i = 0; i < recoveryRequests.length; i++) {
+        if (recoveryRequests[i].id === reqId) {
+          recoveryRequests[i].status = 'rejected_not_same';
+          localStorage.setItem('jb_recovery_reqs', JSON.stringify(recoveryRequests));
+          renderRecoveryRequests();
+          break;
+        }
+      }
+    }
+
+    refreshAuthState(true);
+  </script>
+</body>
+</html>
