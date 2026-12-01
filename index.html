@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JB-WORLD | Platfòm Sosyal, Live &amp; Jwèt</title>
+  <title>JB-WORLD | Platfòm Sosyal &amp; Sèvis</title>
   <style>
     :root {
       --bg-0: #060d14;
@@ -13,7 +13,6 @@
       --gold: #f5b700;
       --gold-2: #eab308;
       --gold-soft: rgba(245, 183, 0, 0.28);
-      --emerald: #10b981;
       --cyan: #22d3ee;
       --rose: #fb7185;
       --text: #f8fafc;
@@ -34,7 +33,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
-    /* ================= PAJ AKÈY / KONEKTE / KREYE KONT ================= */
+    /* ================= PAJ AKÈY / KREYE KONT / KONEKTE ================= */
     .auth-wrap {
       min-height: 100vh;
       display: flex;
@@ -133,7 +132,7 @@
       cursor: pointer;
     }
 
-    /* ================= APLIKASYON PRENSIPAL ================= */
+    /* ================= SIT PRENSIPAL ================= */
     .app-shell { display: none; min-height: 100vh; flex-direction: column; }
     .app-shell.active { display: flex; }
 
@@ -395,7 +394,7 @@
       <div class="auth-top">
         <span class="brand-pill">JB-WORLD</span>
         <h1>Byenvini sou JB-WORLD!</h1>
-        <p>Kreye kont ou oswa konekte ak imel ak kòd sekrè ou pou w antre sou platfòm nan.</p>
+        <p>Kreye kont ou oswa konekte ak imel ak kòd sekrè ou pou w antre sou sit la.</p>
       </div>
 
       <div class="auth-tabs">
@@ -427,11 +426,6 @@
             <label for="r-country">Peyi</label>
             <select id="r-country">
               <option value="Ayiti">Ayiti</option>
-              <option value="Repiblik Dominikèn">Repiblik Dominikèn</option>
-              <option value="Etazini">Etazini</option>
-              <option value="Frans">Frans</option>
-              <option value="Kanada">Kanada</option>
-              <option value="Brezil">Brezil</option>
               <option value="Lòt peyi">Lòt peyi</option>
             </select>
           </div>
@@ -485,7 +479,7 @@
     <aside id="side-drawer" class="side-drawer">
       <div class="drawer-user">
         <div id="d-name" style="font-weight:800;font-size:14px;">Manm</div>
-        <div id="d-meta" style="font-size:11px;color:#94a3b8;margin-top:2px;">Ayiti • Pa verifye</div>
+        <div id="d-meta" style="font-size:11px;color:#94a3b8;margin-top:2px;">Ayiti</div>
       </div>
 
       <nav id="menu-list" class="menu-list">
@@ -522,7 +516,7 @@
       <section id="page-istorik" class="page-section">
         <div class="card">
           <h2 class="card-title">Istorik Aktivite</h2>
-          <p class="muted">Tout rechaj, retrè, aksyon live, ak aktivite kont ou anrejistre isit la.</p>
+          <p class="muted">Tout rechaj, retrè, envitasyon zanmi, ak aktivite kont ou anrejistre isit la.</p>
           <div id="history-list" class="form-col"></div>
         </div>
       </section>
@@ -574,15 +568,11 @@
         </div>
       </section>
 
-      <!-- 5. GAMES -->
+      <!-- 5. GAMES (SEKSYON SIT LA SAN JWÈT ANNDAN L KOU NYE A) -->
       <section id="page-games" class="page-section">
         <div class="card">
           <h2 class="card-title">Games JB-WORLD</h2>
-          <p class="muted">Baz seksyon jwèt la pare. Nou pral ajoute jwèt yo (tankou Domino ak lòt jwèt) sou baz sit la lè w di m sa w vle kòmanse.</p>
-          <div class="card" style="background:var(--bg-input);">
-            <div style="font-weight:800;font-size:14px;">Espas Jwèt Pare</div>
-            <p class="muted">Tout sistèm kont, meni, ak navigasyon an deja an plas pou resevwa jwèt yo pwòp.</p>
-          </div>
+          <p class="muted">Paj Games la pare sou sit la. N ap mete jwèt yo ladan l pita lè w mande sa.</p>
         </div>
       </section>
 
@@ -590,7 +580,7 @@
       <section id="page-zanmi" class="page-section">
         <div class="card">
           <h2 class="card-title">Zanmi &amp; Envitasyon</h2>
-          <p class="muted">Envite zanmi vin jwenn ou sou JB-WORLD oswa jere lis zanmi w.</p>
+          <p class="muted">Envite zanmi vin jwenn ou sou JB-WORLD oswa gade lis zanmi w.</p>
           <form id="invite-form" class="comment-form">
             <input id="invite-input" type="text" placeholder="Non oswa imel zanmi pou envite..." required />
             <button class="btn-gold" style="width:auto;" type="submit">Envite Zanmi</button>
@@ -599,29 +589,29 @@
         </div>
       </section>
 
-      <!-- 7. LIVE (VIDEYO & VWA CHAT + KONDisyon PEYI / ABÒNE / VERIFIKASYON) -->
+      <!-- 7. LIVE -->
       <section id="page-live" class="page-section">
         <div class="card">
           <h2 class="card-title">Live Videyo &amp; Vwa Chat</h2>
           <p class="muted">
-            Règ pase live: si kont ou nan <strong>Ayiti</strong> epi li <strong>verifye</strong>, ou ka pase live menm san 200 abòne. Si se <strong>lòt peyi</strong>, fòk ou gen omwen <strong>200 abòne</strong> ak kont verifye.
+            Si se <strong>Ayiti</strong> epi kont ou <strong>verifye</strong>, ou ka pase live menm san 200 abòne. Si se <strong>lòt peyi</strong>, fòk ou gen omwen <strong>200 abòne</strong> ak kont verifye.
           </p>
           <div class="grid-2">
             <div class="field">
-              <label for="live-country">Peyi kont ou</label>
+              <label for="live-country">Peyi</label>
               <select id="live-country">
                 <option value="Ayiti">Ayiti</option>
                 <option value="Lòt peyi">Lòt peyi</option>
               </select>
             </div>
             <div class="field">
-              <label for="live-subs">Kantite abòne ou genyen</label>
+              <label for="live-subs">Kantite abòne</label>
               <input id="live-subs" type="number" min="0" value="0" />
             </div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
-              <input id="live-verified" type="checkbox" /> Kont mwen verifye
+              <input id="live-verified" type="checkbox" /> Kont verifye
             </label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btn-go-video-live" class="act-btn" type="button">🎥 Pase Live Videyo</button>
@@ -650,7 +640,7 @@
       <section id="page-foto" class="page-section">
         <div class="card">
           <h2 class="card-title">Foto &amp; Imaj</h2>
-          <p class="muted">Chwazi yon foto/imaj sou aparèy ou oswa pibliye youn nan galri a, epi itilize Like, Pataj, ak Kòmantè.</p>
+          <p class="muted">Chwazi yon foto/imaj sou aparèy ou oswa itilize galri a, epi like, pataje, oswa kòmante.</p>
           <form id="photo-upload-form" class="form-col">
             <div class="grid-2">
               <div class="field">
@@ -696,11 +686,11 @@
           {
             id: 'b1',
             author: 'JB-WORLD',
-            text: 'Byenvini sou nouvo platfòm JB-WORLD la! Sèvi ak meni 3 ba anlè agoch pou w vizite tout paj yo.',
+            text: 'Byenvini sou sit JB-WORLD la! Sèvi ak meni 3 ba anlè agoch pou w vizite tout paj yo.',
             likes: 4,
             liked: false,
             shares: 1,
-            comments: [{ author: 'Alex', text: 'Bèl platfòm, ann avanse!' }]
+            comments: [{ author: 'Alex', text: 'Bèl baz sit!' }]
           }
         ],
         liveStreams: [
@@ -716,7 +706,7 @@
             likes: 9,
             liked: false,
             shares: 2,
-            comments: [{ author: 'Nadia', text: 'Sa pwòp anpil!' }]
+            comments: [{ author: 'Nadia', text: 'Sa bèl anpil!' }]
           }
         ],
         photos: [
@@ -811,7 +801,6 @@
         document.getElementById('r-err').textContent = '';
       }
 
-      // Onglet Kreye Kont / Konekte
       document.getElementById('tab-reg').addEventListener('click', function() {
         this.classList.add('active');
         document.getElementById('tab-log').classList.remove('active');
@@ -897,7 +886,6 @@
 
       document.getElementById('btn-top-logout').addEventListener('click', logoutPlatform);
 
-      // Meni tiwa 3 ba
       var drawer = document.getElementById('side-drawer');
       var backdrop = document.getElementById('drawer-backdrop');
 
@@ -947,7 +935,6 @@
         });
       }
 
-      // Egzanp imaj SVG lokal san depann sou lyen ekstèn ki ka bloke
       function defaultBannerSVG() {
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">' +
           '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -1026,7 +1013,7 @@
 
         if (!verified) {
           msgEl.style.color = '#fda4af';
-          msgEl.textContent = 'Kont ou poko verifye. Tcheke "Kont mwen verifye" pou w ka pase live.';
+          msgEl.textContent = 'Kont ou poko verifye. Tcheke "Kont verifye" pou w ka pase live.';
           return false;
         }
         if (country === 'Ayiti') {
@@ -1100,7 +1087,6 @@
         }
       }
 
-      // Bouk pòs
       document.getElementById('bouk-post-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var inp = document.getElementById('bouk-input');
@@ -1121,7 +1107,6 @@
         renderBouk();
       });
 
-      // Foto upload
       document.getElementById('photo-upload-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var fileInput = document.getElementById('photo-file');
@@ -1157,7 +1142,6 @@
         }
       });
 
-      // Rechaj & Retre
       document.getElementById('rechaj-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var amt = parseInt(document.getElementById('rec-amount').value || '0', 10);
@@ -1190,7 +1174,6 @@
         showToast('Demann retrè -' + amt + ' HTG anrejistre!');
       });
 
-      // Zanmi
       document.getElementById('invite-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var inp = document.getElementById('invite-input');
