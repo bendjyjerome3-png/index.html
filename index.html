@@ -2093,13 +2093,8 @@
     e.preventDefault();
     const input = form.querySelector('input[name="comment"]');
     await ajouteKomante(form.dataset.id, input?.value);
-    if (input) input.value = '';
-  });
-
-  chajeAkAbone(activeCategory, (nextState) => {
-    state = nextState;
-    renderFeed();
-  });
+    if (input) input.value='';
+    });
     
 </script>
 </body>
