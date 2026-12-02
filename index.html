@@ -45,543 +45,501 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      max-width: 700px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--gold);
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .logo { font-size: 1.2rem; font-weight: 800; color: var(--gold); cursor: pointer; white-space: nowrap; }
     .logo span { color: #fff; }
 
-    .search-bar {
-      flex: 1;
-      max-width: 270px;
-      position: relative;
-    }
-
+    .search-bar { flex: 1; max-width: 240px; position: relative; }
     .search-bar input {
-      width: 100%;
-      padding: 7px 10px 7px 30px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--bg-dark);
-      color: #fff;
-      font-size: 0.85rem;
-      margin: 0;
+      width: 100%; padding: 7px 10px 7px 28px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--bg-dark); color: #fff; font-size: 0.82rem; margin: 0;
     }
+    .search-bar span { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; }
 
-    .search-bar span {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.85rem;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 5px; }
     .icon-btn {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      font-size: 0.95rem;
+      background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-main);
+      width: 33px; height: 33px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; position: relative; font-size: 0.92rem;
     }
-
     .badge-count {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      background: var(--danger);
-      color: white;
-      font-size: 0.65rem;
-      font-weight: bold;
-      padding: 2px 5px;
-      border-radius: 10px;
+      position: absolute; top: -4px; right: -4px; background: var(--danger);
+      color: white; font-size: 0.65rem; font-weight: bold; padding: 2px 5px; border-radius: 10px;
     }
 
     .quick-nav {
-      display: flex;
-      justify-content: space-around;
-      max-width: 700px;
-      margin: 10px auto 0;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; max-width: 740px;
+      margin: 10px auto 0; padding-top: 8px; border-top: 1px solid var(--border);
     }
-
     .q-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.74rem;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 8px;
+      background: none; border: none; color: var(--text-muted); display: flex;
+      flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem;
+      cursor: pointer; padding: 4px 8px; border-radius: 8px;
     }
-
     .q-item span.ico { font-size: 1.2rem; }
-    .q-item.active {
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.1);
-      font-weight: bold;
-    }
+    .q-item.active { color: var(--gold); background: rgba(251, 191, 36, 0.1); font-weight: bold; }
 
-    .container {
-      max-width: 680px;
-      margin: 14px auto;
-      padding: 0 12px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
+    .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 14px; }
 
     input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      margin: 7px 0;
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-main);
-      outline: none;
-      font-size: 0.9rem;
+      width: 100%; padding: 10px 12px; margin: 7px 0; background: var(--bg-dark);
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none; font-size: 0.9rem;
     }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--gold);
-    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
 
     .btn {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.86rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-decoration: none;
+      padding: 9px 14px; border-radius: 8px; border: none; font-weight: 600;
+      cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center;
+      justify-content: center; gap: 5px; text-decoration: none;
     }
-
     .btn-primary {
-      width: 100%;
-      background: linear-gradient(45deg, var(--navy), var(--blue-bright));
-      color: #fff;
-      border: 1px solid var(--gold);
-      margin-top: 8px;
+      width: 100%; background: linear-gradient(45deg, var(--navy), var(--blue-bright));
+      color: #fff; border: 1px solid var(--gold); margin-top: 8px;
     }
+    .btn-gold { background: var(--gold); color: #000; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #000;
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: var(--bg-dark);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      border-radius: 6px;
-    }
-
-    .banners-carousel {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-
+    /* BANNERS */
+    .banners-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .banner-card {
-      min-width: 245px;
-      background: linear-gradient(135deg, #1e3a8a, #0f172a);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 13px;
-      flex-shrink: 0;
+      min-width: 245px; background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      border: 1px solid var(--gold); border-radius: 12px; padding: 13px; flex-shrink: 0;
     }
     .banner-card.p2 { background: linear-gradient(135deg, #311042, #111827); }
     .banner-card.p3 { background: linear-gradient(135deg, #064e3b, #111827); }
     .banner-card.p4 { background: linear-gradient(135deg, #7c2d12, #111827); }
     .banner-card.p5 { background: linear-gradient(135deg, #1e293b, #090d16); }
-
-    .banner-tag {
-      background: var(--gold);
-      color: #000;
-      font-size: 0.68rem;
-      font-weight: bold;
-      padding: 2px 6px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 5px;
-    }
-
+    .banner-tag { background: var(--gold); color: #000; font-size: 0.68rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 5px; }
     .banner-card h4 { font-size: 0.96rem; margin-bottom: 4px; }
     .banner-card p { font-size: 0.78rem; color: #d1d5db; margin-bottom: 8px; }
 
-    .avatar-wrap {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-    }
-
+    /* AVATAR & POSTS */
+    .avatar-wrap { position: relative; width: 42px; height: 42px; flex-shrink: 0; }
     .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      color: var(--gold);
-      overflow: hidden;
+      width: 100%; height: 100%; border-radius: 50%; background: var(--navy);
+      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-weight: bold; color: var(--gold); overflow: hidden;
     }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .status-dot {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid var(--card-bg);
-    }
-
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .status-dot { position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--card-bg); }
     .dot-online { background: var(--success); }
     .dot-offline { background: #6b7280; }
-
     .clickable-author { cursor: pointer; }
     .clickable-author:hover strong { text-decoration: underline; color: var(--gold); }
 
-    .post-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
+    .post-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .post-card.highlight { border: 2px solid var(--gold); box-shadow: 0 0 14px rgba(251, 191, 36, 0.35); }
+    .post-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .author-info { display: flex; align-items: center; gap: 10px; }
+    .pro-badge { background: rgba(37, 99, 235, 0.2); color: #60a5fa; border: 1px solid #3b82f6; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; }
+    .live-badge { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; font-weight: bold; }
+    .lock-badge { background: rgba(251, 191, 36, 0.15); color: var(--gold); border: 1px solid var(--gold); font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+    .post-sub { font-size: 0.74rem; color: var(--text-muted); }
+    .post-follow-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 
-    .post-card.highlight {
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
-    }
-
-    .post-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .author-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pro-badge {
-      background: rgba(37, 99, 235, 0.2);
-      color: #60a5fa;
-      border: 1px solid #3b82f6;
-      font-size: 0.66rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .live-badge {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid #ef4444;
-      font-size: 0.66rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    .lock-badge {
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    .post-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .post-follow-tools {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .media-frame {
-      position: relative;
-      margin-top: 8px;
-    }
-
-    .post-media {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-    }
-
+    .media-frame { position: relative; margin-top: 8px; }
+    .post-media { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; display: block; }
     .dl-photo-btn {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(9, 13, 22, 0.85);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      cursor: pointer;
+      position: absolute; bottom: 10px; right: 10px; background: rgba(9, 13, 22, 0.88);
+      color: var(--gold); border: 1px solid var(--gold); padding: 5px 10px;
+      border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer;
     }
 
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .post-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      margin-top: 8px;
-    }
-
-    .post-actions {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
-      padding-top: 7px;
-    }
-
+    .contact-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .post-stats { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); padding: 7px 0; border-bottom: 1px solid var(--border); margin-top: 8px; }
+    .post-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding-top: 7px; }
     .p-act-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      padding: 6px 2px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      background: none; border: none; color: var(--text-muted); padding: 6px 2px;
+      border-radius: 6px; cursor: pointer; font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .p-act-btn.active-like { color: #f87171; font-weight: bold; }
     .p-act-btn.active-fav { color: var(--gold); font-weight: bold; }
 
-    .comments-box {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      display: none;
-    }
+    .comments-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: none; }
+    .comment-row { background: var(--bg-dark); padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 0.82rem; }
 
-    .comment-row {
-      background: var(--bg-dark);
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .game-card, .market-card, .menu-tile, .short-card {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .game-card h4 { color: var(--gold); margin: 6px 0 3px; font-size: 0.95rem; }
-    .game-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
-
-    .menu-tile {
-      cursor: pointer;
+    /* ======================================================
+       EKAN LIVE TANKOU TIKTOK (PRAN TOUT EKRAN TELEFÒN NAN)
+       ====================================================== */
+    .tiktok-live-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: #000;
+      z-index: 500;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      font-size: 0.88rem;
     }
+
+    .live-media-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: radial-gradient(circle at top, #172554, #03060d);
+    }
+
+    .live-media-layer.multi-active {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .live-cam-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .live-cam-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Top bar minimòm sou ekran live */
+    .tiktok-top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      gap: 6px;
+    }
+
+    .live-pill {
+      background: rgba(239, 68, 68, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .battle-mini-strip {
+      position: relative;
+      z-index: 20;
+      margin: 0 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.74rem;
+    }
+
+    .battle-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.18);
+      margin-top: 4px;
+    }
+    .battle-side-a { background: #3b82f6; transition: width 0.3s; }
+    .battle-side-b { background: #ef4444; transition: width 0.3s; }
+
+    .bonus-float-text {
+      text-align: center;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.82rem;
+      margin-top: 4px;
+      text-shadow: 0 2px 8px #000;
+      animation: pulseBonus 0.7s infinite alternate;
+    }
+
+    @keyframes pulseBonus {
+      from { transform: scale(0.98); }
+      to { transform: scale(1.04); }
+    }
+
+    /* Ekriti kap monte san fon (pa bare video a) */
+    .transparent-feed-overlay {
+      position: absolute;
+      left: 12px;
+      bottom: 72px;
+      width: 72%;
+      max-height: 32vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .frameless-line {
+      background: none !important;
+      border: none !important;
+      padding: 0;
+      font-size: 0.84rem;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
+      animation: riseFrameless 4.5s ease-out forwards;
+    }
+
+    @keyframes riseFrameless {
+      0% { opacity: 0; transform: translateY(12px); }
+      12% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-18px); }
+    }
+
+    /* Ti ikòn sèlman sou kote dwat ak anba (pa gen bwat kado gwo) */
+    .tiktok-right-icons {
+      position: absolute;
+      right: 10px;
+      bottom: 76px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .tk-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tiktok-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      z-index: 25;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Ti bwat kado ti piti ki reprezante kado */
+    .tiny-gift-box-btn {
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Tiro / Panel ki ouvri sèlman lè w klike sou ikòn nan */
+    .live-drawer-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 62vh;
+      background: rgba(17, 24, 39, 0.96);
+      border-top: 2px solid var(--gold);
+      border-radius: 16px 16px 0 0;
+      padding: 12px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    /* Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) */
+    .gift-anim-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 32;
+      overflow: hidden;
+    }
+
+    .ocean-ship-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24%;
+      height: 140px;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.12) 0%, rgba(3, 105, 161, 0.55) 55%, rgba(8, 47, 73, 0.85) 100%);
+      overflow: hidden;
+      animation: oceanSceneFade 3.4s ease-in-out forwards;
+    }
+
+    .ocean-ship-runner {
+      position: absolute;
+      bottom: 34px;
+      left: -18%;
+      font-size: 3.4rem;
+      animation: sailAcrossOcean 3.4s linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7));
+    }
+
+    .ocean-ship-caption {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-shadow: 0 2px 8px #000;
+      white-space: nowrap;
+    }
+
+    @keyframes sailAcrossOcean {
+      0% { left: -18%; transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+      100% { left: 105%; transform: translateY(0) rotate(-1deg); }
+    }
+
+    @keyframes oceanSceneFade {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .royal-gift-anim {
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 2px 8px #000;
+      animation: royalDrop 2.6s ease-out forwards;
+    }
+
+    @keyframes royalDrop {
+      0% { opacity: 0; transform: translate(-50%, -45px) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 25px) scale(0.95); }
+    }
+
+    .power-gift-anim {
+      position: absolute;
+      top: 34%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fde047;
+      text-shadow: 0 0 18px #ef4444, 0 2px 8px #000;
+      animation: powerBurst 2.4s ease-out forwards;
+    }
+
+    @keyframes powerBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
+    }
+
+    .standard-gift-rise {
+      position: absolute;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 2px 8px #000;
+      animation: giftRiseClean 2.3s ease-out forwards;
+    }
+
+    @keyframes giftRiseClean {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1); }
+    }
+
+    /* 50 KADO GRID */
+    .gifts-50-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+    .gift-tile {
+      background: var(--bg-dark); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 5px; text-align: center; cursor: pointer;
+    }
+    .gift-tile:hover { border-color: var(--gold); }
+    .gift-tile .g-ico { font-size: 1.3rem; }
+    .gift-tile .g-name { font-size: 0.72rem; font-weight: 700; display: block; margin-top: 2px; }
+    .gift-tile .g-cost { font-size: 0.7rem; color: var(--gold); font-weight: 800; }
+
+    /* BOUS JB */
+    .jb-paper-note {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #78350f 100%);
+      border: 2px solid var(--gold); border-radius: 10px; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .jb-note-stamp { background: var(--gold); color: #000; font-weight: 900; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
+    .packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
+    .pack-card { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .pack-card strong { color: var(--gold); font-size: 0.95rem; display: block; }
+    .pack-card span { font-size: 0.78rem; color: var(--text-muted); display: block; margin: 3px 0 7px; }
+    .payment-modal-box { background: #0f172a; border: 2px solid var(--gold); border-radius: 12px; padding: 14px; margin-top: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .game-card, .market-card, .menu-tile {
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center;
+    }
+    .game-card h4 { color: var(--gold); margin: 6px 0 3px; font-size: 0.95rem; }
+    .game-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
+    .menu-tile { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 600; font-size: 0.88rem; }
     .menu-tile:hover { border-color: var(--gold); }
     .menu-tile span { font-size: 1.5rem; }
 
     .profile-cover {
-      height: 100px;
-      background: linear-gradient(90deg, var(--navy), #0f172a, var(--navy));
-      border-radius: 10px 10px 0 0;
-      margin: -15px -15px 0 -15px;
-      border-bottom: 2px solid var(--gold);
+      height: 100px; background: linear-gradient(90deg, var(--navy), #0f172a, var(--navy));
+      border-radius: 10px 10px 0 0; margin: -15px -15px 0 -15px; border-bottom: 2px solid var(--gold);
     }
-
-    .profile-avatar-wrap {
-      position: relative;
-      width: 80px;
-      height: 80px;
-      margin: -40px auto 8px;
-    }
-
+    .profile-avatar-wrap { position: relative; width: 80px; height: 80px; margin: -40px auto 8px; }
     .edit-pic-btn {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      background: var(--gold);
-      color: #000;
-      border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; bottom: 0; right: 0; background: var(--gold); color: #000;
+      border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+      font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
     }
 
-    .person-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .person-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .chat-messages-box {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      height: 260px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 10px 0;
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
     }
-
-    .msg-bubble {
-      max-width: 78%;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      line-height: 1.35;
-    }
-
-    .msg-sent {
-      align-self: flex-end;
-      background: var(--navy);
-      border: 1px solid var(--gold);
-      color: #fff;
-    }
-
-    .msg-received {
-      align-self: flex-start;
-      background: #1f2937;
-      color: var(--text-main);
-    }
-
-    .cam-preview {
-      width: 100%;
-      max-height: 260px;
-      background: #000;
-      border-radius: 10px;
-      margin-top: 8px;
-      object-fit: cover;
-    }
+    .msg-bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.84rem; line-height: 1.35; }
+    .msg-sent { align-self: flex-end; background: var(--navy); border: 1px solid var(--gold); color: #fff; }
+    .msg-received { align-self: flex-start; background: #1f2937; color: var(--text-main); }
 
     #toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gold);
-      color: #000;
-      padding: 9px 16px;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 0.84rem;
-      z-index: 999;
-      display: none;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #000; padding: 9px 16px; border-radius: 20px;
+      font-weight: bold; font-size: 0.84rem; z-index: 999; display: none;
     }
 
     .hidden { display: none !important; }
@@ -599,10 +557,11 @@
 
       <div class="search-bar">
         <span>🔍</span>
-        <input type="text" id="global-search" placeholder="Chèche moun, paj, gwoup..." oninput="handleSearch(this.value)">
+        <input type="text" id="global-search" placeholder="Chèche moun, paj..." oninput="handleSearch(this.value)">
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" title="Bous JB" onclick="openView('wallet')">💵</button>
         <button class="icon-btn" title="Kamera & Live" onclick="openView('camera')">🎥</button>
         <button class="icon-btn" title="JB Chat" onclick="openView('chat')">💬</button>
         <button class="icon-btn" title="Notifikasyon" onclick="openView('notifications')">
@@ -678,18 +637,10 @@
           <select id="dob-day"><option value="">Jou</option></select>
           <select id="dob-month">
             <option value="">Mwa</option>
-            <option value="01">Janvye</option>
-            <option value="02">Fevriye</option>
-            <option value="03">Mas</option>
-            <option value="04">Avril</option>
-            <option value="05">Me</option>
-            <option value="06">Jen</option>
-            <option value="07">Jiyè</option>
-            <option value="08">Out</option>
-            <option value="09">Septanm</option>
-            <option value="10">Oktòb</option>
-            <option value="11">Novanm</option>
-            <option value="12">Desanm</option>
+            <option value="01">Janvye</option><option value="02">Fevriye</option><option value="03">Mas</option>
+            <option value="04">Avril</option><option value="05">Me</option><option value="06">Jen</option>
+            <option value="07">Jiyè</option><option value="08">Out</option><option value="09">Septanm</option>
+            <option value="10">Oktòb</option><option value="11">Novanm</option><option value="12">Desanm</option>
           </select>
           <select id="dob-year"><option value="">Ane</option></select>
         </div>
@@ -727,27 +678,27 @@
       <div id="view-feed">
         <div class="banners-carousel">
           <div class="banner-card">
-            <span class="banner-tag">🎬 SHOT VIDEO</span>
-            <h4>Ti Bout Videyo Kominote</h4>
-            <p>Gade tout Shot Video lòt moun pibliye yo.</p>
-            <button class="btn btn-sm btn-gold" onclick="openView('shorts')">Gade Shot Video</button>
+            <span class="banner-tag">🎥 LIVE & BATTLE</span>
+            <h4>Live Plen Ekran TikTok</h4>
+            <p>Ikòn sèlman, ekriti san fon, 50 kado ak animasyon bato sou oseyan.</p>
+            <button class="btn btn-sm btn-gold" onclick="openView('camera')">Ouvri Live</button>
           </div>
           <div class="banner-card p2">
-            <span class="banner-tag">🎥 KAMERA & LIVE</span>
-            <h4>Kreye Videyo oswa Live (7 Jou)</h4>
-            <p>Anrejistre videyo oswa fè Live; Live efase apre 7 jou.</p>
-            <button class="btn btn-sm btn-gold" onclick="openView('camera')">Ouvri Kamera</button>
+            <span class="banner-tag">💵 BOUS JB</span>
+            <h4>1 JB = 0,50 HTG (Min. 25 HTG)</h4>
+            <p>Peye pa NatCash / MonCash, voye prèv + ID, validasyon admin.</p>
+            <button class="btn btn-sm btn-gold" onclick="openView('wallet')">Ouvri Bous JB</button>
           </div>
           <div class="banner-card p3">
-            <span class="banner-tag">🎮 GAMES JB</span>
-            <h4>DominoMatch & AirBattle</h4>
-            <p>Defye zanmi w yo sou platfòm JB-SOCIAL la.</p>
-            <button class="btn btn-sm btn-gold" onclick="openView('games')">Ale nan Games JB</button>
+            <span class="banner-tag">🎬 SHOT VIDEO</span>
+            <h4>Ti Bout Videyo</h4>
+            <p>Gade tout Shot Video lòt moun pibliye yo.</p>
+            <button class="btn btn-sm btn-gold" onclick="openView('shorts')">Gade Shot Video</button>
           </div>
           <div class="banner-card p4">
             <span class="banner-tag">🛒 MARKETPLACE</span>
             <h4>Achte & Vann</h4>
-            <p>Pibliye pwodwi w yo ak kontak WhatsApp fasil.</p>
+            <p>Kontak WhatsApp dirèk & Gwoup WhatsApp.</p>
             <button class="btn btn-sm btn-gold" onclick="openView('marketplace')">Ouvri Market</button>
           </div>
           <div class="banner-card p5">
@@ -758,7 +709,6 @@
           </div>
         </div>
 
-        <!-- Kreye Pòs sou Akèy -->
         <div class="card">
           <textarea id="post-text" rows="2" placeholder="Sa k ap pase? Pataje tèks, foto oswa videyo..."></textarea>
           <input type="text" id="post-wa-contact" placeholder="Opsyonèl: Nimewo oswa lyen WhatsApp pou kontakte w sou pòs sa a">
@@ -780,6 +730,236 @@
         <div id="feed-posts-container"></div>
       </div>
 
+      <!-- PAJ BOUS JB -->
+      <div id="view-wallet" class="hidden">
+        <div class="card">
+          <h3 style="color: var(--gold); margin-bottom: 6px;">💵 Bous Lajan Papye JB</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+            Tarif : <b>1 JB = 0,50 HTG</b> (1 HTG = 2 JB). Acha minimòm : <b>25 HTG = 50 JB</b>.
+          </p>
+
+          <div class="jb-paper-note">
+            <div>
+              <div style="font-size: 0.72rem; color: #fde68a;">LAJAN PAPYE JB • BALANS BOUS OU</div>
+              <div style="font-size: 1.4rem; font-weight: 900; color: #fff;" id="wallet-balance-display">0 JB</div>
+            </div>
+            <div class="jb-note-stamp">JB</div>
+          </div>
+
+          <div id="wallet-rewards-log" style="margin-top: 8px; font-size: 0.78rem; color: var(--text-muted);"></div>
+
+          <div style="margin-top: 12px; background: var(--bg-dark); padding: 10px; border-radius: 10px; border: 1px solid var(--border);">
+            <label style="font-size: 0.8rem; color: var(--gold);">Kalkilatè Acha (Minimòm 25 HTG = 50 JB) :</label>
+            <input type="number" id="custom-htg-input" min="25" placeholder="Antre montan HTG (ex: 25, 50, 100...)" oninput="updateCustomCalc()">
+            <div id="custom-calc-preview" style="font-size: 0.82rem; color: var(--success); margin-bottom: 6px;">
+              Minimòm 25 HTG = 50 JB
+            </div>
+            <button class="btn btn-sm btn-gold" onclick="requestCustomJB()">Kontinye Peye (NatCash / MonCash)</button>
+          </div>
+
+          <div id="payment-submission-box" class="payment-modal-box hidden">
+            <h4 style="color: var(--gold); margin-bottom: 6px;">📲 Peman NatCash & MonCash</h4>
+            <div style="background: var(--bg-dark); padding: 9px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 8px; border: 1px solid var(--border);">
+              <div><b>NatCash :</b> <span style="color:var(--gold);">43387405</span> — <b>Bendjy Jerome</b></div>
+              <div style="margin-top:4px;"><b>MonCash :</b> <span style="color:var(--gold);">34576669</span> — <b>Bendjy Jerome</b></div>
+              <div id="pay-summary-line" style="margin-top:6px; color:#93c5fd; font-weight:700;"></div>
+            </div>
+
+            <select id="pay-method-select">
+              <option value="NatCash (43387405 - Bendjy Jerome)">NatCash — 43387405 (Bendjy Jerome)</option>
+              <option value="MonCash (34576669 - Bendjy Jerome)">MonCash — 34576669 (Bendjy Jerome)</option>
+            </select>
+
+            <input type="text" id="pay-tx-id" placeholder="Antre ID Tranzaksyon an...">
+            <label class="btn btn-sm btn-outline" style="cursor:pointer; margin-top:4px;">
+              📷 Voye Foto Prèv Peman an
+              <input type="file" id="pay-proof-file" accept="image/*" hidden onchange="previewPayProof(event)">
+            </label>
+            <div id="pay-proof-preview" style="margin-top:6px;"></div>
+
+            <div class="row-flex" style="margin-top: 8px;">
+              <button class="btn btn-sm btn-gold" style="flex:1;" onclick="submitPaymentRequest()">Voye Prèv Pou Validasyon Admin</button>
+              <button class="btn btn-sm btn-outline" onclick="cancelPaymentBox()">Anile</button>
+            </div>
+          </div>
+
+          <h4 style="color: var(--gold); margin-top: 14px;">15 Pake Rechaj Disponib</h4>
+          <div class="packs-grid" id="jb-packs-grid"></div>
+        </div>
+
+        <div class="card">
+          <h4 style="color: var(--gold); margin-bottom: 8px;">🛡️ Validasyon Peman (Admin) & Istorik Rechaj</h4>
+          <div id="payment-requests-list"></div>
+        </div>
+      </div>
+
+      <!-- EKRAN LIVE PLEN EKRAN TIKTOK (IKÒN SÈLMAN + EKRITI SAN FON + 50 KADO + ANIMASYON ESPESYAL) -->
+      <div id="view-camera" class="hidden">
+        <div class="tiktok-live-fullscreen" id="tiktok-live-screen">
+
+          <!-- Videyo / VoiceChat / Pataj Ekran pran tout ekran telefòn nan -->
+          <div class="live-media-layer" id="live-media-layer">
+            <div class="live-cam-slot" id="primary-live-slot">
+              <video id="cam-live-video" autoplay muted playsinline></video>
+              <div id="voice-only-placeholder" class="hidden" style="text-align:center; padding:20px;">
+                <div style="font-size:3.2rem;">🎙️</div>
+                <div style="color:var(--gold); font-weight:800; margin-top:6px; text-shadow:0 2px 6px #000;">LIVE VOICECHAT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) -->
+          <div class="gift-anim-stage" id="gift-anim-stage"></div>
+
+          <!-- Top bar minimòm -->
+          <div class="tiktok-top-bar">
+            <div class="row-flex" style="gap:6px;">
+              <span class="live-pill">LIVE</span>
+              <span style="font-size:0.78rem; font-weight:700; text-shadow:0 1px 5px #000;" id="battle-timer-label">04:00</span>
+            </div>
+            <div class="row-flex" style="gap:6px;">
+              <button class="tk-circle-btn" style="width:34px;height:34px;font-size:0.9rem;" title="Kontwòl & Battle" onclick="toggleLiveDrawer('controls')">⚙️</button>
+              <button class="tk-circle-btn" style="width:34px;height:34px;font-size:0.9rem;" title="Fèmen Live" onclick="exitLiveScreen()">✕</button>
+            </div>
+          </div>
+
+          <!-- Ba Battle lejè anlè -->
+          <div class="battle-mini-strip" id="battle-mini-strip">
+            <div class="row-flex between" style="font-size:0.72rem; text-shadow:0 1px 4px #000;">
+              <span style="color:#93c5fd;">🔵 A: <b id="battle-pts-a">0</b></span>
+              <span id="battle-status-msg" style="color:#e5e7eb;">4:00</span>
+              <span style="color:#fca5a5;">🔴 B: <b id="battle-pts-b">0</b></span>
+            </div>
+            <div class="battle-bar">
+              <div class="battle-side-a" id="battle-bar-a" style="width:50%;"></div>
+              <div class="battle-side-b" id="battle-bar-b" style="width:50%;"></div>
+            </div>
+            <div id="battle-bonus-alert" class="bonus-float-text hidden">⚡ BONIS x2 (10s) ⚡</div>
+          </div>
+
+          <!-- Ekriti san fon kap monte (like, pataje, kòmantè) -->
+          <div class="transparent-feed-overlay" id="transparent-feed-overlay"></div>
+
+          <!-- Ti ikòn sou kote dwat (afiche rès bagay yo sèlman lè w klike) -->
+          <div class="tiktok-right-icons">
+            <button class="tk-circle-btn" title="Like" onclick="sendLiveLike()">❤️</button>
+            <button class="tk-circle-btn" title="Pataje" onclick="sendLiveShare()">🔄</button>
+            <button class="tk-circle-btn" title="Kòmantè" onclick="toggleLiveDrawer('comments')">💬</button>
+            <button class="tk-circle-btn" title="Emoji" onclick="toggleLiveDrawer('emojis')">😊</button>
+          </div>
+
+          <!-- Ba anba : ti bwat kado ti piti + aksyon rapid -->
+          <div class="tiktok-bottom-bar">
+            <div class="row-flex" style="gap:6px;">
+              <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷</button>
+              <button class="btn btn-sm btn-whatsapp" id="btn-rec-start" onclick="startRecording()">⏺️</button>
+              <button class="btn btn-sm btn-danger hidden" id="btn-rec-stop" onclick="stopRecording()">⏹️</button>
+            </div>
+            <!-- Ti bwat kado ti piti ki reprezante kado -->
+            <button class="tiny-gift-box-btn" title="Bwat Kado" onclick="toggleLiveDrawer('gifts')">🎁</button>
+          </div>
+
+          <!-- TIRO 1: 50 KADO (Ouvri sèlman lè w klike sou ti bwat kado 🎁) -->
+          <div class="live-drawer-sheet hidden" id="drawer-gifts">
+            <div class="row-flex between" style="margin-bottom:6px;">
+              <strong style="color:var(--gold); font-size:0.86rem;">🎁 Kado (50) • <span id="cam-jb-bal">0 JB</span></strong>
+              <div class="row-flex">
+                <select id="gift-target-side" style="width:auto; margin:0; padding:3px 6px; font-size:0.74rem;">
+                  <option value="A">Ekip A</option>
+                  <option value="B">Ekip B</option>
+                </select>
+                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers(); openView('wallet');">➕ Bous</button>
+                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+              </div>
+            </div>
+            <div class="gifts-50-grid" id="gifts-50-container"></div>
+          </div>
+
+          <!-- TIRO 2: KÒMANTÈ LIVE (Ouvri sèlman lè w klike 💬) -->
+          <div class="live-drawer-sheet hidden" id="drawer-comments">
+            <div class="row-flex between" style="margin-bottom:6px;">
+              <strong style="color:var(--gold); font-size:0.86rem;">💬 Kòmantè Live</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+            <div class="row-flex">
+              <input type="text" id="live-comment-input" placeholder="Ekri kòmantè..." style="margin:0; padding:8px;" onkeydown="if(event.key==='Enter') sendLiveComment()">
+              <button class="btn btn-sm btn-gold" onclick="sendLiveComment()">Voye</button>
+            </div>
+          </div>
+
+          <!-- TIRO 3: EMOJI (Ouvri sèlman lè w klike 😊) -->
+          <div class="live-drawer-sheet hidden" id="drawer-emojis">
+            <div class="row-flex between" style="margin-bottom:8px;">
+              <strong style="color:var(--gold); font-size:0.86rem;">😊 Emoji</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+            <div class="row-flex" style="justify-content:space-around; font-size:1.5rem;">
+              <button class="btn btn-outline" onclick="sendLiveEmoji('🔥')">🔥</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('❤️')">❤️</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('👏')">👏</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('😂')">😂</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('🎉')">🎉</button>
+            </div>
+          </div>
+
+          <!-- TIRO 4: KONTWÒL KAMERA, BATTLE 4 MINIT, FILTRE & PIBLIKASYON (Ouvri sèlman lè w klike ⚙️) -->
+          <div class="live-drawer-sheet hidden" id="drawer-controls">
+            <div class="row-flex between" style="margin-bottom:8px;">
+              <strong style="color:var(--gold); font-size:0.88rem;">⚙️ Kontwòl Live & Battle</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label style="font-size:0.74rem; color:var(--gold);">Mòd :</label>
+                <select id="cam-mode-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="onCamModeChange()">
+                  <option value="video">🎬 Videyo / Shot</option>
+                  <option value="live_video">🔴 Live Video (7j)</option>
+                  <option value="live_voice">🎙️ Live VoiceChat (7j)</option>
+                  <option value="live_game">🎮 Live Games (7j)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.74rem; color:var(--gold);">Filtre :</label>
+                <select id="cam-filter-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="applyLiveFilter()">
+                  <option value="none">✨ Nòmal</option>
+                  <option value="brightness(1.25) contrast(1.05)">☀️ Klere</option>
+                  <option value="contrast(1.45) saturate(1.2)">⚡ Kontras Fò</option>
+                  <option value="grayscale(100%)">🖤 Nwa & Blan</option>
+                  <option value="sepia(85%)">🤎 Sepya</option>
+                  <option value="saturate(1.8) contrast(1.15)">🌈 Vivid</option>
+                  <option value="hue-rotate(180deg) saturate(1.3)">❄️ Fre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-flex" style="margin-top:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷 Kamera/Mikwo</button>
+              <button class="btn btn-sm btn-outline" onclick="addCoHostSlot()">➕ Multi-Live</button>
+              <button class="btn btn-sm btn-outline" onclick="shareScreenForLiveGame()">🖥️ Ekran</button>
+              <button class="btn btn-sm btn-outline" onclick="stopCameraStream()">Koupe</button>
+            </div>
+
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <div class="row-flex between" style="flex-wrap:wrap; gap:6px;">
+                <span style="font-size:0.78rem; color:var(--gold); font-weight:700;">⚔️ Battle 4:00</span>
+                <div class="row-flex">
+                  <button class="btn btn-sm btn-gold" onclick="startBattle4Min()">▶️ Kòmanse</button>
+                  <button class="btn btn-sm btn-outline" onclick="restartBattle4Min()">🔄 Rekonmanse</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <input type="text" id="cam-title-input" placeholder="Tit videyo oswa Live la..." style="margin:4px 0; padding:7px; font-size:0.82rem;">
+              <video id="cam-recorded-playback" class="post-media hidden" style="max-height:140px;" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;"></video>
+              <button class="btn btn-primary" style="margin-top:6px;" onclick="publishRecordedMedia()">Pibliye Anrejistreman an</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <!-- PAJ SHOT VIDEO -->
       <div id="view-shorts" class="hidden">
         <div class="card">
@@ -794,37 +974,7 @@
           </label>
           <button class="btn btn-primary" onclick="publishShortVideo()">Pibliye Shot Video</button>
         </div>
-
         <div id="shorts-feed-list"></div>
-      </div>
-
-      <!-- ESTIDYO KAMERA (KREYE VIDEO & FÈ LIVE 7 JOU) -->
-      <div id="view-camera" class="hidden">
-        <div class="card">
-          <h3 style="color: var(--gold); margin-bottom: 6px;">🎥 Kamera JB — Kreye Videyo & Live</h3>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
-            Videyo Live yo rete anrejistre pandan <b>7 jou</b> epi sistèm nan efase yo otomatikman apre 7 jou. Foto ak videyo nòmal yo rete estoke.
-          </p>
-
-          <select id="cam-mode-select">
-            <option value="video">🎬 Kreye Videyo / Shot Video (Rete estoke)</option>
-            <option value="live">🔴 Fè Live (Anrejistre pou 7 jou)</option>
-          </select>
-
-          <input type="text" id="cam-title-input" placeholder="Tit videyo oswa Live la...">
-
-          <div class="row-flex" style="margin-top: 8px; flex-wrap: wrap;">
-            <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷 Limen Kamera</button>
-            <button class="btn btn-sm btn-whatsapp" id="btn-rec-start" onclick="startRecording()">⏺️ Kòmanse Anrejistre</button>
-            <button class="btn btn-sm btn-danger hidden" id="btn-rec-stop" onclick="stopRecording()">⏹️ Kanpe</button>
-            <button class="btn btn-sm btn-outline" onclick="stopCameraStream()">Fèmen Kamera</button>
-          </div>
-
-          <video id="cam-live-video" class="cam-preview" autoplay muted playsinline></video>
-          <video id="cam-recorded-playback" class="cam-preview hidden" controls controlsList="nodownload" disablePictureInPicture></video>
-
-          <button class="btn btn-primary" id="btn-publish-cam" onclick="publishRecordedMedia()">Pibliye Anrejistreman an</button>
-        </div>
       </div>
 
       <!-- JB CHAT -->
@@ -835,13 +985,11 @@
           <select id="chat-partner-select" onchange="renderChatMessages()">
             <option value="">-- Chwazi yon itilizatè --</option>
           </select>
-
           <div class="chat-messages-box" id="chat-messages-list">
             <div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">
               Chwazi yon moun anlè a pou kòmanse yon dyalog prive.
             </div>
           </div>
-
           <div class="row-flex">
             <input type="text" id="chat-msg-input" placeholder="Ekri mesaj prive ou..." style="margin:0;" onkeydown="if(event.key==='Enter') sendPrivateMessage()">
             <button class="btn btn-gold" onclick="sendPrivateMessage()">Voye</button>
@@ -860,7 +1008,6 @@
               <input type="file" accept="image/*" hidden onchange="updateProfilePic(event)">
             </label>
           </div>
-
           <h3 id="prof-fullname">Non</h3>
           <div style="margin: 5px 0;">
             <span id="prof-type-badge" class="pro-badge">Kont Pèsonèl</span>
@@ -892,11 +1039,9 @@
               <option value="en">🇺🇸 English</option>
               <option value="es">🇪🇸 Español</option>
             </select>
-
             <button class="btn btn-primary" onclick="saveProfileChanges()">Anrejistre</button>
           </div>
         </div>
-
         <h4 style="color: var(--gold); margin-bottom: 8px;">Piblikasyon Mwen yo</h4>
         <div id="profile-posts-container"></div>
       </div>
@@ -1011,7 +1156,6 @@
       <div id="view-settings" class="hidden">
         <div class="card">
           <h3 style="color: var(--gold); margin-bottom: 10px;">⚙️ Paramèt</h3>
-
           <label style="font-size: 0.82rem; color: var(--gold);">Langaj :</label>
           <select id="settings-lang" onchange="changeLanguage(this.value)">
             <option value="ht">🇭🇹 Kreyòl Ayisyen</option>
@@ -1019,19 +1163,16 @@
             <option value="en">🇺🇸 English</option>
             <option value="es">🇪🇸 Español</option>
           </select>
-
           <label style="font-size: 0.82rem; color: var(--gold); display:block; margin-top:8px;">Estati Kont :</label>
           <select id="settings-acct-type" onchange="quickChangeAcctType(this.value)">
             <option value="personal">Kont Pèsonèl</option>
             <option value="professional">Kont Pwofesyonèl</option>
           </select>
-
           <div style="margin-top: 12px;">
             <button class="btn btn-outline" style="width: 100%;" onclick="toggleLockProfile()" id="settings-lock-btn">
               🔒 Lock Pwofil (Kache Enfòmasyon Pèsonèl)
             </button>
           </div>
-
           <button type="button" class="btn" style="background: var(--danger); color: white; width: 100%; margin-top: 18px;" onclick="logout()">
             🚪 Dekonekte
           </button>
@@ -1044,6 +1185,7 @@
           <h3 style="color: var(--gold); margin-bottom: 10px;">☰ Meni</h3>
           <div class="grid-2">
             <div class="menu-tile" onclick="openView('profile')"><span>👤</span>Pwofil Mwen</div>
+            <div class="menu-tile" onclick="openView('wallet')"><span>💵</span>Bous JB</div>
             <div class="menu-tile" onclick="openView('shorts')"><span>🎬</span>Shot Video</div>
             <div class="menu-tile" onclick="openView('camera')"><span>🎥</span>Kamera & Live</div>
             <div class="menu-tile" onclick="openView('chat')"><span>💬</span>JB Chat</div>
@@ -1063,6 +1205,81 @@
 
   <script>
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const FIFTEEN_MIN_MS = 15 * 60 * 1000;
+    const JB_PRICE_HTG = 0.50;
+    const MIN_PURCHASE_HTG = 25;
+
+    const JB_PACKS = [
+      { id: 1, htg: 25, jb: 50, label: 'Pake 1 (Minimòm)' },
+      { id: 2, htg: 50, jb: 100, label: 'Pake 2' },
+      { id: 3, htg: 100, jb: 200, label: 'Pake 3' },
+      { id: 4, htg: 150, jb: 300, label: 'Pake 4' },
+      { id: 5, htg: 250, jb: 500, label: 'Pake 5' },
+      { id: 6, htg: 400, jb: 800, label: 'Pake 6' },
+      { id: 7, htg: 500, jb: 1000, label: 'Pake 7' },
+      { id: 8, htg: 750, jb: 1500, label: 'Pake 8' },
+      { id: 9, htg: 1000, jb: 2000, label: 'Pake 9' },
+      { id: 10, htg: 1500, jb: 3000, label: 'Pake 10' },
+      { id: 11, htg: 2000, jb: 4000, label: 'Pake 11' },
+      { id: 12, htg: 2500, jb: 5000, label: 'Pake 12' },
+      { id: 13, htg: 3000, jb: 6000, label: 'Pake 13' },
+      { id: 14, htg: 4000, jb: 8000, label: 'Pake 14' },
+      { id: 15, htg: 5000, jb: 10000, label: 'Pake 15 VIP' }
+    ];
+
+    // 50 Kado Diferan ak kategori animasyon espesyal ('vessel', 'royal', 'power', 'standard')
+    const FIFTY_GIFTS = [
+      { id: 1, name: 'Roz JB', icon: '🌹', cost: 2, anim: 'standard' },
+      { id: 2, name: 'Kè Lajan', icon: '💛', cost: 5, anim: 'standard' },
+      { id: 3, name: 'Biyè JB', icon: '💵', cost: 10, anim: 'standard' },
+      { id: 4, name: 'Kafe Chofe', icon: '☕', cost: 12, anim: 'standard' },
+      { id: 5, name: 'Baton Limyè', icon: '🔦', cost: 15, anim: 'power' },
+      { id: 6, name: 'Glas Krèm', icon: '🍨', cost: 18, anim: 'standard' },
+      { id: 7, name: 'Mikwo DJ', icon: '🎤', cost: 20, anim: 'standard' },
+      { id: 8, name: 'Boul Disko', icon: '🪩', cost: 25, anim: 'power' },
+      { id: 9, name: 'Gato Fèt', icon: '🎂', cost: 30, anim: 'standard' },
+      { id: 10, name: 'Dyamann JB', icon: '💎', cost: 40, anim: 'royal' },
+      { id: 11, name: 'Kouwòn Wa', icon: '👑', cost: 50, anim: 'royal' },
+      { id: 12, name: 'Kofre JB', icon: '💰', cost: 75, anim: 'royal' },
+      { id: 13, name: 'Fize Espas', icon: '🚀', cost: 100, anim: 'power' },
+      { id: 14, name: 'Espò Kamyon', icon: '🚚', cost: 120, anim: 'standard' },
+      { id: 15, name: 'Moto Kous', icon: '🏍️', cost: 140, anim: 'standard' },
+      { id: 16, name: 'Machin Spò', icon: '🏎️', cost: 180, anim: 'power' },
+      { id: 17, name: 'Yacht Lò', icon: '🛥️', cost: 220, anim: 'vessel' },
+      { id: 18, name: 'Avyon Prive', icon: '🛩️', cost: 260, anim: 'vessel' },
+      { id: 19, name: 'Chato Rwayal', icon: '🏰', cost: 300, anim: 'royal' },
+      { id: 20, name: 'Zetwal Filan', icon: '🌠', cost: 350, anim: 'power' },
+      { id: 21, name: 'Lalin Lò', icon: '🌕', cost: 400, anim: 'royal' },
+      { id: 22, name: 'Solèy Flann', icon: '☀️', cost: 450, anim: 'power' },
+      { id: 23, name: 'Dragon JB', icon: '🐉', cost: 500, anim: 'power' },
+      { id: 24, name: 'Fenix Difè', icon: '🔥', cost: 550, anim: 'power' },
+      { id: 25, name: 'Twòfe Chanpyon', icon: '🏆', cost: 600, anim: 'royal' },
+      { id: 26, name: 'Meday Lò', icon: '🥇', cost: 650, anim: 'royal' },
+      { id: 27, name: 'Sak Lingwo', icon: '🪙', cost: 700, anim: 'royal' },
+      { id: 28, name: 'Vwal Bato', icon: '⛵', cost: 750, anim: 'vessel' },
+      { id: 29, name: 'Tren Rapido', icon: '🚄', cost: 800, anim: 'power' },
+      { id: 30, name: 'Elikoptè VIP', icon: '🚁', cost: 850, anim: 'vessel' },
+      { id: 31, name: 'Palè Imperyal', icon: '🏛️', cost: 900, anim: 'royal' },
+      { id: 32, name: 'Galaksi JB', icon: '🌌', cost: 1000, anim: 'power' },
+      { id: 33, name: 'Planèt Lò', icon: '🪐', cost: 1100, anim: 'royal' },
+      { id: 34, name: 'Soukoup Volant', icon: '🛸', cost: 1200, anim: 'power' },
+      { id: 35, name: 'Kado Sipriz', icon: '🎁', cost: 1300, anim: 'standard' },
+      { id: 36, name: 'Bous Kòb', icon: '👛', cost: 1400, anim: 'standard' },
+      { id: 37, name: 'Kè Enfini', icon: '❤️‍🔥', cost: 1500, anim: 'power' },
+      { id: 38, name: 'Kòlè Zèklè', icon: '⚡', cost: 1650, anim: 'power' },
+      { id: 39, name: 'Lakansyèl', icon: '🌈', cost: 1800, anim: 'standard' },
+      { id: 40, name: 'Bannann JB', icon: '🏅', cost: 2000, anim: 'royal' },
+      { id: 41, name: 'Sèpt Rwayal', icon: '🪄', cost: 2200, anim: 'royal' },
+      { id: 42, name: 'Kofre Kous', icon: '🧰', cost: 2400, anim: 'royal' },
+      { id: 43, name: 'Rwa Lanmè', icon: '🔱', cost: 2600, anim: 'vessel' },
+      { id: 44, name: 'Mèt Tan', icon: '⏳', cost: 2800, anim: 'royal' },
+      { id: 45, name: 'Kouwòn Imperè', icon: '👑', cost: 3000, anim: 'royal' },
+      { id: 46, name: 'Dyamann Ble', icon: '💠', cost: 3300, anim: 'royal' },
+      { id: 47, name: 'Vwayaj Lalin', icon: '👨‍🚀', cost: 3600, anim: 'power' },
+      { id: 48, name: 'Moniman JB', icon: '🗽', cost: 4000, anim: 'royal' },
+      { id: 49, name: 'Supernova', icon: '💥', cost: 4500, anim: 'power' },
+      { id: 50, name: 'Legann JB', icon: '🌟', cost: 5000, anim: 'royal' }
+    ];
 
     let users = JSON.parse(localStorage.getItem('jbs_users')) || [];
     let currentUserId = localStorage.getItem('jbs_active_user_id') || null;
@@ -1073,34 +1290,75 @@
     let marketItems = JSON.parse(localStorage.getItem('jbs_market')) || [];
     let notifications = JSON.parse(localStorage.getItem('jbs_notifs')) || [];
     let privateMessages = JSON.parse(localStorage.getItem('jbs_dm_messages')) || [];
+    let paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
+    let pendingRewards = JSON.parse(localStorage.getItem('jbs_pending_rewards')) || [];
 
     let tempRegData = {};
     let selectedMedia = null;
     let selectedMediaType = '';
     let viewingUserId = null;
 
-    // Kamera & Recorder
+    let pendingPurchaseDraft = null;
+    let payProofBase64 = '';
+
     let camStream = null;
+    let screenStream = null;
     let mediaRecorder = null;
     let recordedChunks = [];
     let recordedVideoBase64 = '';
+    let coHostCounter = 0;
 
-    // Efase otomatikman tout videyo Live ki depase 7 jou
+    const BATTLE_TOTAL_SEC = 240;
+    let battleSecondsLeft = BATTLE_TOTAL_SEC;
+    let battleInterval = null;
+    let battleActive = false;
+    let battleEnded = false;
+    let bonus2xRemaining = 0;
+    let battlePtsA = 0;
+    let battlePtsB = 0;
+    let liveEndedAt = null;
+
     function cleanupExpiredLiveVideos() {
       const now = Date.now();
       const beforePosts = posts.length;
       posts = posts.filter(p => !(p.isLive && p.expiresAt && now > p.expiresAt));
-      if (posts.length !== beforePosts) {
-        localStorage.setItem('jbs_posts', JSON.stringify(posts));
-      }
+      if (posts.length !== beforePosts) localStorage.setItem('jbs_posts', JSON.stringify(posts));
 
       const beforeShorts = shortVideos.length;
       shortVideos = shortVideos.filter(s => !(s.isLive && s.expiresAt && now > s.expiresAt));
-      if (shortVideos.length !== beforeShorts) {
-        localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
+      if (shortVideos.length !== beforeShorts) localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
+    }
+
+    function processMaturedRewards() {
+      const now = Date.now();
+      let changed = false;
+      pendingRewards.forEach(rw => {
+        if (!rw.claimed && now >= rw.releaseAt) {
+          const targetUser = users.find(u => u.id === rw.userId);
+          if (targetUser) {
+            targetUser.jbBalance = (targetUser.jbBalance || 0) + rw.amountJB;
+            rw.claimed = true;
+            changed = true;
+            notifications.unshift({
+              id: 'rw_' + Date.now() + Math.random(),
+              targetUserId: targetUser.id,
+              postId: '',
+              message: `💵 Bous JB ou resevwa +${rw.amountJB} JB sou balanse w.`,
+              time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+          }
+        }
+      });
+      if (changed) {
+        saveUsers();
+        localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
+        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
       }
     }
+
     cleanupExpiredLiveVideos();
+    processMaturedRewards();
+    setInterval(processMaturedRewards, 10000);
 
     function getCurrentUser() {
       if (!currentUserId) return null;
@@ -1134,7 +1392,7 @@
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2800);
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
     function formatWhatsAppURL(rawInput, prefillText = '') {
@@ -1147,7 +1405,6 @@
       return `https://wa.me/${digits}${encoded}`;
     }
 
-    // Telechaje FOTO sèlman (jamè videyo)
     function downloadPhoto(dataUrl, filename = 'jb-social-foto.jpg') {
       if (!dataUrl || !dataUrl.startsWith('data:image')) return;
       const link = document.createElement('a');
@@ -1159,9 +1416,7 @@
       showToast('Foto telechaje!');
     }
 
-    // ==========================================
     // AUTH & DEKONEKTE
-    // ==========================================
     function toggleAuthMode(mode) {
       const isReg = mode === 'register';
       document.getElementById('register-form-1').classList.toggle('hidden', !isReg);
@@ -1176,11 +1431,9 @@
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const pass1 = document.getElementById('reg-pass1').value;
       const pass2 = document.getElementById('reg-pass2').value;
-
       if (!firstName || !lastName || !email || !pass1 || !pass2) return showToast('Ranpli tout chan yo!');
       if (pass1 !== pass2) return showToast('De modpas yo pa menm!');
       if (users.some(u => u.email === email)) return showToast('Gmail sa a deja anrejistre!');
-
       tempRegData = { firstName, lastName, email, password: pass1 };
       document.getElementById('auth-step-1').classList.add('hidden');
       document.getElementById('auth-step-2').classList.remove('hidden');
@@ -1196,7 +1449,6 @@
       const month = document.getElementById('dob-month').value;
       const year = document.getElementById('dob-year').value;
       const gender = document.getElementById('reg-gender').value;
-
       if (!day || !month || !year || !gender) return showToast('Chwazi dat nesans ou ak sèks ou!');
 
       const newUser = {
@@ -1208,6 +1460,7 @@
         password: tempRegData.password,
         dob: `${day}/${month}/${year}`,
         gender,
+        jbBalance: 0,
         avatar: '',
         bio: '',
         accountType: 'personal',
@@ -1232,7 +1485,7 @@
       const pass = document.getElementById('log-pass').value;
       const found = users.find(u => u.email === email && u.password === pass);
       if (!found) return showToast('Gmail oswa modpas pa kòrèk!');
-
+      if (typeof found.jbBalance !== 'number') found.jbBalance = 0;
       found.online = true;
       localStorage.setItem('jbs_users', JSON.stringify(users));
       currentUserId = found.id;
@@ -1250,7 +1503,6 @@
       currentUserId = null;
       localStorage.removeItem('jbs_active_user_id');
       localStorage.removeItem('jbs_current_user');
-
       document.getElementById('main-header').classList.add('hidden');
       document.getElementById('app-views').classList.add('hidden');
       document.getElementById('auth-container').classList.remove('hidden');
@@ -1260,17 +1512,14 @@
       showToast('Ou dekonekte!');
     }
 
-    function saveUsers() {
-      localStorage.setItem('jbs_users', JSON.stringify(users));
-    }
+    function saveUsers() { localStorage.setItem('jbs_users', JSON.stringify(users)); }
 
-    // ==========================================
-    // DEMARAJ & NAVIGASYON
-    // ==========================================
     function bootApp() {
       cleanupExpiredLiveVideos();
+      processMaturedRewards();
       const me = getCurrentUser();
       if (!me) return;
+      if (typeof me.jbBalance !== 'number') me.jbBalance = 0;
       me.online = true;
       saveUsers();
 
@@ -1280,6 +1529,8 @@
 
       changeLanguage(me.lang || 'ht', false);
       updatePostContextDropdown();
+      renderGifts50();
+      renderWallet();
       renderFeed();
       renderShorts();
       renderGames();
@@ -1293,10 +1544,14 @@
 
     function openView(viewName) {
       cleanupExpiredLiveVideos();
-      if (viewName !== 'camera') stopCameraStream();
+      processMaturedRewards();
+      if (viewName !== 'camera') {
+        stopCameraStream();
+        if (!liveEndedAt) liveEndedAt = Date.now();
+      }
 
       const views = [
-        'view-feed', 'view-shorts', 'view-camera', 'view-profile',
+        'view-feed', 'view-shorts', 'view-camera', 'view-wallet', 'view-profile',
         'view-other-profile', 'view-games', 'view-marketplace', 'view-pages',
         'view-groups', 'view-friends', 'view-favorites', 'view-notifications',
         'view-settings', 'view-search', 'view-chat'
@@ -1311,6 +1566,12 @@
       const me = getCurrentUser();
       if (viewName === 'feed') renderFeed();
       if (viewName === 'shorts') renderShorts();
+      if (viewName === 'wallet') renderWallet();
+      if (viewName === 'camera') {
+        closeLiveDrawers();
+        updateJBDisplays();
+        renderGifts50();
+      }
       if (viewName === 'profile') renderProfile();
       if (viewName === 'friends') renderPeopleList();
       if (viewName === 'favorites') renderFavorites();
@@ -1328,36 +1589,358 @@
       }
     }
 
-    // ==========================================
-    // KAMERA, ANREJISTRE VIDEO & LIVE (7 JOU)
-    // ==========================================
+    function exitLiveScreen() {
+      stopCameraStream();
+      closeLiveDrawers();
+      openView('feed');
+    }
+
+    // TIRO YO SOU EKRAN LIVE (Ouvri sèlman lè w klike sou ikòn nan)
+    function closeLiveDrawers() {
+      ['drawer-gifts', 'drawer-comments', 'drawer-emojis', 'drawer-controls'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+    }
+
+    function toggleLiveDrawer(name) {
+      const targetId = `drawer-${name}`;
+      const el = document.getElementById(targetId);
+      const wasOpen = el && !el.classList.contains('hidden');
+      closeLiveDrawers();
+      if (!wasOpen && el) el.classList.remove('hidden');
+    }
+
+    // EKRITI SAN FON KAP MONTE SOU LIVE LA (Pa bare videyo a)
+    function pushFramelessOverlayLine(text) {
+      const box = document.getElementById('transparent-feed-overlay');
+      if (!box) return;
+      const line = document.createElement('div');
+      line.className = 'frameless-line';
+      line.innerHTML = text;
+      box.appendChild(line);
+      while (box.children.length > 5) {
+        box.removeChild(box.firstChild);
+      }
+      setTimeout(() => line.remove(), 4500);
+    }
+
+    function sendLiveLike() {
+      const me = getCurrentUser();
+      pushFramelessOverlayLine(`❤️ <b>${me.fullName}</b> voye yon like`);
+    }
+
+    function sendLiveShare() {
+      const me = getCurrentUser();
+      pushFramelessOverlayLine(`🔄 <b>${me.fullName}</b> pataje Live la`);
+    }
+
+    function sendLiveEmoji(emo) {
+      const me = getCurrentUser();
+      pushFramelessOverlayLine(`${emo} <b>${me.fullName}</b>`);
+      closeLiveDrawers();
+    }
+
+    function sendLiveComment() {
+      const me = getCurrentUser();
+      const inp = document.getElementById('live-comment-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      pushFramelessOverlayLine(`<b>${me.fullName}:</b> ${txt}`);
+      inp.value = '';
+      closeLiveDrawers();
+    }
+
+    // ANIMASYON KADO ESPESYAL (Batiman sou oseyan, Rwayal, Enèji, Nòmal)
+    function triggerSpecialGiftAnimation(senderName, giftObj, multText = '') {
+      const stage = document.getElementById('gift-anim-stage');
+      if (!stage) return;
+
+      if (giftObj.anim === 'vessel') {
+        const scene = document.createElement('div');
+        scene.className = 'ocean-ship-banner';
+        scene.innerHTML = `
+          <div class="ocean-ship-caption">🌊 ${giftObj.name} (${giftObj.cost} JB${multText}) • ${senderName}</div>
+          <div class="ocean-ship-runner">${giftObj.icon}</div>
+        `;
+        stage.appendChild(scene);
+        setTimeout(() => scene.remove(), 3400);
+        return;
+      }
+
+      if (giftObj.anim === 'royal') {
+        const roy = document.createElement('div');
+        roy.className = 'royal-gift-anim';
+        roy.innerHTML = `
+          <div style="font-size:3rem;">${giftObj.icon}</div>
+          <div style="font-size:0.95rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
+          <div style="font-size:0.78rem; color:#fff;">${senderName}</div>
+        `;
+        stage.appendChild(roy);
+        setTimeout(() => roy.remove(), 2600);
+        return;
+      }
+
+      if (giftObj.anim === 'power') {
+        const pow = document.createElement('div');
+        pow.className = 'power-gift-anim';
+        pow.innerHTML = `
+          <div style="font-size:3.1rem;">${giftObj.icon}</div>
+          <div style="font-size:0.95rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
+          <div style="font-size:0.78rem; color:#fff;">${senderName}</div>
+        `;
+        stage.appendChild(pow);
+        setTimeout(() => pow.remove(), 2400);
+        return;
+      }
+
+      const std = document.createElement('div');
+      std.className = 'standard-gift-rise';
+      std.innerHTML = `
+        <div style="font-size:2.2rem;">${giftObj.icon}</div>
+        <div style="font-size:0.85rem; font-weight:800; color:var(--gold);">${giftObj.name} (${giftObj.cost} JB${multText})</div>
+        <div style="font-size:0.74rem;">${senderName}</div>
+      `;
+      stage.appendChild(std);
+      setTimeout(() => std.remove(), 2300);
+    }
+
+    function renderGifts50() {
+      const box = document.getElementById('gifts-50-container');
+      if (!box) return;
+      box.innerHTML = FIFTY_GIFTS.map(g => `
+        <div class="gift-tile" onclick="sendGiftFrom50(${g.id})">
+          <div class="g-ico">${g.icon}</div>
+          <span class="g-name">${g.name}</span>
+          <span class="g-cost">${g.cost} JB</span>
+        </div>
+      `).join('');
+    }
+
+    function sendGiftFrom50(giftId) {
+      const me = getCurrentUser();
+      const giftObj = FIFTY_GIFTS.find(x => x.id === giftId);
+      if (!giftObj) return;
+
+      const bal = me.jbBalance || 0;
+      if (bal < giftObj.cost) {
+        return showToast(`Ou gen ${bal} JB, men "${giftObj.name}" koute ${giftObj.cost} JB.`);
+      }
+
+      me.jbBalance = bal - giftObj.cost;
+      saveUsers();
+      updateJBDisplays();
+
+      const side = document.getElementById('gift-target-side')?.value || 'A';
+      let mult = 1;
+      let multLabel = '';
+
+      if (battleActive) {
+        if (bonus2xRemaining > 0) {
+          mult = 2;
+          multLabel = ' x2';
+        }
+        const ptsGain = giftObj.cost * mult;
+        if (side === 'B') battlePtsB += ptsGain;
+        else battlePtsA += ptsGain;
+        updateBattleHUD();
+
+        const receiverShare = Math.round(giftObj.cost * 0.20 * 100) / 100;
+        if (receiverShare > 0) {
+          const baseEndTime = liveEndedAt || Date.now();
+          pendingRewards.push({
+            id: 'rw_' + Date.now() + Math.random(),
+            userId: me.id,
+            amountJB: receiverShare,
+            releaseAt: baseEndTime + FIFTEEN_MIN_MS,
+            claimed: false
+          });
+          localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
+        }
+        pushFramelessOverlayLine(`${giftObj.icon} <b>${me.fullName}</b> voye ${giftObj.name}${multLabel}`);
+      } else if (battleEnded) {
+        pushFramelessOverlayLine(`${giftObj.icon} <b>${me.fullName}</b> voye ${giftObj.name}`);
+      } else {
+        const receiverShare = Math.round(giftObj.cost * 0.30 * 100) / 100;
+        if (receiverShare > 0) {
+          const baseEndTime = liveEndedAt || Date.now();
+          pendingRewards.push({
+            id: 'rw_' + Date.now() + Math.random(),
+            userId: me.id,
+            amountJB: receiverShare,
+            releaseAt: baseEndTime + FIFTEEN_MIN_MS,
+            claimed: false
+          });
+          localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
+        }
+        pushFramelessOverlayLine(`${giftObj.icon} <b>${me.fullName}</b> voye ${giftObj.name}`);
+      }
+
+      closeLiveDrawers();
+      triggerSpecialGiftAnimation(me.fullName, giftObj, multLabel);
+    }
+
+    // BATTLE 4 MINIT + BONIS x2 NAN 2 MINIT + REKONMANSE
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, totalSec);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function updateBattleHUD() {
+      document.getElementById('battle-timer-label').innerText = formatMMSS(battleSecondsLeft);
+      document.getElementById('battle-pts-a').innerText = battlePtsA;
+      document.getElementById('battle-pts-b').innerText = battlePtsB;
+
+      const total = battlePtsA + battlePtsB;
+      const pctA = total > 0 ? Math.round((battlePtsA / total) * 100) : 50;
+      document.getElementById('battle-bar-a').style.width = `${pctA}%`;
+      document.getElementById('battle-bar-b').style.width = `${100 - pctA}%`;
+
+      const bonusEl = document.getElementById('battle-bonus-alert');
+      if (bonus2xRemaining > 0 && battleActive) {
+        bonusEl.classList.remove('hidden');
+        bonusEl.innerText = `⚡ BONIS x2 (${bonus2xRemaining}s) ⚡`;
+      } else {
+        bonusEl.classList.add('hidden');
+      }
+
+      const stMsg = document.getElementById('battle-status-msg');
+      if (battleActive) stMsg.innerText = 'Defi';
+      else if (battleEnded) stMsg.innerText = battlePtsA === battlePtsB ? 'Egalite' : (battlePtsA > battlePtsB ? 'A Genyen' : 'B Genyen');
+      else stMsg.innerText = 'Pare';
+    }
+
+    function startBattle4Min() {
+      if (battleInterval) clearInterval(battleInterval);
+      battleSecondsLeft = BATTLE_TOTAL_SEC;
+      bonus2xRemaining = 0;
+      battlePtsA = 0;
+      battlePtsB = 0;
+      battleActive = true;
+      battleEnded = false;
+      liveEndedAt = null;
+      updateBattleHUD();
+      showToast('Battle 4:00 kòmanse!');
+
+      battleInterval = setInterval(() => {
+        if (!battleActive) return;
+        battleSecondsLeft -= 1;
+
+        if (battleSecondsLeft === 120) {
+          bonus2xRemaining = 10;
+          pushFramelessOverlayLine(`⚡ 2 minit! Bonis x2 pandan 10 segond!`);
+        } else if (bonus2xRemaining > 0) {
+          bonus2xRemaining -= 1;
+        }
+
+        if (battleSecondsLeft <= 0) {
+          battleSecondsLeft = 0;
+          bonus2xRemaining = 0;
+          battleActive = false;
+          battleEnded = true;
+          clearInterval(battleInterval);
+          pushFramelessOverlayLine(`🏁 4 minit fini! Live la kontinye.`);
+        }
+
+        updateBattleHUD();
+      }, 1000);
+    }
+
+    function restartBattle4Min() {
+      startBattle4Min();
+      showToast('Defi rekonmanse (4:00)!');
+    }
+
+    // KAMERA, FILTRE, MULTI-LIVE, VOICECHAT & LIVE GAMES
+    function applyLiveFilter() {
+      const filterVal = document.getElementById('cam-filter-select').value;
+      const vid = document.getElementById('cam-live-video');
+      const pb = document.getElementById('cam-recorded-playback');
+      if (vid) vid.style.filter = filterVal;
+      if (pb) pb.style.filter = filterVal;
+    }
+
+    function onCamModeChange() {
+      const mode = document.getElementById('cam-mode-select').value;
+      const vid = document.getElementById('cam-live-video');
+      const voiceBox = document.getElementById('voice-only-placeholder');
+      if (mode === 'live_voice') {
+        vid.classList.add('hidden');
+        voiceBox.classList.remove('hidden');
+      } else {
+        voiceBox.classList.add('hidden');
+        vid.classList.remove('hidden');
+      }
+    }
+
     async function startCameraPreview() {
       try {
         stopCameraStream();
+        liveEndedAt = null;
+        const mode = document.getElementById('cam-mode-select').value;
+        const isVoiceOnly = mode === 'live_voice';
         camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user' },
+          video: isVoiceOnly ? false : { facingMode: 'user' },
           audio: true
         });
         const vid = document.getElementById('cam-live-video');
         vid.srcObject = camStream;
-        vid.classList.remove('hidden');
-        document.getElementById('cam-recorded-playback').classList.add('hidden');
-        showToast('Kamera limen!');
+        applyLiveFilter();
+        onCamModeChange();
+        showToast(isVoiceOnly ? 'Mikwo limen!' : 'Kamera limen!');
       } catch (err) {
-        showToast('Pa ka jwenn aksè kamera a. Verifye pèmisyon navigatè a.');
+        showToast('Verifye pèmisyon kamera/mikwo.');
       }
     }
 
+    async function shareScreenForLiveGame() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          return showToast('Aparèy sa a pa sipòte pataj ekran dirèk.');
+        }
+        screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        const vid = document.getElementById('cam-live-video');
+        vid.srcObject = screenStream;
+        vid.classList.remove('hidden');
+        document.getElementById('voice-only-placeholder').classList.add('hidden');
+        showToast('Ekran an ap pataje!');
+      } catch (err) {
+        showToast('Pataj ekran anile.');
+      }
+    }
+
+    function addCoHostSlot() {
+      coHostCounter += 1;
+      const layer = document.getElementById('live-media-layer');
+      layer.classList.add('multi-active');
+      const slotId = `cohost-slot-${coHostCounter}`;
+      const div = document.createElement('div');
+      div.className = 'live-cam-slot';
+      div.id = slotId;
+      div.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-size:2rem;">🎙️</div>
+          <div style="font-size:0.78rem; color:var(--gold);">Envité #${coHostCounter}</div>
+          <button class="btn btn-sm btn-outline" style="margin-top:6px;" onclick="removeCoHostSlot('${slotId}')">Retire</button>
+        </div>
+      `;
+      layer.appendChild(div);
+    }
+
+    function removeCoHostSlot(slotId) {
+      document.getElementById(slotId)?.remove();
+      const layer = document.getElementById('live-media-layer');
+      if (layer.children.length <= 1) layer.classList.remove('multi-active');
+    }
+
     function startRecording() {
-      if (!camStream) return showToast('Limen kamera a an premye!');
+      const activeStream = screenStream || camStream;
+      if (!activeStream) return showToast('Limen kamera/mikwo an premye!');
       recordedChunks = [];
       recordedVideoBase64 = '';
-      mediaRecorder = new MediaRecorder(camStream);
-
-      mediaRecorder.ondataavailable = e => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
-
+      mediaRecorder = new MediaRecorder(activeStream);
+      mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
         const blob = new Blob(recordedChunks, { type: 'video/webm' });
         const reader = new FileReader();
@@ -1365,12 +1948,11 @@
           recordedVideoBase64 = reader.result;
           const pb = document.getElementById('cam-recorded-playback');
           pb.src = recordedVideoBase64;
+          applyLiveFilter();
           pb.classList.remove('hidden');
-          document.getElementById('cam-live-video').classList.add('hidden');
         };
         reader.readAsDataURL(blob);
       };
-
       mediaRecorder.start();
       document.getElementById('btn-rec-start').classList.add('hidden');
       document.getElementById('btn-rec-stop').classList.remove('hidden');
@@ -1378,22 +1960,17 @@
     }
 
     function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       document.getElementById('btn-rec-stop').classList.add('hidden');
       document.getElementById('btn-rec-start').classList.remove('hidden');
       showToast('Anrejistreman fini!');
     }
 
     function stopCameraStream() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-      }
-      if (camStream) {
-        camStream.getTracks().forEach(track => track.stop());
-        camStream = null;
-      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+      if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
+      liveEndedAt = Date.now();
       document.getElementById('btn-rec-stop')?.classList.add('hidden');
       document.getElementById('btn-rec-start')?.classList.remove('hidden');
     }
@@ -1401,47 +1978,30 @@
     function publishRecordedMedia() {
       const me = getCurrentUser();
       if (!recordedVideoBase64) return showToast('Anrejistre yon videyo oswa Live an premye!');
-
       const mode = document.getElementById('cam-mode-select').value;
+      const filterName = document.getElementById('cam-filter-select').selectedOptions[0].text;
       const title = document.getElementById('cam-title-input').value.trim();
-      const isLive = mode === 'live';
+      const isLive = mode !== 'video';
       const now = Date.now();
       const expiresAt = isLive ? now + SEVEN_DAYS_MS : null;
 
-      const label = isLive ? '🔴 Live (Ekspire nan 7 jou)' : '🎬 Shot Video';
-      const caption = title || (isLive ? 'Difisyon Live' : 'Ti bout videyo');
+      let modeTag = '🎬 Shot Video';
+      if (mode === 'live_video') modeTag = '🔴 Live Video (7 jou)';
+      if (mode === 'live_voice') modeTag = '🎙️ Live VoiceChat (7 jou)';
+      if (mode === 'live_game') modeTag = '🎮 Live Games (7 jou)';
+      const caption = title || `${modeTag} • ${filterName}`;
 
-      // Mete nan Shot Video tou
       shortVideos.unshift({
-        id: 'short_' + now,
-        authorId: me.id,
-        authorName: me.fullName,
-        authorAvatar: me.avatar,
-        caption,
-        videoData: recordedVideoBase64,
-        isLive,
-        expiresAt,
-        createdAt: new Date().toLocaleString()
+        id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
+        caption, videoData: recordedVideoBase64, isLive, expiresAt, createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
 
-      // Mete sou Akèy la tou
       posts.unshift({
-        id: 'post_' + now,
-        authorId: me.id,
-        authorName: me.fullName,
-        authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional',
-        contextLabel: label,
-        text: caption,
-        waContact: '',
-        media: recordedVideoBase64,
-        mediaType: 'video',
-        isLive,
-        expiresAt,
-        likes: [],
-        comments: [],
-        createdAt: new Date().toLocaleString()
+        id: 'post_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
+        isPro: me.accountType === 'professional', contextLabel: `${modeTag} • ${filterName}`,
+        text: caption, waContact: '', media: recordedVideoBase64, mediaType: 'video',
+        isLive, expiresAt, likes: [], comments: [], createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
 
@@ -1449,33 +2009,178 @@
       document.getElementById('cam-title-input').value = '';
       document.getElementById('cam-recorded-playback').classList.add('hidden');
       stopCameraStream();
-
+      closeLiveDrawers();
       showToast(isLive ? 'Live pibliye! L ap efase apre 7 jou.' : 'Videyo pibliye!');
       openView(isLive ? 'feed' : 'shorts');
     }
 
-    // ==========================================
-    // PAJ SHOT VIDEO
-    // ==========================================
+    // BOUS JB: NATCASH / MONCASH + VALIDASYON ADMIN
+    function updateJBDisplays() {
+      const me = getCurrentUser();
+      if (!me) return;
+      const bal = me.jbBalance || 0;
+      const wEl = document.getElementById('wallet-balance-display');
+      const cEl = document.getElementById('cam-jb-bal');
+      if (wEl) wEl.innerText = `${bal} JB`;
+      if (cEl) cEl.innerText = `${bal} JB`;
+    }
+
+    function updateCustomCalc() {
+      const htg = parseFloat(document.getElementById('custom-htg-input').value) || 0;
+      const preview = document.getElementById('custom-calc-preview');
+      if (htg < MIN_PURCHASE_HTG) {
+        preview.style.color = '#f87171';
+        preview.innerText = `Minimòm acha se ${MIN_PURCHASE_HTG} HTG (= ${MIN_PURCHASE_HTG / JB_PRICE_HTG} JB).`;
+        return;
+      }
+      const jbAmount = Math.floor(htg / JB_PRICE_HTG);
+      preview.style.color = '#10b981';
+      preview.innerText = `${htg} HTG = ${jbAmount} JB (1 JB = 0,50 HTG)`;
+    }
+
+    function openPaymentBoxFor(htgAmount, jbAmount, packLabel) {
+      if (htgAmount < MIN_PURCHASE_HTG) return showToast(`Acha minimòm se ${MIN_PURCHASE_HTG} HTG (= 50 JB)!`);
+      pendingPurchaseDraft = { htg: htgAmount, jb: jbAmount, label: packLabel };
+      payProofBase64 = '';
+      document.getElementById('pay-tx-id').value = '';
+      document.getElementById('pay-proof-file').value = '';
+      document.getElementById('pay-proof-preview').innerHTML = '';
+      document.getElementById('pay-summary-line').innerText =
+        `Acha : ${jbAmount} JB pou ${htgAmount} HTG (${packLabel}) — Ap valide apre verifikasyon Admin.`;
+      document.getElementById('payment-submission-box').classList.remove('hidden');
+      document.getElementById('payment-submission-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelPaymentBox() {
+      pendingPurchaseDraft = null;
+      payProofBase64 = '';
+      document.getElementById('payment-submission-box').classList.add('hidden');
+    }
+
+    function requestCustomJB() {
+      const htg = parseFloat(document.getElementById('custom-htg-input').value) || 0;
+      if (htg < MIN_PURCHASE_HTG) return showToast(`Minimòm acha se ${MIN_PURCHASE_HTG} HTG (= 50 JB)!`);
+      openPaymentBoxFor(htg, Math.floor(htg / JB_PRICE_HTG), 'Kalkilatè');
+    }
+
+    function previewPayProof(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        payProofBase64 = e.target.result;
+        document.getElementById('pay-proof-preview').innerHTML =
+          `<img src="${payProofBase64}" style="max-height:130px; border-radius:8px; border:1px solid var(--gold);">`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitPaymentRequest() {
+      const me = getCurrentUser();
+      if (!pendingPurchaseDraft) return showToast('Chwazi yon pake oswa montan an premye!');
+      const method = document.getElementById('pay-method-select').value;
+      const txId = document.getElementById('pay-tx-id').value.trim();
+      if (!txId) return showToast('Antre ID tranzaksyon an!');
+      if (!payProofBase64) return showToast('Voye foto prèv peman an!');
+
+      paymentRequests.unshift({
+        id: 'pay_' + Date.now(), userId: me.id, userName: me.fullName,
+        method, htg: pendingPurchaseDraft.htg, jb: pendingPurchaseDraft.jb,
+        txId, proofImg: payProofBase64, status: 'pending', createdAt: new Date().toLocaleString()
+      });
+      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      cancelPaymentBox();
+      document.getElementById('custom-htg-input').value = '';
+      updateCustomCalc();
+      renderPaymentRequests();
+      showToast('Demann voye! Ap tann validasyon Admin.');
+    }
+
+    function approvePaymentRequest(reqId) {
+      const reqObj = paymentRequests.find(r => r.id === reqId);
+      if (!reqObj || reqObj.status !== 'pending') return;
+      const buyer = users.find(u => u.id === reqObj.userId);
+      if (buyer) {
+        buyer.jbBalance = (buyer.jbBalance || 0) + reqObj.jb;
+        saveUsers();
+      }
+      reqObj.status = 'approved';
+      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      updateJBDisplays();
+      renderPaymentRequests();
+      showToast(`Peman valide! +${reqObj.jb} JB ajoute sou bous ${reqObj.userName}.`);
+    }
+
+    function rejectPaymentRequest(reqId) {
+      const reqObj = paymentRequests.find(r => r.id === reqId);
+      if (!reqObj || reqObj.status !== 'pending') return;
+      reqObj.status = 'rejected';
+      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      renderPaymentRequests();
+      showToast('Demann peman rejte.');
+    }
+
+    function renderPaymentRequests() {
+      const me = getCurrentUser();
+      const box = document.getElementById('payment-requests-list');
+      const rewBox = document.getElementById('wallet-rewards-log');
+      const myPendingRw = pendingRewards.filter(r => r.userId === me.id && !r.claimed);
+      rewBox.innerText = myPendingRw.length ? `Rekonpans an pwogrè sou bous ou : ${myPendingRw.length} depoze pwograme.` : '';
+
+      if (!paymentRequests.length) {
+        box.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann rechaj ankò.</p>`;
+        return;
+      }
+
+      box.innerHTML = paymentRequests.map(r => {
+        const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
+        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant Admin');
+        const adminBtns = r.status === 'pending'
+          ? `<div class="row-flex" style="margin-top:6px;">
+               <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
+               <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
+             </div>` : '';
+        return `
+          <div class="comment-row" style="border-left:3px solid ${badgeColor};">
+            <div class="row-flex between" style="flex-wrap:wrap;">
+              <strong>${r.userName} • ${r.jb} JB (${r.htg} HTG)</strong>
+              <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+              Mwayen: ${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}
+            </div>
+            ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:95px; border-radius:6px; margin-top:6px; display:block;">` : ''}
+            ${adminBtns}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWallet() {
+      updateJBDisplays();
+      document.getElementById('jb-packs-grid').innerHTML = JB_PACKS.map(pk => `
+        <div class="pack-card">
+          <div style="font-size:0.7rem;color:#93c5fd;">${pk.label}</div>
+          <strong>${pk.jb} JB</strong>
+          <span>Pri: ${pk.htg} HTG</span>
+          <button class="btn btn-sm btn-gold" style="width:100%;" onclick="openPaymentBoxFor(${pk.htg}, ${pk.jb}, '${pk.label}')">Achte</button>
+        </div>
+      `).join('');
+      renderPaymentRequests();
+    }
+
+    // SHOT VIDEO, PÒS, CHAT, PWOFIL, MARKETPLACE, PAJ, GWOUP
     function publishShortVideo() {
       const me = getCurrentUser();
       const caption = document.getElementById('short-caption').value.trim();
       const file = document.getElementById('short-file-input').files[0];
       if (!file) return showToast('Chwazi yon fichye videyo!');
-
       const reader = new FileReader();
       reader.onload = e => {
         const now = Date.now();
         shortVideos.unshift({
-          id: 'short_' + now,
-          authorId: me.id,
-          authorName: me.fullName,
-          authorAvatar: me.avatar,
-          caption: caption || 'Shot Video',
-          videoData: e.target.result,
-          isLive: false,
-          expiresAt: null,
-          createdAt: new Date().toLocaleString()
+          id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
+          caption: caption || 'Shot Video', videoData: e.target.result, isLive: false, expiresAt: null, createdAt: new Date().toLocaleString()
         });
         localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
         document.getElementById('short-caption').value = '';
@@ -1493,7 +2198,6 @@
         box.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen Shot Video.</div>`;
         return;
       }
-
       box.innerHTML = shortVideos.map(s => {
         const av = s.authorAvatar ? `<img src="${s.authorAvatar}">` : s.authorName[0].toUpperCase();
         return `
@@ -1517,17 +2221,11 @@
       }).join('');
     }
 
-    // ==========================================
-    // NOTIFIKASYON & PÒS AKÈY
-    // ==========================================
     function pushNotification(targetUserId, postId, message) {
       const me = getCurrentUser();
       if (!targetUserId || !me || targetUserId === me.id) return;
       notifications.unshift({
-        id: 'notif_' + Date.now() + Math.random(),
-        targetUserId,
-        postId,
-        message,
+        id: 'notif_' + Date.now() + Math.random(), targetUserId, postId, message,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
@@ -1555,12 +2253,8 @@
       if (!me) return;
       const sel = document.getElementById('post-context');
       sel.innerHTML = `<option value="personal">Pwofil Mwen</option>`;
-      pages.filter(p => p.ownerId === me.id).forEach(p => {
-        sel.innerHTML += `<option value="page_${p.id}">Paj: ${p.name}</option>`;
-      });
-      groups.forEach(g => {
-        sel.innerHTML += `<option value="group_${g.id}">Gwoup: ${g.name}</option>`;
-      });
+      pages.filter(p => p.ownerId === me.id).forEach(p => { sel.innerHTML += `<option value="page_${p.id}">Paj: ${p.name}</option>`; });
+      groups.forEach(g => { sel.innerHTML += `<option value="group_${g.id}">Gwoup: ${g.name}</option>`; });
     }
 
     function publishPost() {
@@ -1570,45 +2264,20 @@
       const contextVal = document.getElementById('post-context').value;
       if (!text && !selectedMedia) return showToast('Ekri yon mesaj oswa mete foto/videyo!');
 
-      let authorId = me.id;
-      let authorName = me.fullName;
-      let authorAvatar = me.avatar;
-      let isPro = me.accountType === 'professional';
-      let contextLabel = '';
-
+      let authorId = me.id, authorName = me.fullName, authorAvatar = me.avatar, isPro = me.accountType === 'professional', contextLabel = '';
       if (contextVal.startsWith('page_')) {
-        const pid = contextVal.replace('page_', '');
-        const pObj = pages.find(p => p.id === pid);
-        if (pObj) {
-          authorId = 'page_' + pObj.id;
-          authorName = pObj.name;
-          isPro = true;
-          contextLabel = `Paj • ${pObj.category}`;
-        }
+        const pObj = pages.find(p => p.id === contextVal.replace('page_', ''));
+        if (pObj) { authorId = 'page_' + pObj.id; authorName = pObj.name; isPro = true; contextLabel = `Paj • ${pObj.category}`; }
       } else if (contextVal.startsWith('group_')) {
-        const gid = contextVal.replace('group_', '');
-        const gObj = groups.find(g => g.id === gid);
+        const gObj = groups.find(g => g.id === contextVal.replace('group_', ''));
         if (gObj) contextLabel = `Gwoup: ${gObj.name}`;
       }
 
       const newPost = {
-        id: 'post_' + Date.now(),
-        authorId,
-        authorName,
-        authorAvatar,
-        isPro,
-        contextLabel,
-        text,
-        waContact,
-        media: selectedMedia || '',
-        mediaType: selectedMediaType,
-        isLive: false,
-        expiresAt: null,
-        likes: [],
-        comments: [],
-        createdAt: new Date().toLocaleString()
+        id: 'post_' + Date.now(), authorId, authorName, authorAvatar, isPro, contextLabel,
+        text, waContact, media: selectedMedia || '', mediaType: selectedMediaType,
+        isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
       };
-
       posts.unshift(newPost);
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
 
@@ -1624,7 +2293,6 @@
       document.getElementById('media-preview-box').classList.add('hidden');
       selectedMedia = null;
       selectedMediaType = '';
-
       renderFeed();
       showToast('Pibliye!');
     }
@@ -1637,56 +2305,34 @@
       const isFriend = me.friends.includes(post.authorId);
       const isSubscribed = me.following.includes(post.authorId);
       const isNotifOn = me.notifyFrom.includes(post.authorId);
-
       const authorUser = users.find(u => u.id === post.authorId);
       const isOnline = authorUser ? !!authorUser.online : false;
 
       let relationBtn = '';
       if (!isMe) {
-        if (isFriend) {
-          relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Ami(e)</button>`;
-        } else if (post.isPro) {
-          relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${post.authorName}')">${isSubscribed ? 'Abòne ✓' : 'Abòne'}</button>`;
-        } else {
-          relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Demann zanmi</button>`;
-        }
+        if (isFriend) relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Ami(e)</button>`;
+        else if (post.isPro) relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${post.authorName}')">${isSubscribed ? 'Abòne ✓' : 'Abòne'}</button>`;
+        else relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Demann zanmi</button>`;
         relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" onclick="toggleAuthorNotif('${post.authorId}', '${post.authorName}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
       }
 
       const avatarHTML = post.authorAvatar ? `<img src="${post.authorAvatar}">` : post.authorName[0].toUpperCase();
-
-      // Foto ka telechaje; Videyo pa ka telechaje
       let mediaHTML = '';
       if (post.media) {
-        if (post.mediaType === 'video') {
-          mediaHTML = `
-            <div class="media-frame">
-              <video src="${post.media}" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" class="post-media"></video>
-            </div>
-          `;
-        } else {
-          mediaHTML = `
-            <div class="media-frame">
-              <img src="${post.media}" class="post-media">
-              <button type="button" class="dl-photo-btn" onclick="downloadPhoto('${post.media}', 'jb-${post.id}.jpg')">📥 Telechaje</button>
-            </div>
-          `;
-        }
+        mediaHTML = post.mediaType === 'video'
+          ? `<div class="media-frame"><video src="${post.media}" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" class="post-media"></video></div>`
+          : `<div class="media-frame"><img src="${post.media}" class="post-media"><button type="button" class="dl-photo-btn" onclick="downloadPhoto('${post.media}', 'jb-${post.id}.jpg')">📥 Telechaje</button></div>`;
       }
 
       const commentsHTML = post.comments.map(c => `<div class="comment-row"><strong style="color:var(--gold)">${c.user}:</strong> ${c.text}</div>`).join('');
       const openAuthorAttr = authorUser ? `onclick="openOtherProfile('${authorUser.id}')"` : '';
-
       const waUrl = formatWhatsAppURL(post.waContact, `Bonjou ${post.authorName}, mwen wè pòs ou a sou JB-SOCIAL.`);
+
       let contactStripHTML = '';
       if (!isMe) {
         contactStripHTML = `<div class="contact-strip">`;
-        if (authorUser) {
-          contactStripHTML += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${authorUser.id}')">💬 Ekri An Prive</button>`;
-        }
-        if (waUrl) {
-          contactStripHTML += `<a class="btn btn-sm btn-whatsapp" href="${waUrl}" target="_blank">📲 Kontak WhatsApp</a>`;
-        }
+        if (authorUser) contactStripHTML += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${authorUser.id}')">💬 Ekri An Prive</button>`;
+        if (waUrl) contactStripHTML += `<a class="btn btn-sm btn-whatsapp" href="${waUrl}" target="_blank">📲 Kontak WhatsApp</a>`;
         contactStripHTML += `</div>`;
       }
 
@@ -1709,16 +2355,10 @@
             </div>
             <div class="post-follow-tools">${relationBtn}</div>
           </div>
-
           <div style="white-space: pre-wrap; line-height: 1.45;">${post.text}</div>
           ${mediaHTML}
           ${contactStripHTML}
-
-          <div class="post-stats">
-            <span>❤️ ${post.likes.length}</span>
-            <span>💬 ${post.comments.length}</span>
-          </div>
-
+          <div class="post-stats"><span>❤️ ${post.likes.length}</span><span>💬 ${post.comments.length}</span></div>
           <div class="post-actions">
             <button class="p-act-btn ${isLiked ? 'active-like' : ''}" onclick="toggleLike('${post.id}')"><span>❤️</span>Like</button>
             <button class="p-act-btn" onclick="toggleComments('${post.id}')"><span>💬</span>Kòmante</button>
@@ -1726,7 +2366,6 @@
             <button class="p-act-btn" onclick="sharePost('${post.id}')"><span>🔄</span>Pataje</button>
             <button class="p-act-btn" onclick="copyPostLink('${post.id}')"><span>🔗</span>Kopye</button>
           </div>
-
           <div class="comments-box" id="cbox_${post.id}">
             ${commentsHTML}
             <div class="row-flex" style="margin-top:6px;">
@@ -1748,12 +2387,8 @@
       const me = getCurrentUser();
       const p = posts.find(x => x.id === postId);
       const i = p.likes.indexOf(me.id);
-      if (i === -1) {
-        p.likes.push(me.id);
-        pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`);
-      } else {
-        p.likes.splice(i, 1);
-      }
+      if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`); }
+      else p.likes.splice(i, 1);
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
       renderFeed();
     }
@@ -1786,8 +2421,7 @@
     }
 
     function copyPostLink(postId) {
-      const url = `${window.location.origin}${window.location.pathname}?post=${postId}`;
-      navigator.clipboard?.writeText(url);
+      navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?post=${postId}`);
       showToast('Lyen pòs la kopye!');
     }
 
@@ -1796,21 +2430,10 @@
       const orig = posts.find(x => x.id === postId);
       if (!orig) return;
       posts.unshift({
-        id: 'post_' + Date.now(),
-        authorId: me.id,
-        authorName: me.fullName,
-        authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional',
-        contextLabel: `Pataje • ${orig.authorName}`,
-        text: orig.text,
-        waContact: orig.waContact || '',
-        media: orig.media,
-        mediaType: orig.mediaType,
-        isLive: false,
-        expiresAt: null,
-        likes: [],
-        comments: [],
-        createdAt: new Date().toLocaleString()
+        id: 'post_' + Date.now(), authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
+        isPro: me.accountType === 'professional', contextLabel: `Pataje • ${orig.authorName}`,
+        text: orig.text, waContact: orig.waContact || '', media: orig.media, mediaType: orig.mediaType,
+        isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
       pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`);
@@ -1823,9 +2446,7 @@
       const i = me.friends.indexOf(targetId);
       if (i === -1) { me.friends.push(targetId); showToast(`Ami(e) : ${targetName}`); }
       else { me.friends.splice(i, 1); showToast(`Retire zanmi : ${targetName}`); }
-      saveUsers();
-      renderFeed();
-      renderPeopleList();
+      saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
     }
 
@@ -1834,9 +2455,7 @@
       const i = me.following.indexOf(targetId);
       if (i === -1) { me.following.push(targetId); showToast(`Abòne ak ${targetName}`); }
       else { me.following.splice(i, 1); showToast(`Dezabonman ${targetName}`); }
-      saveUsers();
-      renderFeed();
-      renderPeopleList();
+      saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
     }
 
@@ -1845,13 +2464,9 @@
       const i = me.notifyFrom.indexOf(authorId);
       if (i === -1) { me.notifyFrom.push(authorId); showToast(`🔔 Notifikasyon aktive (${authorName})`); }
       else { me.notifyFrom.splice(i, 1); showToast(`🔕 Notifikasyon koupe (${authorName})`); }
-      saveUsers();
-      renderFeed();
+      saveUsers(); renderFeed();
     }
 
-    // ==========================================
-    // JB CHAT
-    // ==========================================
     function populateChatPartners(preselectId = '') {
       const me = getCurrentUser();
       if (!me) return;
@@ -1877,12 +2492,8 @@
       const text = inp.value.trim();
       if (!partnerId) return showToast('Chwazi yon moun pou w ekri!');
       if (!text) return;
-
       privateMessages.push({
-        id: 'dm_' + Date.now(),
-        senderId: me.id,
-        receiverId: partnerId,
-        text,
+        id: 'dm_' + Date.now(), senderId: me.id, receiverId: partnerId, text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       localStorage.setItem('jbs_dm_messages', JSON.stringify(privateMessages));
@@ -1898,48 +2509,30 @@
         box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">Chwazi yon moun anlè a pou kòmanse yon dyalog prive.</div>`;
         return;
       }
-
       const conv = privateMessages.filter(m =>
-        (m.senderId === me.id && m.receiverId === partnerId) ||
-        (m.senderId === partnerId && m.receiverId === me.id)
+        (m.senderId === me.id && m.receiverId === partnerId) || (m.senderId === partnerId && m.receiverId === me.id)
       );
-
       if (!conv.length) {
         box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.8rem; margin:auto;">Poko gen mesaj ant nou. Voye premye mesaj la!</div>`;
         return;
       }
-
       box.innerHTML = conv.map(m => {
         const mine = m.senderId === me.id;
-        return `
-          <div class="msg-bubble ${mine ? 'msg-sent' : 'msg-received'}">
-            <div>${m.text}</div>
-            <div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${m.time}</div>
-          </div>
-        `;
+        return `<div class="msg-bubble ${mine ? 'msg-sent' : 'msg-received'}"><div>${m.text}</div><div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${m.time}</div></div>`;
       }).join('');
       box.scrollTop = box.scrollHeight;
     }
 
-    // ==========================================
-    // MOUN, PWOFIL LÒT MOUN, LOCK PWOFIL
-    // ==========================================
     function renderPeopleList() {
       const me = getCurrentUser();
       const list = document.getElementById('users-directory-list');
       const others = users.filter(u => u.id !== me.id);
-
-      if (!others.length) {
-        list.innerHTML = '';
-        return;
-      }
-
+      if (!others.length) { list.innerHTML = ''; return; }
       list.innerHTML = others.map(u => {
         const isFriend = me.friends.includes(u.id);
         const isSub = me.following.includes(u.id);
         const isPro = u.accountType === 'professional';
         const statusText = u.online ? '🟢 Anliy' : '⚫ Pa anliy';
-
         let btnHTML = '';
         if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${u.fullName}')">Ami(e)</button>`;
         else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${u.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
@@ -1971,7 +2564,6 @@
       const target = users.find(u => u.id === userId);
       if (!target) return;
       viewingUserId = userId;
-
       document.getElementById('other-prof-avatar').innerHTML = target.avatar ? `<img src="${target.avatar}">` : target.firstName[0].toUpperCase();
       document.getElementById('other-prof-dot').className = `status-dot ${target.online ? 'dot-online' : 'dot-offline'}`;
       document.getElementById('other-prof-name').innerText = target.fullName;
@@ -1981,25 +2573,20 @@
       const isFriend = me.friends.includes(target.id);
       const isSub = me.following.includes(target.id);
       const isPro = target.accountType === 'professional';
-
       let actHtml = `<button class="btn btn-sm btn-outline" onclick="startChatWith('${target.id}')">💬 Ekri An Prive</button>`;
       if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${target.fullName}')">Ami(e)</button>`;
       else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${target.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
       else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${target.fullName}')">Demann zanmi</button>`;
       document.getElementById('other-prof-actions').innerHTML = actHtml;
 
-      const privBox = document.getElementById('other-prof-privacy-box');
-      if (target.profileLocked) {
-        privBox.innerHTML = '🔒 Pwofil lock : Enfòmasyon pèsonèl yo kache.';
-      } else {
-        privBox.innerHTML = `🎂 Dat nesans: ${target.dob} • Sèks: ${target.gender}`;
-      }
+      document.getElementById('other-prof-privacy-box').innerHTML = target.profileLocked
+        ? '🔒 Pwofil lock : Enfòmasyon pèsonèl yo kache.'
+        : `🎂 Dat nesans: ${target.dob} • Sèks: ${target.gender}`;
 
       const targetPosts = posts.filter(p => p.authorId === target.id);
       document.getElementById('other-prof-posts').innerHTML = targetPosts.length
         ? targetPosts.map(buildPostHTML).join('')
         : '<div class="card" style="text-align:center;color:var(--text-muted);">Pa gen pòs.</div>';
-
       openView('other-profile');
     }
 
@@ -2010,10 +2597,8 @@
       document.getElementById('prof-type-badge').innerText = me.accountType === 'professional' ? 'Kont Pwofesyonèl' : 'Kont Pèsonèl';
       document.getElementById('prof-lock-badge').classList.toggle('hidden', !me.profileLocked);
       document.getElementById('btn-toggle-lock').innerText = me.profileLocked ? '🔓 Debloke Pwofil' : '🔒 Lock Pwofil';
-
       document.getElementById('prof-personal-info').innerText = `🎂 ${me.dob} • ${me.gender} • 👥 ${me.friends.length} Zanmi`;
       document.getElementById('prof-avatar-display').innerHTML = me.avatar ? `<img src="${me.avatar}">` : me.firstName[0].toUpperCase();
-
       const myPosts = posts.filter(p => p.authorId === me.id);
       document.getElementById('profile-posts-container').innerHTML = myPosts.length ? myPosts.map(buildPostHTML).join('') : '';
     }
@@ -2027,9 +2612,7 @@
         me.avatar = e.target.result;
         posts.forEach(p => { if (p.authorId === me.id) p.authorAvatar = me.avatar; });
         localStorage.setItem('jbs_posts', JSON.stringify(posts));
-        saveUsers();
-        renderProfile();
-        showToast('Foto pwofil ajou!');
+        saveUsers(); renderProfile(); showToast('Foto pwofil ajou!');
       };
       reader.readAsDataURL(file);
     }
@@ -2037,9 +2620,7 @@
     function toggleLockProfile() {
       const me = getCurrentUser();
       me.profileLocked = !me.profileLocked;
-      saveUsers();
-      renderProfile();
-      openView('settings');
+      saveUsers(); renderProfile(); openView('settings');
       showToast(me.profileLocked ? 'Pwofil lock! Enfòmasyon pèsonèl yo kache.' : 'Pwofil debloke!');
     }
 
@@ -2058,14 +2639,12 @@
       me.accountType = document.getElementById('edit-account-type').value;
       saveUsers();
       document.getElementById('edit-profile-box').classList.add('hidden');
-      renderProfile();
-      showToast('Anrejistre!');
+      renderProfile(); showToast('Anrejistre!');
     }
 
     function shareProfileLink() {
       const me = getCurrentUser();
-      const link = `${window.location.origin}${window.location.pathname}?user=${me.id}`;
-      navigator.clipboard?.writeText(link);
+      navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?user=${me.id}`);
       showToast('Lyen pwofil la kopye!');
     }
 
@@ -2087,9 +2666,6 @@
       showToast('Estati kont chanje!');
     }
 
-    // ==========================================
-    // GAMES, MARKETPLACE, PAJ, GWOUP, NOTIF, RECHÈCH
-    // ==========================================
     function renderGames() {
       document.getElementById('games-grid').innerHTML = jbGamesList.map(g => `
         <div class="game-card">
@@ -2112,25 +2688,14 @@
       if (!title || !price) return showToast('Mete non ak pri!');
 
       const finish = img => {
-        marketItems.unshift({
-          id: 'm_' + Date.now(),
-          sellerId: me.id,
-          seller: me.fullName,
-          title,
-          price,
-          desc,
-          whatsapp,
-          waGroup,
-          img
-        });
+        marketItems.unshift({ id: 'm_' + Date.now(), sellerId: me.id, seller: me.fullName, title, price, desc, whatsapp, waGroup, img });
         localStorage.setItem('jbs_market', JSON.stringify(marketItems));
         document.getElementById('mkt-title').value = '';
         document.getElementById('mkt-price').value = '';
         document.getElementById('mkt-desc').value = '';
         document.getElementById('mkt-whatsapp').value = '';
         document.getElementById('mkt-wa-group').value = '';
-        renderMarket();
-        showToast('Atik pibliye!');
+        renderMarket(); showToast('Atik pibliye!');
       };
 
       if (file) { const r = new FileReader(); r.onload = e => finish(e.target.result); r.readAsDataURL(file); }
@@ -2139,8 +2704,7 @@
 
     function renderMarket() {
       const me = getCurrentUser();
-      const g = document.getElementById('market-items-grid');
-      g.innerHTML = marketItems.map(m => {
+      document.getElementById('market-items-grid').innerHTML = marketItems.map(m => {
         const directWa = formatWhatsAppURL(m.whatsapp, `Bonjou ${m.seller}, mwen enterese ak pwodwi "${m.title}" (${m.price} HTG) sou JB-SOCIAL.`);
         let btns = '';
         if (directWa) btns += `<a class="btn btn-sm btn-whatsapp" href="${directWa}" target="_blank" style="width:100%; margin-top:4px;">📲 WhatsApp</a>`;
@@ -2170,9 +2734,7 @@
       localStorage.setItem('jbs_pages', JSON.stringify(pages));
       document.getElementById('page-name').value = '';
       document.getElementById('page-desc').value = '';
-      updatePostContextDropdown();
-      renderPages();
-      showToast('Paj kreye!');
+      updatePostContextDropdown(); renderPages(); showToast('Paj kreye!');
     }
 
     function renderPages() {
@@ -2194,9 +2756,7 @@
       localStorage.setItem('jbs_groups', JSON.stringify(groups));
       document.getElementById('group-name').value = '';
       document.getElementById('group-desc').value = '';
-      updatePostContextDropdown();
-      renderGroups();
-      showToast('Gwoup kreye!');
+      updatePostContextDropdown(); renderGroups(); showToast('Gwoup kreye!');
     }
 
     function renderGroups() {
@@ -2228,7 +2788,7 @@
       const mine = notifications.filter(n => n.targetUserId === me.id);
       document.getElementById('notifications-list').innerHTML = mine.length
         ? mine.map(n => `
-          <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="jumpToPost('${n.postId}')">
+          <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="${n.postId ? `jumpToPost('${n.postId}')` : ''}">
             <div>${n.message}</div>
             <small style="color:var(--text-muted);">${n.time}</small>
           </div>
@@ -2240,11 +2800,11 @@
       const me = getCurrentUser();
       notifications = notifications.filter(n => n.targetUserId !== me.id);
       localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
-      updateBadges();
-      renderNotifications();
+      updateBadges(); renderNotifications();
     }
 
     function jumpToPost(postId) {
+      if (!postId) return;
       openView('feed');
       setTimeout(() => {
         const el = document.getElementById(postId);
@@ -2264,12 +2824,8 @@
       users.filter(u => u.fullName.toLowerCase().includes(term)).forEach(u => {
         html += `<div class="comment-row row-flex between"><span>${u.fullName}</span><button class="btn btn-sm btn-gold" onclick="openOtherProfile('${u.id}')">Wè</button></div>`;
       });
-      pages.filter(p => p.name.toLowerCase().includes(term)).forEach(p => {
-        html += `<div class="comment-row">📄 ${p.name}</div>`;
-      });
-      groups.filter(g => g.name.toLowerCase().includes(term)).forEach(g => {
-        html += `<div class="comment-row">👥 ${g.name}</div>`;
-      });
+      pages.filter(p => p.name.toLowerCase().includes(term)).forEach(p => { html += `<div class="comment-row">📄 ${p.name}</div>`; });
+      groups.filter(g => g.name.toLowerCase().includes(term)).forEach(g => { html += `<div class="comment-row">👥 ${g.name}</div>`; });
       document.getElementById('search-results-list').innerHTML = html;
     }
 
