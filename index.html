@@ -166,17 +166,16 @@
     .comment-row { background: var(--bg-dark); padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 0.82rem; }
 
     /* ======================================================
-       SÈN LIVE NÒMAL (PA PLEN EKRAN FIKSE) + BA BLE/WOUJ SÈLMAN LÈ GEN PATISIPAN
+       SÈN LIVE AN PLEN EKRAN + BA BLE/WOUJ SÈLMAN LÈ GEN PATISIPAN
        ====================================================== */
-    .live-box-normal {
-      position: relative;
-      width: 100%;
-      min-height: 360px;
+    .live-box-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
       background: radial-gradient(circle at top, #172554, #050811);
-      border: 2px solid var(--gold);
-      border-radius: 12px;
+      z-index: 400;
       overflow: hidden;
-      margin-top: 10px;
       display: flex;
       flex-direction: column;
     }
@@ -187,16 +186,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
+      padding: 10px 12px;
       gap: 6px;
     }
 
     .live-pill {
       background: rgba(239, 68, 68, 0.88);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -205,9 +204,9 @@
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(251, 191, 36, 0.65);
       color: var(--gold);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -215,7 +214,7 @@
     .multi-battle-bar-wrap {
       position: relative;
       z-index: 20;
-      margin: 0 10px 6px;
+      margin: 0 12px 6px;
       padding: 5px 8px;
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.4);
@@ -249,9 +248,8 @@
     }
 
     .live-media-grid {
-      position: relative;
-      flex: 1;
-      min-height: 290px;
+      position: absolute;
+      inset: 0;
       display: grid;
       grid-template-columns: 1fr;
     }
@@ -262,8 +260,8 @@
 
     .live-cam-slot {
       position: relative;
-      min-height: 290px;
-      max-height: 430px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -274,18 +272,16 @@
     .live-cam-slot video {
       width: 100%;
       height: 100%;
-      min-height: 290px;
-      max-height: 430px;
       object-fit: cover;
     }
 
     /* Ekriti san fon (pa bare videyo a) */
     .transparent-feed-overlay {
       position: absolute;
-      left: 10px;
-      bottom: 58px;
+      left: 12px;
+      bottom: 66px;
       width: 72%;
-      max-height: 150px;
+      max-height: 165px;
       overflow: hidden;
       pointer-events: none;
       z-index: 18;
@@ -299,7 +295,7 @@
       background: none !important;
       border: none !important;
       padding: 0;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: #ffffff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
       animation: riseFrameless 4.5s ease-out forwards;
@@ -314,18 +310,18 @@
 
     .live-right-icons {
       position: absolute;
-      right: 8px;
-      bottom: 62px;
+      right: 10px;
+      bottom: 70px;
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       align-items: center;
     }
 
     .tk-circle-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -338,9 +334,12 @@
     }
 
     .live-bottom-bar {
-      position: relative;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 25;
-      padding: 8px 10px;
+      padding: 10px 12px;
       background: rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
@@ -352,8 +351,8 @@
       background: rgba(251, 191, 36, 0.22);
       border: 1px solid var(--gold);
       color: var(--gold);
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -366,11 +365,11 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 48px;
-      max-height: 270px;
+      bottom: 58px;
+      max-height: 300px;
       background: rgba(17, 24, 39, 0.96);
       border-top: 2px solid var(--gold);
-      padding: 10px;
+      padding: 12px;
       z-index: 40;
       overflow-y: auto;
     }
@@ -388,8 +387,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 18%;
-      height: 130px;
+      bottom: 20%;
+      height: 135px;
       background: linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, rgba(3, 105, 161, 0.58) 55%, rgba(8, 47, 73, 0.88) 100%);
       overflow: hidden;
       animation: oceanSceneFade 3.4s ease-in-out forwards;
@@ -397,9 +396,9 @@
 
     .ocean-ship-runner {
       position: absolute;
-      bottom: 30px;
+      bottom: 32px;
       left: -18%;
-      font-size: 3.2rem;
+      font-size: 3.4rem;
       animation: sailAcrossOcean 3.4s linear forwards;
       filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7));
     }
@@ -431,7 +430,7 @@
 
     .royal-gift-anim {
       position: absolute;
-      top: 20%;
+      top: 22%;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -449,7 +448,7 @@
 
     .power-gift-anim {
       position: absolute;
-      top: 32%;
+      top: 34%;
       left: 50%;
       transform: translate(-50%, -50%);
       text-align: center;
@@ -485,7 +484,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
       gap: 7px;
-      max-height: 195px;
+      max-height: 205px;
       overflow-y: auto;
       margin-top: 6px;
     }
@@ -714,7 +713,6 @@
           </div>
         </div>
 
-        <!-- Kote pou moun al gade Live si gen moun k ap live sou sit la -->
         <div class="card" id="active-lives-directory">
           <div class="row-flex between" style="margin-bottom: 6px;">
             <h4 style="color: var(--gold);">🔴 Moun K ap Live Kounye a</h4>
@@ -807,171 +805,169 @@
         </div>
       </div>
 
-      <!-- PAJ LIVE NÒMAL (PA PLEN EKRAN FIKSE) -->
+      <!-- PAJ LIVE AN PLEN EKRAN -->
       <div id="view-camera" class="hidden">
-        <div class="card" style="padding: 10px;">
-          <div class="live-box-normal" id="live-box-normal">
+        <div class="live-box-fullscreen" id="live-box-fullscreen">
 
-            <!-- Top strip: LIVE + Ti logo filter sou ekran moun k ap live la -->
-            <div class="live-top-strip">
-              <div class="row-flex" style="gap:6px;">
-                <span class="live-pill">LIVE</span>
-                <span class="live-filter-logo" id="live-filter-badge">✨ Nòmal</span>
-              </div>
-              <div class="row-flex" style="gap:6px;">
-                <button class="tk-circle-btn" style="width:32px;height:32px;font-size:0.85rem;" title="Kontwòl & Battle" onclick="toggleLiveDrawer('controls')">⚙️</button>
-                <button class="tk-circle-btn" style="width:32px;height:32px;font-size:0.85rem;" title="Fèmen Live" onclick="exitLiveScreen()">✕</button>
-              </div>
+          <!-- Top strip: LIVE + Ti logo filter sou ekran moun k ap live la -->
+          <div class="live-top-strip">
+            <div class="row-flex" style="gap:6px;">
+              <span class="live-pill">LIVE</span>
+              <span class="live-filter-logo" id="live-filter-badge">✨ Nòmal</span>
             </div>
-
-            <!-- Ba ble & wouj: afiche SÈLMAN lè gen lòt patisipan sou ekran an -->
-            <div class="multi-battle-bar-wrap hidden" id="multi-battle-bar-wrap">
-              <div class="row-flex between" style="font-size:0.72rem;">
-                <span style="color:#93c5fd;">🔵 A: <b id="battle-pts-a">0</b></span>
-                <span id="battle-timer-label" style="color:#fff; font-weight:700;">04:00</span>
-                <span style="color:#fca5a5;">🔴 B: <b id="battle-pts-b">0</b></span>
-              </div>
-              <div class="battle-bar">
-                <div class="battle-side-a" id="battle-bar-a" style="width:50%;"></div>
-                <div class="battle-side-b" id="battle-bar-b" style="width:50%;"></div>
-              </div>
-              <div id="battle-bonus-alert" class="bonus-float-text hidden">⚡ BONIS x2 (10s) ⚡</div>
+            <div class="row-flex" style="gap:6px;">
+              <button class="tk-circle-btn" style="width:34px;height:34px;font-size:0.9rem;" title="Kontwòl & Battle" onclick="toggleLiveDrawer('controls')">⚙️</button>
+              <button class="tk-circle-btn" style="width:34px;height:34px;font-size:0.9rem;" title="Fèmen Live" onclick="exitLiveScreen()">✕</button>
             </div>
-
-            <!-- Sèn videyo / voicechat / patisipan -->
-            <div class="live-media-grid" id="live-media-grid">
-              <div class="live-cam-slot" id="primary-live-slot">
-                <video id="cam-live-video" autoplay muted playsinline></video>
-                <div id="voice-only-placeholder" class="hidden" style="text-align:center; padding:20px;">
-                  <div style="font-size:3rem;">🎙️</div>
-                  <div style="color:var(--gold); font-weight:800; margin-top:6px;">LIVE VOICECHAT</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) -->
-            <div class="gift-anim-stage" id="gift-anim-stage"></div>
-
-            <!-- Ekriti san fon kap monte (like, pataje, kòmantè) -->
-            <div class="transparent-feed-overlay" id="transparent-feed-overlay"></div>
-
-            <!-- Ikòn sou kote dwat (afiche sèlman lè w klike) -->
-            <div class="live-right-icons">
-              <button class="tk-circle-btn" title="Like" onclick="sendLiveLike()">❤️</button>
-              <button class="tk-circle-btn" title="Pataje" onclick="sendLiveShare()">🔄</button>
-              <button class="tk-circle-btn" title="Kòmantè" onclick="toggleLiveDrawer('comments')">💬</button>
-              <button class="tk-circle-btn" title="Emoji" onclick="toggleLiveDrawer('emojis')">😊</button>
-            </div>
-
-            <!-- Ba anba -->
-            <div class="live-bottom-bar">
-              <div class="row-flex" style="gap:6px;">
-                <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷</button>
-                <button class="btn btn-sm btn-whatsapp" id="btn-rec-start" onclick="startRecording()">⏺️</button>
-                <button class="btn btn-sm btn-danger hidden" id="btn-rec-stop" onclick="stopRecording()">⏹️</button>
-              </div>
-              <button class="tiny-gift-box-btn" title="Bwat Kado" onclick="toggleLiveDrawer('gifts')">🎁</button>
-            </div>
-
-            <!-- TIRO 1: 50 KADO -->
-            <div class="live-drawer-sheet hidden" id="drawer-gifts">
-              <div class="row-flex between" style="margin-bottom:6px;">
-                <strong style="color:var(--gold); font-size:0.84rem;">🎁 Kado (50) • <span id="cam-jb-bal">0 JB</span></strong>
-                <div class="row-flex">
-                  <select id="gift-target-side" style="width:auto; margin:0; padding:3px 6px; font-size:0.74rem;">
-                    <option value="A">Ekip A</option>
-                    <option value="B">Ekip B</option>
-                  </select>
-                  <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers(); openView('wallet');">➕ Bous</button>
-                  <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
-                </div>
-              </div>
-              <div class="gifts-50-grid" id="gifts-50-container"></div>
-            </div>
-
-            <!-- TIRO 2: KÒMANTÈ -->
-            <div class="live-drawer-sheet hidden" id="drawer-comments">
-              <div class="row-flex between" style="margin-bottom:6px;">
-                <strong style="color:var(--gold); font-size:0.84rem;">💬 Kòmantè Live</strong>
-                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
-              </div>
-              <div class="row-flex">
-                <input type="text" id="live-comment-input" placeholder="Ekri kòmantè..." style="margin:0; padding:8px;" onkeydown="if(event.key==='Enter') sendLiveComment()">
-                <button class="btn btn-sm btn-gold" onclick="sendLiveComment()">Voye</button>
-              </div>
-            </div>
-
-            <!-- TIRO 3: EMOJI -->
-            <div class="live-drawer-sheet hidden" id="drawer-emojis">
-              <div class="row-flex between" style="margin-bottom:8px;">
-                <strong style="color:var(--gold); font-size:0.84rem;">😊 Emoji</strong>
-                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
-              </div>
-              <div class="row-flex" style="justify-content:space-around; font-size:1.4rem;">
-                <button class="btn btn-outline" onclick="sendLiveEmoji('🔥')">🔥</button>
-                <button class="btn btn-outline" onclick="sendLiveEmoji('❤️')">❤️</button>
-                <button class="btn btn-outline" onclick="sendLiveEmoji('👏')">👏</button>
-                <button class="btn btn-outline" onclick="sendLiveEmoji('😂')">😂</button>
-                <button class="btn btn-outline" onclick="sendLiveEmoji('🎉')">🎉</button>
-              </div>
-            </div>
-
-            <!-- TIRO 4: KONTWÒL KAMERA, BATTLE 4 MINIT, FILTRE & PIBLIKASYON -->
-            <div class="live-drawer-sheet hidden" id="drawer-controls">
-              <div class="row-flex between" style="margin-bottom:8px;">
-                <strong style="color:var(--gold); font-size:0.86rem;">⚙️ Kontwòl Live & Battle</strong>
-                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
-              </div>
-
-              <div class="grid-2">
-                <div>
-                  <label style="font-size:0.74rem; color:var(--gold);">Mòd :</label>
-                  <select id="cam-mode-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="onCamModeChange()">
-                    <option value="video">🎬 Videyo / Shot</option>
-                    <option value="live_video">🔴 Live Video (7j)</option>
-                    <option value="live_voice">🎙️ Live VoiceChat (7j)</option>
-                    <option value="live_game">🎮 Live Games (7j)</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:0.74rem; color:var(--gold);">Filtre :</label>
-                  <select id="cam-filter-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="applyLiveFilter()">
-                    <option value="none">✨ Nòmal</option>
-                    <option value="brightness(1.25) contrast(1.05)">☀️ Klere</option>
-                    <option value="contrast(1.45) saturate(1.2)">⚡ Kontras Fò</option>
-                    <option value="grayscale(100%)">🖤 Nwa & Blan</option>
-                    <option value="sepia(85%)">🤎 Sepya</option>
-                    <option value="saturate(1.8) contrast(1.15)">🌈 Vivid</option>
-                    <option value="hue-rotate(180deg) saturate(1.3)">❄️ Fre</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="row-flex" style="margin-top:6px; flex-wrap:wrap;">
-                <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷 Kamera/Mikwo</button>
-                <button class="btn btn-sm btn-outline" onclick="addCoHostSlot()">➕ Ajoute Patisipan</button>
-                <button class="btn btn-sm btn-outline" onclick="shareScreenForLiveGame()">🖥️ Ekran</button>
-                <button class="btn btn-sm btn-outline" onclick="stopCameraStream()">Koupe</button>
-              </div>
-
-              <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-                <div class="row-flex between" style="flex-wrap:wrap; gap:6px;">
-                  <span style="font-size:0.78rem; color:var(--gold); font-weight:700;">⚔️ Battle 4:00</span>
-                  <div class="row-flex">
-                    <button class="btn btn-sm btn-gold" onclick="startBattle4Min()">▶️ Kòmanse</button>
-                    <button class="btn btn-sm btn-outline" onclick="restartBattle4Min()">🔄 Rekonmanse</button>
-                  </div>
-                </div>
-              </div>
-
-              <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-                <input type="text" id="cam-title-input" placeholder="Tit videyo oswa Live la..." style="margin:4px 0; padding:7px; font-size:0.82rem;">
-                <video id="cam-recorded-playback" class="post-media hidden" style="max-height:140px;" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;"></video>
-                <button class="btn btn-primary" style="margin-top:6px;" onclick="publishRecordedMedia()">Pibliye Anrejistreman an</button>
-              </div>
-            </div>
-
           </div>
+
+          <!-- Ba ble & wouj: afiche SÈLMAN lè gen lòt patisipan sou ekran an -->
+          <div class="multi-battle-bar-wrap hidden" id="multi-battle-bar-wrap">
+            <div class="row-flex between" style="font-size:0.72rem;">
+              <span style="color:#93c5fd;">🔵 A: <b id="battle-pts-a">0</b></span>
+              <span id="battle-timer-label" style="color:#fff; font-weight:700;">04:00</span>
+              <span style="color:#fca5a5;">🔴 B: <b id="battle-pts-b">0</b></span>
+            </div>
+            <div class="battle-bar">
+              <div class="battle-side-a" id="battle-bar-a" style="width:50%;"></div>
+              <div class="battle-side-b" id="battle-bar-b" style="width:50%;"></div>
+            </div>
+            <div id="battle-bonus-alert" class="bonus-float-text hidden">⚡ BONIS x2 (10s) ⚡</div>
+          </div>
+
+          <!-- Sèn videyo / voicechat / patisipan -->
+          <div class="live-media-grid" id="live-media-grid">
+            <div class="live-cam-slot" id="primary-live-slot">
+              <video id="cam-live-video" autoplay muted playsinline></video>
+              <div id="voice-only-placeholder" class="hidden" style="text-align:center; padding:20px;">
+                <div style="font-size:3.2rem;">🎙️</div>
+                <div style="color:var(--gold); font-weight:800; margin-top:6px;">LIVE VOICECHAT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) -->
+          <div class="gift-anim-stage" id="gift-anim-stage"></div>
+
+          <!-- Ekriti san fon kap monte (like, pataje, kòmantè) -->
+          <div class="transparent-feed-overlay" id="transparent-feed-overlay"></div>
+
+          <!-- Ikòn sou kote dwat -->
+          <div class="live-right-icons">
+            <button class="tk-circle-btn" title="Like" onclick="sendLiveLike()">❤️</button>
+            <button class="tk-circle-btn" title="Pataje" onclick="sendLiveShare()">🔄</button>
+            <button class="tk-circle-btn" title="Kòmantè" onclick="toggleLiveDrawer('comments')">💬</button>
+            <button class="tk-circle-btn" title="Emoji" onclick="toggleLiveDrawer('emojis')">😊</button>
+          </div>
+
+          <!-- Ba anba -->
+          <div class="live-bottom-bar">
+            <div class="row-flex" style="gap:6px;">
+              <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷</button>
+              <button class="btn btn-sm btn-whatsapp" id="btn-rec-start" onclick="startRecording()">⏺️</button>
+              <button class="btn btn-sm btn-danger hidden" id="btn-rec-stop" onclick="stopRecording()">⏹️</button>
+            </div>
+            <button class="tiny-gift-box-btn" title="Bwat Kado" onclick="toggleLiveDrawer('gifts')">🎁</button>
+          </div>
+
+          <!-- TIRO 1: 50 KADO -->
+          <div class="live-drawer-sheet hidden" id="drawer-gifts">
+            <div class="row-flex between" style="margin-bottom:6px;">
+              <strong style="color:var(--gold); font-size:0.84rem;">🎁 Kado (50) • <span id="cam-jb-bal">0 JB</span></strong>
+              <div class="row-flex">
+                <select id="gift-target-side" style="width:auto; margin:0; padding:3px 6px; font-size:0.74rem;">
+                  <option value="A">Ekip A</option>
+                  <option value="B">Ekip B</option>
+                </select>
+                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers(); openView('wallet');">➕ Bous</button>
+                <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+              </div>
+            </div>
+            <div class="gifts-50-grid" id="gifts-50-container"></div>
+          </div>
+
+          <!-- TIRO 2: KÒMANTÈ -->
+          <div class="live-drawer-sheet hidden" id="drawer-comments">
+            <div class="row-flex between" style="margin-bottom:6px;">
+              <strong style="color:var(--gold); font-size:0.84rem;">💬 Kòmantè Live</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+            <div class="row-flex">
+              <input type="text" id="live-comment-input" placeholder="Ekri kòmantè..." style="margin:0; padding:8px;" onkeydown="if(event.key==='Enter') sendLiveComment()">
+              <button class="btn btn-sm btn-gold" onclick="sendLiveComment()">Voye</button>
+            </div>
+          </div>
+
+          <!-- TIRO 3: EMOJI -->
+          <div class="live-drawer-sheet hidden" id="drawer-emojis">
+            <div class="row-flex between" style="margin-bottom:8px;">
+              <strong style="color:var(--gold); font-size:0.84rem;">😊 Emoji</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+            <div class="row-flex" style="justify-content:space-around; font-size:1.4rem;">
+              <button class="btn btn-outline" onclick="sendLiveEmoji('🔥')">🔥</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('❤️')">❤️</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('👏')">👏</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('😂')">😂</button>
+              <button class="btn btn-outline" onclick="sendLiveEmoji('🎉')">🎉</button>
+            </div>
+          </div>
+
+          <!-- TIRO 4: KONTWÒL KAMERA, BATTLE 4 MINIT, FILTRE & PIBLIKASYON -->
+          <div class="live-drawer-sheet hidden" id="drawer-controls">
+            <div class="row-flex between" style="margin-bottom:8px;">
+              <strong style="color:var(--gold); font-size:0.86rem;">⚙️ Kontwòl Live & Battle</strong>
+              <button class="btn btn-sm btn-outline" onclick="closeLiveDrawers()">✕</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label style="font-size:0.74rem; color:var(--gold);">Mòd :</label>
+                <select id="cam-mode-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="onCamModeChange()">
+                  <option value="video">🎬 Videyo / Shot</option>
+                  <option value="live_video">🔴 Live Video (7j)</option>
+                  <option value="live_voice">🎙️ Live VoiceChat (7j)</option>
+                  <option value="live_game">🎮 Live Games (7j)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.74rem; color:var(--gold);">Filtre :</label>
+                <select id="cam-filter-select" style="margin:2px 0; padding:6px; font-size:0.8rem;" onchange="applyLiveFilter()">
+                  <option value="none">✨ Nòmal</option>
+                  <option value="brightness(1.25) contrast(1.05)">☀️ Klere</option>
+                  <option value="contrast(1.45) saturate(1.2)">⚡ Kontras Fò</option>
+                  <option value="grayscale(100%)">🖤 Nwa & Blan</option>
+                  <option value="sepia(85%)">🤎 Sepya</option>
+                  <option value="saturate(1.8) contrast(1.15)">🌈 Vivid</option>
+                  <option value="hue-rotate(180deg) saturate(1.3)">❄️ Fre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-flex" style="margin-top:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷 Kamera/Mikwo</button>
+              <button class="btn btn-sm btn-outline" onclick="addCoHostSlot()">➕ Ajoute Patisipan</button>
+              <button class="btn btn-sm btn-outline" onclick="shareScreenForLiveGame()">🖥️ Ekran</button>
+              <button class="btn btn-sm btn-outline" onclick="stopCameraStream()">Koupe</button>
+            </div>
+
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <div class="row-flex between" style="flex-wrap:wrap; gap:6px;">
+                <span style="font-size:0.78rem; color:var(--gold); font-weight:700;">⚔️ Battle 4:00</span>
+                <div class="row-flex">
+                  <button class="btn btn-sm btn-gold" onclick="startBattle4Min()">▶️ Kòmanse</button>
+                  <button class="btn btn-sm btn-outline" onclick="restartBattle4Min()">🔄 Rekonmanse</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <input type="text" id="cam-title-input" placeholder="Tit videyo oswa Live la..." style="margin:4px 0; padding:7px; font-size:0.82rem;">
+              <video id="cam-recorded-playback" class="post-media hidden" style="max-height:140px;" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;"></video>
+              <button class="btn btn-primary" style="margin-top:6px;" onclick="publishRecordedMedia()">Pibliye Anrejistreman an</button>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1234,7 +1230,6 @@
   </div>
 
   <script>
-    // SÈL IMEL SA A SE ADMIN SIT LA
     const ADMIN_EMAIL = 'bendjyjerome3@gmail.com';
 
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -1390,6 +1385,7 @@
               id: 'rw_' + Date.now() + Math.random(),
               targetUserId: targetUser.id,
               postId: '',
+              read: false,
               message: `💵 Bous JB ou resevwa +${rw.amountJB} JB sou balanse w.`,
               time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             });
@@ -1400,6 +1396,7 @@
         saveUsers();
         localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
         localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+        updateBadges();
       }
     }
 
@@ -1595,7 +1592,6 @@
       cleanupExpiredLiveVideos();
       processMaturedRewards();
 
-      // Sekirite: sèl Admin ki ka ouvri Paj Admin
       if (viewName === 'admin' && !isCurrentUserAdmin()) {
         return showToast('Aksè rezève sèlman pou Admin!');
       }
@@ -1635,7 +1631,10 @@
       if (viewName === 'profile') renderProfile();
       if (viewName === 'friends') renderPeopleList();
       if (viewName === 'favorites') renderFavorites();
-      if (viewName === 'notifications') renderNotifications();
+      if (viewName === 'notifications') {
+        markNotificationsRead();
+        renderNotifications();
+      }
       if (viewName === 'chat') {
         populateChatPartners();
         renderChatMessages();
@@ -1874,7 +1873,6 @@
       triggerSpecialGiftAnimation(me.fullName, giftObj, multLabel);
     }
 
-    // Ba pèfòmans ble/wouj la parèt SÈLMAN lè gen lòt patisipan sou ekran an
     function updateMultiBattleBarVisibility() {
       const grid = document.getElementById('live-media-grid');
       const barWrap = document.getElementById('multi-battle-bar-wrap');
@@ -2129,7 +2127,7 @@
       openView(isLive ? 'feed' : 'shorts');
     }
 
-    // BOUS JB: SÈL ADMIN NAN KI KA VALIDE PEMAN
+    // BOUS JB
     function updateJBDisplays() {
       const me = getCurrentUser();
       if (!me) return;
@@ -2293,7 +2291,6 @@
       renderPaymentRequests();
     }
 
-    // PAJ ADMIN (SÈL ADMIN NAN KI WÈ L)
     function renderAdminDashboard() {
       if (!isCurrentUserAdmin()) return;
 
@@ -2307,34 +2304,31 @@
       `;
 
       const listBox = document.getElementById('admin-full-activity-list');
-      let html = '';
-
-      if (paymentRequests.length) {
-        html += paymentRequests.map(r => {
-          const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
-          const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant');
-          const btns = r.status === 'pending'
-            ? `<div class="row-flex" style="margin-top:6px;">
-                 <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
-                 <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
-               </div>` : '';
-          return `
-            <div class="comment-row" style="border-left:3px solid ${badgeColor};">
-              <div class="row-flex between">
-                <strong>💳 ${r.userName} — ${r.jb} JB (${r.htg} HTG)</strong>
-                <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
-              </div>
-              <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
-              ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:90px; border-radius:6px; margin-top:5px;">` : ''}
-              ${btns}
-            </div>
-          `;
-        }).join('');
-      } else {
-        html += `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann peman pou kounye a.</p>`;
+      if (!paymentRequests.length) {
+        listBox.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann peman pou kounye a.</p>`;
+        return;
       }
 
-      listBox.innerHTML = html;
+      listBox.innerHTML = paymentRequests.map(r => {
+        const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
+        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant');
+        const btns = r.status === 'pending'
+          ? `<div class="row-flex" style="margin-top:6px;">
+               <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
+               <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
+             </div>` : '';
+        return `
+          <div class="comment-row" style="border-left:3px solid ${badgeColor};">
+            <div class="row-flex between">
+              <strong>💳 ${r.userName} — ${r.jb} JB (${r.htg} HTG)</strong>
+              <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
+            </div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
+            ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:90px; border-radius:6px; margin-top:5px;">` : ''}
+            ${btns}
+          </div>
+        `;
+      }).join('');
     }
 
     // SHOT VIDEO, PÒS, CHAT, PWOFIL, MARKETPLACE, PAJ, GWOUP
@@ -2393,7 +2387,11 @@
       const me = getCurrentUser();
       if (!targetUserId || !me || targetUserId === me.id) return;
       notifications.unshift({
-        id: 'notif_' + Date.now() + Math.random(), targetUserId, postId, message,
+        id: 'notif_' + Date.now() + Math.random(),
+        targetUserId,
+        postId,
+        message,
+        read: false,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
@@ -2943,13 +2941,33 @@
       document.getElementById('favorites-posts-container').innerHTML = favs.map(buildPostHTML).join('');
     }
 
+    // CHIF NOTIFIKASYON: KONTÈ SÈLMAN SA KI POKO LI (!n.read)
     function updateBadges() {
       const me = getCurrentUser();
       if (!me) return;
-      const mineNotifs = notifications.filter(n => n.targetUserId === me.id);
+      const unreadCount = notifications.filter(n => n.targetUserId === me.id && !n.read).length;
       const nb = document.getElementById('notif-badge');
-      if (mineNotifs.length) { nb.innerText = mineNotifs.length; nb.classList.remove('hidden'); }
-      else nb.classList.add('hidden');
+      if (unreadCount > 0) {
+        nb.innerText = unreadCount;
+        nb.classList.remove('hidden');
+      } else {
+        nb.innerText = '0';
+        nb.classList.add('hidden');
+      }
+    }
+
+    function markNotificationsRead() {
+      const me = getCurrentUser();
+      if (!me) return;
+      let changed = false;
+      notifications.forEach(n => {
+        if (n.targetUserId === me.id && !n.read) {
+          n.read = true;
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+      updateBadges();
     }
 
     function renderNotifications() {
