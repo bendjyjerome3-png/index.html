@@ -137,7 +137,6 @@
     .btn-outline { background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
 
-    /* BANNERS */
     .banners-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .banner-card {
       min-width: 245px; background: linear-gradient(135deg, #1e3a8a, #0f172a);
@@ -151,7 +150,6 @@
     .banner-card h4 { font-size: 0.96rem; margin-bottom: 4px; }
     .banner-card p { font-size: 0.78rem; color: #d1d5db; margin-bottom: 8px; }
 
-    /* AVATAR & POSTS */
     .avatar-wrap { position: relative; width: 42px; height: 42px; flex-shrink: 0; }
     .avatar {
       width: 100%; height: 100%; border-radius: 50%; background: var(--navy);
@@ -755,7 +753,6 @@
           </div>
         </div>
 
-        <!-- MOUN KI SOU SIT LA & MOUN K AP LIVE -->
         <div class="card" id="active-lives-directory">
           <div class="row-flex between" style="margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
             <h4 style="color: var(--gold);">🔴 Moun K ap Live & Moun Ki Sou Sit La</h4>
@@ -842,8 +839,8 @@
           <div class="packs-grid" id="jb-packs-grid"></div>
         </div>
 
-        <div class="card">
-          <h4 style="color: var(--gold); margin-bottom: 8px;">🛡️ Validasyon Peman (Admin) & Istorik Rechaj</h4>
+        <div class="card" id="wallet-admin-validation-card">
+          <h4 style="color: var(--gold); margin-bottom: 8px;">🛡️ Validasyon Peman (Admin Sèlman)</h4>
           <div id="payment-requests-list"></div>
         </div>
       </div>
@@ -1382,9 +1379,7 @@
 
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('jb_social_sync') : null;
     if (syncChannel) {
-      syncChannel.onmessage = () => {
-        reloadFromStorage();
-      };
+      syncChannel.onmessage = () => reloadFromStorage();
     }
     window.addEventListener('storage', () => reloadFromStorage());
 
@@ -1393,8 +1388,10 @@
       posts = JSON.parse(localStorage.getItem('jbs_posts')) || [];
       shortVideos = JSON.parse(localStorage.getItem('jbs_shorts')) || [];
       paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
+      notifications = JSON.parse(localStorage.getItem('jbs_notifs')) || [];
       activeLives = JSON.parse(localStorage.getItem('jbs_active_lives')) || [];
       if (getCurrentUser()) {
+        updateBadges();
         renderActiveLivesDirectory();
         renderFeed();
         renderPaymentRequests();
@@ -1490,6 +1487,7 @@
             notifications.unshift({
               id: 'rw_' + Date.now() + Math.random(),
               targetUserId: targetUser.id,
+              targetView: 'wallet',
               postId: '',
               read: false,
               message: `💵 Bous JB ou resevwa +${rw.amountJB} JB sou balanse w.`,
@@ -1713,8 +1711,10 @@
           if (Array.isArray(data.posts)) { posts = data.posts; localStorage.setItem('jbs_posts', JSON.stringify(posts)); }
           if (Array.isArray(data.shortVideos)) { shortVideos = data.shortVideos; localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos)); }
           if (Array.isArray(data.paymentRequests)) { paymentRequests = data.paymentRequests; localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests)); }
+          if (Array.isArray(data.notifications)) { notifications = data.notifications; localStorage.setItem('jbs_notifs', JSON.stringify(notifications)); }
           if (Array.isArray(data.activeLives)) { activeLives = data.activeLives; localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives)); }
           broadcastSync();
+          updateBadges();
           renderAdminDashboard();
           renderActiveLivesDirectory();
           showToast('Done enpòte avèk siksè!');
@@ -1729,6 +1729,7 @@
       const isAdm = isCurrentUserAdmin();
       document.getElementById('btn-open-admin-panel')?.classList.toggle('hidden', !isAdm);
       document.getElementById('menu-admin-tile')?.classList.toggle('hidden', !isAdm);
+      document.getElementById('wallet-admin-validation-card')?.classList.toggle('hidden', !isAdm);
     }
 
     function bootApp() {
@@ -1845,7 +1846,6 @@
       openView('feed');
     }
 
-    // MOUN KI SOU SIT LA & MOUN K AP LIVE
     function enterLiveRoom(hostName, modeLabel = 'Live') {
       document.getElementById('watching-host-badge').innerText = `🔴 ${hostName}`;
       document.getElementById('room-host-title').innerText = `${hostName} — ${modeLabel}`;
@@ -1928,7 +1928,6 @@
       box.innerHTML = html;
     }
 
-    // RECHÈCH
     function findMatchingUsers(query) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
@@ -2025,7 +2024,6 @@
       openView('feed');
     }
 
-    // PAJ ADMIN
     function renderAdminDashboard() {
       if (!isCurrentUserAdmin()) return;
 
@@ -2050,7 +2048,7 @@
 
       listBox.innerHTML = paymentRequests.map(r => {
         const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
-        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant');
+        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant Admin');
         const btns = r.status === 'pending'
           ? `<div class="row-flex" style="margin-top:6px;">
                <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
@@ -2059,7 +2057,7 @@
         return `
           <div class="comment-row" style="border-left:3px solid ${badgeColor};">
             <div class="row-flex between">
-              <strong>💳 ${r.userName} — ${r.jb} JB (${r.htg} HTG)</strong>
+              <strong>💳 ${r.userName} (${r.userEmail || ''}) — ${r.jb} JB (${r.htg} HTG)</strong>
               <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
             </div>
             <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
@@ -2724,7 +2722,7 @@
       openView(isLive ? 'feed' : 'shorts');
     }
 
-    // BOUS JB
+    // BOUS JB + VOYE DEMANN PEMAN BAY ADMIN SÈLMAN
     function updateJBDisplays() {
       const me = getCurrentUser();
       if (!me) return;
@@ -2756,7 +2754,7 @@
       document.getElementById('pay-proof-file').value = '';
       document.getElementById('pay-proof-preview').innerHTML = '';
       document.getElementById('pay-summary-line').innerText =
-        `Acha : ${jbAmount} JB pou ${htgAmount} HTG (${packLabel}) — Ap valide apre verifikasyon Admin.`;
+        `Acha : ${jbAmount} JB pou ${htgAmount} HTG (${packLabel}) — Ap voye bay Admin pou validasyon.`;
       document.getElementById('payment-submission-box').classList.remove('hidden');
       document.getElementById('payment-submission-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -2793,28 +2791,64 @@
       if (!txId) return showToast('Antre ID tranzaksyon an!');
       if (!payProofBase64) return showToast('Voye foto prèv peman an!');
 
+      const reqId = 'pay_' + Date.now();
       paymentRequests.unshift({
-        id: 'pay_' + Date.now(), userId: me.id, userName: me.fullName,
-        method, htg: pendingPurchaseDraft.htg, jb: pendingPurchaseDraft.jb,
-        txId, proofImg: payProofBase64, status: 'pending', createdAt: new Date().toLocaleString()
+        id: reqId,
+        userId: me.id,
+        userName: me.fullName,
+        userEmail: me.email,
+        targetAdminEmail: ADMIN_EMAIL,
+        method,
+        htg: pendingPurchaseDraft.htg,
+        jb: pendingPurchaseDraft.jb,
+        txId,
+        proofImg: payProofBase64,
+        status: 'pending',
+        createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+
+      const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      if (adminUser) {
+        notifications.unshift({
+          id: 'paynotif_' + Date.now(),
+          targetUserId: adminUser.id,
+          targetView: 'admin',
+          postId: '',
+          read: false,
+          message: `💳 ${me.fullName} voye demann peman ${pendingPurchaseDraft.jb} JB (${pendingPurchaseDraft.htg} HTG) — ID: ${txId}. Klike pou wè.`,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+      }
+
       broadcastSync();
+      updateBadges();
       cancelPaymentBox();
       document.getElementById('custom-htg-input').value = '';
       updateCustomCalc();
       renderPaymentRequests();
-      showToast('Demann voye! Ap tann validasyon Admin.');
+      showToast('Demann peman voye bay Admin!');
     }
 
     function approvePaymentRequest(reqId) {
       if (!isCurrentUserAdmin()) return showToast('Sèl Admin nan ki ka valide peman!');
       const reqObj = paymentRequests.find(r => r.id === reqId);
       if (!reqObj || reqObj.status !== 'pending') return;
-      const buyer = users.find(u => u.id === reqObj.userId);
+      const buyer = users.find(u => u.id === reqObj.userId || (reqObj.userEmail && u.email === reqObj.userEmail));
       if (buyer) {
         buyer.jbBalance = (buyer.jbBalance || 0) + reqObj.jb;
         saveUsers();
+        notifications.unshift({
+          id: 'appr_' + Date.now(),
+          targetUserId: buyer.id,
+          targetView: 'wallet',
+          postId: '',
+          read: false,
+          message: `✅ Peman ou (${reqObj.jb} JB) valide pa Admin! Klike pou wè Bous JB ou.`,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
       }
       reqObj.status = 'approved';
       localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
@@ -2840,24 +2874,27 @@
     function renderPaymentRequests() {
       const me = getCurrentUser();
       const canValidate = isCurrentUserAdmin();
+      const cardEl = document.getElementById('wallet-admin-validation-card');
+      if (!canValidate) {
+        cardEl?.classList.add('hidden');
+        return;
+      }
+      cardEl?.classList.remove('hidden');
+
       const box = document.getElementById('payment-requests-list');
       const rewBox = document.getElementById('wallet-rewards-log');
       const myPendingRw = pendingRewards.filter(r => r.userId === me.id && !r.claimed);
       rewBox.innerText = myPendingRw.length ? `Rekonpans an pwogrè sou bous ou : ${myPendingRw.length} depoze pwograme.` : '';
 
-      const visibleList = canValidate
-        ? paymentRequests
-        : paymentRequests.filter(r => r.userId === me.id);
-
-      if (!visibleList.length) {
+      if (!paymentRequests.length) {
         box.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann rechaj ankò.</p>`;
         return;
       }
 
-      box.innerHTML = visibleList.map(r => {
+      box.innerHTML = paymentRequests.map(r => {
         const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
         const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant Admin');
-        const adminBtns = (canValidate && r.status === 'pending')
+        const adminBtns = (r.status === 'pending')
           ? `<div class="row-flex" style="margin-top:6px;">
                <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
                <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
@@ -2879,6 +2916,7 @@
     }
 
     function renderWallet() {
+      applyAdminVisibility();
       updateJBDisplays();
       document.getElementById('jb-packs-grid').innerHTML = JB_PACKS.map(pk => `
         <div class="pack-card">
@@ -2944,12 +2982,13 @@
       }).join('');
     }
 
-    function pushNotification(targetUserId, postId, message) {
+    function pushNotification(targetUserId, postId, message, targetView = 'feed') {
       const me = getCurrentUser();
       if (!targetUserId || !me || targetUserId === me.id) return;
       notifications.unshift({
         id: 'notif_' + Date.now() + Math.random(),
         targetUserId,
+        targetView,
         postId,
         message,
         read: false,
@@ -3011,7 +3050,7 @@
 
       users.forEach(u => {
         if (u.id !== me.id && u.notifyFrom && u.notifyFrom.includes(authorId)) {
-          pushNotification(u.id, newPost.id, `${authorName} pibliye yon nouvo pòs. Klike pou wè.`);
+          pushNotification(u.id, newPost.id, `${authorName} pibliye yon nouvo pòs. Klike pou wè.`, 'feed');
         }
       });
 
@@ -3115,7 +3154,7 @@
       const me = getCurrentUser();
       const p = posts.find(x => x.id === postId);
       const i = p.likes.indexOf(me.id);
-      if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`); }
+      if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`, 'feed'); }
       else p.likes.splice(i, 1);
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
       broadcastSync();
@@ -3136,7 +3175,7 @@
       p.comments.push({ user: me.fullName, text: txt });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
       broadcastSync();
-      pushNotification(p.authorId, p.id, `${me.fullName} kòmante sou pòs ou a: "${txt.slice(0, 35)}". Klike pou wè.`);
+      pushNotification(p.authorId, p.id, `${me.fullName} kòmante sou pòs ou a: "${txt.slice(0, 35)}". Klike pou wè.`, 'feed');
       renderFeed();
       document.getElementById(`cbox_${postId}`).style.display = 'block';
     }
@@ -3167,7 +3206,7 @@
       });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
       broadcastSync();
-      pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`);
+      pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`, 'feed');
       renderFeed();
       showToast('Pòs pataje!');
     }
@@ -3540,12 +3579,22 @@
       updateBadges();
     }
 
+    function handleNotificationClick(postId, targetView) {
+      if (postId) {
+        jumpToPost(postId);
+        return;
+      }
+      if (targetView) {
+        openView(targetView);
+      }
+    }
+
     function renderNotifications() {
       const me = getCurrentUser();
       const mine = notifications.filter(n => n.targetUserId === me.id);
       document.getElementById('notifications-list').innerHTML = mine.length
         ? mine.map(n => `
-          <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="${n.postId ? `jumpToPost('${n.postId}')` : ''}">
+          <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="handleNotificationClick('${n.postId || ''}', '${n.targetView || ''}')">
             <div>${n.message}</div>
             <small style="color:var(--text-muted);">${n.time}</small>
           </div>
