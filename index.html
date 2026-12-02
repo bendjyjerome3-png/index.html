@@ -1919,6 +1919,11 @@
         var u = getUsers()[savedEmail];
         if (u) enterPlatform(u);
       }
+      const SUPABASE_URL = 'https://hjxbhjbjrctpmblcnagu.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qmcjVRRm9QBok6OgZC7wCA_r4zD7wHK';
+  window.sbClient = window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
     })();
   </script>
 </body>
