@@ -1925,6 +1925,182 @@
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
     : null;
     })();
-  </script>
+    <script type="module">
+  import {
+    pibliyeBouk,
+    pibliyeMizik,
+    toggleReaction,
+    ajouteKomante,
+    patajePost,
+    chajeAkAbone
+  } from './social-feed.js';
+
+  const EMOJIS = ['❤️', '🔥', '😂', '👏', '😮'];
+  let activeCategory = document.getElementById('mizikForm') ? 'mizik' : 'bouk';
+  let currentEmoji = '❤️';
+  let state = { posts: [], reactions: [], comments: [] };
+
+  function escapeHtml(str = '') {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderFeed() {
+    const container = document.getElementById('feedContainer');
+    if (!container) return;
+
+    container.innerHTML = state.posts.map(post => {
+      const postRx = state.reactions.filter(r => r.post_id === post.id);
+      const topEmoji = postRx[0]?.emoji || currentEmoji;
+      const postComments = state.comments.filter(c => c.post_id === post.id);
+
+      const audioHtml = post.category === 'mizik' && post.audio_url
+        ? `<audio controls src="${escapeHtml(post.audio_url)}" style="width:100%;margin-top:8px;"></audio>`
+        : '';
+
+      const titleHtml = post.title
+        ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(post.title)}</div>`
+        : '';
+
+      const bodyHtml = post.content_text
+        ? `<div>${escapeHtml(post.content_text)}</div>`
+        : '';
+
+      const commentsHtml = postComments.map(c => `
+        <div style="padding:6px 8px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.9rem;">
+          <strong>${escapeHtml(c.author_name)}:</strong> ${escapeHtml(c.comment_text)}
+        </div>
+      `).join('');
+
+      return `
+        <div class="jbw-post-card" data-post-id="${post.id}" style="margin-top:14px;padding:14px;border-radius:12px;">
+          <div style="font-weight:700;">${escapeHtml(post.author_name)}</div>
+          ${titleHtml}
+          ${bodyHtml}
+          ${audioHtml}
+
+          <div style="display:flex;gap:8px;margin-top:12px;align-items:center;position:relative;">
+            <button type="button" class="btn-react" data-id="${post.id}" data-emoji="${topEmoji}">
+              ${topEmoji} <span>${postRx.length}</span>
+            </button>
+            <button type="button" class="btn-share" data-id="${post.id}">
+              ↗ <span>Pataje</span>
+            </button>
+            <button type="button" class="btn-comment-toggle" data-id="${post.id}">
+              💬 <span>${postComments.length}</span>
+            </button>
+          </div>
+
+          <div class="emoji-picker" data-picker-for="${post.id}" style="display:none;gap:6px;margin-top:8px;">
+            ${EMOJIS.map(em => `
+              <button type="button" class="btn-pick-emoji" data-id="${post.id}" data-emoji="${em}">${em}</button>
+            `).join('')}
+          </div>
+
+          <div class="comments-box" data-comments-for="${post.id}" style="display:none;margin-top:10px;">
+            <div class="comments-list">${commentsHtml}</div>
+            <form class="comment-form" data-id="${post.id}" style="display:flex;gap:6px;margin-top:8px;">
+              <input type="text" name="comment" placeholder="Ekri yon kòmantè..." required style="flex:1;" />
+              <button type="submit">Voye</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Fòm pibliye Bouk
+  const boukForm = document.getElementById('boukForm');
+  if (boukForm) {
+    boukForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const textarea = boukForm.querySelector('textarea');
+      const { error } = await pibliyeBouk(textarea?.value);
+      if (error) return alert(error);
+      if (textarea) textarea.value = '';
+    });
+  }
+
+  // Fòm pibliye Mizik
+  const mizikForm = document.getElementById('mizikForm');
+  if (mizikForm) {
+    mizikForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleInput = mizikForm.querySelector('input[type="text"]');
+      const fileInput = mizikForm.querySelector('input[type="file"]');
+      const { error } = await pibliyeMizik(titleInput?.value, fileInput?.files?.[0]);
+      if (error) return alert(error);
+      if (titleInput) titleInput.value = '';
+      if (fileInput) fileInput.value = '';
+    });
+  }
+
+  // Evènman sou kat piblikasyon yo (peze kout = reyaji, kenbe ~700ms = chwazi emoji, kòmantè, pataje)
+  let pressTimer = null;
+  let longPressed = false;
+
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn-react');
+    if (!btn) return;
+    longPressed = false;
+    const postId = btn.dataset.id;
+    pressTimer = setTimeout(() => {
+      longPressed = true;
+      const picker = document.querySelector(`.emoji-picker[data-picker-for="${postId}"]`);
+      if (picker) picker.style.display = picker.style.display === 'none' ? 'flex' : 'none';
+    }, 700);
+  });
+
+  document.addEventListener('pointerup', async (e) => {
+    clearTimeout(pressTimer);
+    const btn = e.target.closest('.btn-react');
+    if (!btn || longPressed) return;
+    await toggleReaction(btn.dataset.id, btn.dataset.emoji || currentEmoji);
+  });
+
+  document.addEventListener('pointercancel', () => clearTimeout(pressTimer));
+
+  document.addEventListener('click', async (e) => {
+    const pickBtn = e.target.closest('.btn-pick-emoji');
+    if (pickBtn) {
+      currentEmoji = pickBtn.dataset.emoji;
+      await toggleReaction(pickBtn.dataset.id, currentEmoji);
+      const picker = document.querySelector(`.emoji-picker[data-picker-for="${pickBtn.dataset.id}"]`);
+      if (picker) picker.style.display = 'none';
+      return;
+    }
+
+    const shareBtn = e.target.closest('.btn-share');
+    if (shareBtn) {
+      const post = state.posts.find(p => p.id === shareBtn.dataset.id);
+      if (post) await patajePost(post);
+      return;
+    }
+
+    const commentBtn = e.target.closest('.btn-comment-toggle');
+    if (commentBtn) {
+      const box = document.querySelector(`.comments-box[data-comments-for="${commentBtn.dataset.id}"]`);
+      if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+  });
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('.comment-form');
+    if (!form) return;
+    e.preventDefault();
+    const input = form.querySelector('input[name="comment"]');
+    await ajouteKomante(form.dataset.id, input?.value);
+    if (input) input.value = '';
+  });
+
+  chajeAkAbone(activeCategory, (nextState) => {
+    state = nextState;
+    renderFeed();
+  });
+    
+</script>
 </body>
 </html>
