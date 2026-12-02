@@ -196,9 +196,7 @@
     .comments-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: none; }
     .comment-row { background: var(--bg-dark); padding: 8px 10px; border-radius: 8px; margin-bottom: 7px; font-size: 0.82rem; }
 
-    /* ======================================================
-       SÈN LIVE AN PLEN EKRAN + BA BLE/WOUJ SÈLMAN LÈ GEN PATISIPAN
-       ====================================================== */
+    /* SÈN LIVE AN PLEN EKRAN */
     .live-box-fullscreen {
       position: fixed;
       inset: 0;
@@ -402,7 +400,6 @@
       overflow-y: auto;
     }
 
-    /* Animasyon kado espesyal */
     .gift-anim-stage {
       position: absolute;
       inset: 0;
@@ -712,7 +709,7 @@
     <!-- 2. SEKSIYON PRENSIPAL YO -->
     <div id="app-views" class="hidden">
 
-      <!-- RECHÈCH (NON KI SANBLE + BOUTON AKSYON) -->
+      <!-- RECHÈCH -->
       <div id="view-search" class="hidden">
         <div class="card">
           <div class="row-flex between" style="margin-bottom: 10px;">
@@ -758,10 +755,10 @@
           </div>
         </div>
 
-        <!-- ESPAS POU GADE LÒT MOUN K AP LIVE -->
+        <!-- MOUN KI SOU SIT LA & MOUN K AP LIVE -->
         <div class="card" id="active-lives-directory">
           <div class="row-flex between" style="margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-            <h4 style="color: var(--gold);">🔴 Gade Moun K ap Live</h4>
+            <h4 style="color: var(--gold);">🔴 Moun K ap Live & Moun Ki Sou Sit La</h4>
             <button class="btn btn-sm btn-gold" onclick="openView('camera')">🎥 Ale Sou Live</button>
           </div>
           <div id="active-lives-list"></div>
@@ -846,7 +843,7 @@
         </div>
 
         <div class="card">
-          <h4 style="color: var(--gold); margin-bottom: 8px;">🛡️ Validasyon Peman (Admin Sèlman) & Istorik Rechaj</h4>
+          <h4 style="color: var(--gold); margin-bottom: 8px;">🛡️ Validasyon Peman (Admin) & Istorik Rechaj</h4>
           <div id="payment-requests-list"></div>
         </div>
       </div>
@@ -1011,13 +1008,22 @@
         </div>
       </div>
 
-      <!-- PAJ ADMIN (KLASE TOUT ITILIZATÈ, CHÈCHE PA IMEL, BLOKE/DEBLOKE & RETRIKSYON TAN) -->
+      <!-- PAJ ADMIN -->
       <div id="view-admin" class="hidden">
         <div class="card">
-          <h3 style="color: var(--gold); margin-bottom: 6px;">🛡️ Paj Admin — Jesyon Itilizatè & Aktivite</h3>
+          <div class="row-flex between" style="flex-wrap:wrap; gap:6px; margin-bottom: 8px;">
+            <h3 style="color: var(--gold);">🛡️ Paj Admin — Jesyon Itilizatè & Pemans</h3>
+            <div class="row-flex">
+              <button class="btn btn-sm btn-outline" onclick="exportAllSiteData()">📥 Ekspòte Done</button>
+              <label class="btn btn-sm btn-outline" style="cursor:pointer; margin:0;">
+                📤 Enpòte Done
+                <input type="file" accept=".json,application/json" hidden onchange="importAllSiteData(event)">
+              </label>
+            </div>
+          </div>
+
           <div class="grid-2" id="admin-stats-grid" style="margin-bottom: 12px;"></div>
 
-          <!-- Rechèch pa imel -->
           <div style="background: var(--bg-dark); border: 1px solid var(--gold); border-radius: 10px; padding: 10px; margin-bottom: 12px;">
             <label style="font-size: 0.8rem; color: var(--gold); font-weight: 700;">🔎 Chèche Itilizatè Pa Imel (Monte Tout Sa L Fè Sou Sit La) :</label>
             <div class="row-flex" style="margin-top: 4px;">
@@ -1028,14 +1034,11 @@
             <div id="admin-email-inspector-result" style="margin-top: 8px;"></div>
           </div>
 
-          <!-- Detay itilizatè lè admin klike sou li -->
           <div id="admin-selected-user-panel" class="admin-detail-panel hidden"></div>
 
-          <!-- Lis klase tout itilizatè yo -->
           <h4 style="color: var(--gold); margin-bottom: 8px;">👥 Lis Klase Tout Itilizatè Yo (Klike Pou Wè Tout Enfòmasyon)</h4>
           <div id="admin-users-ranked-list" style="margin-bottom: 14px;"></div>
 
-          <!-- Demann peman -->
           <h4 style="color: var(--gold); margin-bottom: 6px;">💳 Demann Rechaj Bous JB</h4>
           <div id="admin-full-activity-list"></div>
         </div>
@@ -1288,7 +1291,6 @@
 
   <script>
     const ADMIN_EMAIL = 'bendjyjerome3@gmail.com';
-
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const FIFTEEN_MIN_MS = 15 * 60 * 1000;
     const JB_PRICE_HTG = 0.50;
@@ -1377,6 +1379,35 @@
     let paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
     let pendingRewards = JSON.parse(localStorage.getItem('jbs_pending_rewards')) || [];
     let activeLives = JSON.parse(localStorage.getItem('jbs_active_lives')) || [];
+
+    const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('jb_social_sync') : null;
+    if (syncChannel) {
+      syncChannel.onmessage = () => {
+        reloadFromStorage();
+      };
+    }
+    window.addEventListener('storage', () => reloadFromStorage());
+
+    function reloadFromStorage() {
+      users = JSON.parse(localStorage.getItem('jbs_users')) || [];
+      posts = JSON.parse(localStorage.getItem('jbs_posts')) || [];
+      shortVideos = JSON.parse(localStorage.getItem('jbs_shorts')) || [];
+      paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
+      activeLives = JSON.parse(localStorage.getItem('jbs_active_lives')) || [];
+      if (getCurrentUser()) {
+        renderActiveLivesDirectory();
+        renderFeed();
+        renderPaymentRequests();
+        updateJBDisplays();
+        if (!document.getElementById('view-admin').classList.contains('hidden')) {
+          renderAdminDashboard();
+        }
+      }
+    }
+
+    function broadcastSync() {
+      if (syncChannel) syncChannel.postMessage({ ts: Date.now() });
+    }
 
     let tempRegData = {};
     let selectedMedia = null;
@@ -1594,6 +1625,7 @@
       localStorage.setItem('jbs_users', JSON.stringify(users));
       currentUserId = newUser.id;
       localStorage.setItem('jbs_active_user_id', currentUserId);
+      broadcastSync();
       bootApp();
     }
 
@@ -1614,6 +1646,7 @@
       localStorage.setItem('jbs_users', JSON.stringify(users));
       currentUserId = found.id;
       localStorage.setItem('jbs_active_user_id', currentUserId);
+      broadcastSync();
       bootApp();
     }
 
@@ -1627,6 +1660,7 @@
       currentUserId = null;
       localStorage.removeItem('jbs_active_user_id');
       localStorage.removeItem('jbs_current_user');
+      broadcastSync();
       document.getElementById('main-header').classList.add('hidden');
       document.getElementById('app-views').classList.add('hidden');
       document.getElementById('auth-container').classList.remove('hidden');
@@ -1636,7 +1670,60 @@
       showToast('Ou dekonekte!');
     }
 
-    function saveUsers() { localStorage.setItem('jbs_users', JSON.stringify(users)); }
+    function saveUsers() {
+      localStorage.setItem('jbs_users', JSON.stringify(users));
+      broadcastSync();
+    }
+
+    function exportAllSiteData() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        users,
+        posts,
+        shortVideos,
+        pages,
+        groups,
+        marketItems,
+        notifications,
+        privateMessages,
+        paymentRequests,
+        pendingRewards,
+        activeLives
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jb-social-done-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Done ekspòte (.json)!');
+    }
+
+    function importAllSiteData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.users)) { users = data.users; localStorage.setItem('jbs_users', JSON.stringify(users)); }
+          if (Array.isArray(data.posts)) { posts = data.posts; localStorage.setItem('jbs_posts', JSON.stringify(posts)); }
+          if (Array.isArray(data.shortVideos)) { shortVideos = data.shortVideos; localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos)); }
+          if (Array.isArray(data.paymentRequests)) { paymentRequests = data.paymentRequests; localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests)); }
+          if (Array.isArray(data.activeLives)) { activeLives = data.activeLives; localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives)); }
+          broadcastSync();
+          renderAdminDashboard();
+          renderActiveLivesDirectory();
+          showToast('Done enpòte avèk siksè!');
+        } catch {
+          showToast('Fichye JSON pa valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
 
     function applyAdminVisibility() {
       const isAdm = isCurrentUserAdmin();
@@ -1758,9 +1845,7 @@
       openView('feed');
     }
 
-    // ======================================================
-    // ESPAS POU GADE LÒT MOUN K AP LIVE
-    // ======================================================
+    // MOUN KI SOU SIT LA & MOUN K AP LIVE
     function enterLiveRoom(hostName, modeLabel = 'Live') {
       document.getElementById('watching-host-badge').innerText = `🔴 ${hostName}`;
       document.getElementById('room-host-title').innerText = `${hostName} — ${modeLabel}`;
@@ -1785,6 +1870,7 @@
         expiresAt: now + SEVEN_DAYS_MS
       });
       localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives));
+      broadcastSync();
       renderActiveLivesDirectory();
     }
 
@@ -1811,14 +1897,17 @@
       }
 
       if (otherUsers.length) {
-        html += otherUsers.slice(0, 6).map(u => `
+        html += otherUsers.map(u => `
           <div class="person-item" style="padding:7px 0;">
             <div>
-              <span class="pro-badge">SAL LIVE</span>
+              <span class="pro-badge">${u.online ? '🟢 ANLIY' : '⚫ MANB'}</span>
               <strong style="margin-left:5px;">${u.fullName}</strong>
-              <div style="font-size:0.73rem; color:var(--text-muted);">${u.online ? '🟢 Anliy' : '⚫ Pa anliy'}</div>
+              <div style="font-size:0.73rem; color:var(--text-muted);">${u.email}</div>
             </div>
-            <button class="btn btn-sm btn-outline" onclick="enterLiveRoom('${u.fullName.replace(/'/g, '')}', 'Sal Live')">Antre Gade</button>
+            <div class="row-flex">
+              <button class="btn btn-sm btn-outline" onclick="openOtherProfile('${u.id}')">Pwofil</button>
+              <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${u.fullName.replace(/'/g, '')}', 'Sal Live')">Gade Live</button>
+            </div>
           </div>
         `).join('');
       }
@@ -1829,9 +1918,9 @@
             <div>
               <span class="pro-badge">SAL LIVE</span>
               <strong style="margin-left:5px;">Sal Live JB-SOCIAL</strong>
-              <div style="font-size:0.73rem; color:var(--text-muted);">Ouvri espas Live la pou gade oswa kòmanse yon Live.</div>
+              <div style="font-size:0.73rem; color:var(--text-muted);">Poko gen lòt manb sou aparèy sa a — klike Gade Live pou antre nan salon an.</div>
             </div>
-            <button class="btn btn-sm btn-outline" onclick="enterLiveRoom('JB-SOCIAL', 'Sal Live')">Ouvri</button>
+            <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('JB-SOCIAL', 'Sal Live')">Gade Live</button>
           </div>
         `;
       }
@@ -1839,16 +1928,15 @@
       box.innerHTML = html;
     }
 
-    // ======================================================
-    // RECHÈCH AK BOUTON VOYE + NON KI SANBLE + BOUTON AKSYON
-    // ======================================================
+    // RECHÈCH
     function findMatchingUsers(query) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
       return users.filter(u =>
         u.fullName.toLowerCase().includes(q) ||
         u.firstName.toLowerCase().includes(q) ||
-        u.lastName.toLowerCase().includes(q)
+        u.lastName.toLowerCase().includes(q) ||
+        (u.email && u.email.toLowerCase().includes(q))
       );
     }
 
@@ -1865,7 +1953,7 @@
       const matchedPages = pages.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
       const matchedGroups = groups.filter(g => g.name.toLowerCase().includes(q.toLowerCase()));
 
-      let html = `<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Non ki sanble ak "<b>${q}</b>" : ${matchedUsers.length}</div>`;
+      let html = `<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Non ki sanble ak "${q}" : ${matchedUsers.length}</div>`;
 
       if (matchedUsers.length) {
         html += matchedUsers.map(u => {
@@ -1906,7 +1994,7 @@
           `;
         }).join('');
       } else {
-        html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${q}".</p>`;
+        html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${q}" sou aparèy sa a.</p>`;
       }
 
       matchedPages.forEach(p => {
@@ -1937,9 +2025,7 @@
       openView('feed');
     }
 
-    // ======================================================
-    // PAJ ADMIN : KLASE TOUT ITILIZATÈ, CHÈCHE PA IMEL, BLOKE/DEBLOKE & RETRIKSYON TAN
-    // ======================================================
+    // PAJ ADMIN
     function renderAdminDashboard() {
       if (!isCurrentUserAdmin()) return;
 
@@ -2105,13 +2191,12 @@
       const unit = document.getElementById(`rest-unit-${userId}`)?.value || 'days';
       if (qty < 1) return showToast('Mete yon kantite ki pi gran pase 0!');
 
-      const now = new Date();
-      const targetDate = new Date(now.getTime());
+      const targetDate = new Date(Date.now());
       let unitLabel = 'Jou';
 
       if (unit === 'days') {
         targetDate.setDate(targetDate.getDate() + qty);
-        unitLabel = qty > 1 ? 'Jou' : 'Jou';
+        unitLabel = 'Jou';
       } else if (unit === 'months') {
         targetDate.setMonth(targetDate.getMonth() + qty);
         unitLabel = 'Mwa';
@@ -2196,9 +2281,7 @@
       `;
     }
 
-    // ======================================================
-    // TIRO YO SOU EKRAN LIVE
-    // ======================================================
+    // LIVE TIRO YO
     function closeLiveDrawers() {
       ['drawer-gifts', 'drawer-comments', 'drawer-emojis', 'drawer-controls'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
@@ -2630,6 +2713,7 @@
         isLive, expiresAt, likes: [], comments: [], createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      broadcastSync();
 
       recordedVideoBase64 = '';
       document.getElementById('cam-title-input').value = '';
@@ -2715,6 +2799,7 @@
         txId, proofImg: payProofBase64, status: 'pending', createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      broadcastSync();
       cancelPaymentBox();
       document.getElementById('custom-htg-input').value = '';
       updateCustomCalc();
@@ -2733,6 +2818,7 @@
       }
       reqObj.status = 'approved';
       localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      broadcastSync();
       updateJBDisplays();
       renderPaymentRequests();
       if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminDashboard();
@@ -2745,6 +2831,7 @@
       if (!reqObj || reqObj.status !== 'pending') return;
       reqObj.status = 'rejected';
       localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      broadcastSync();
       renderPaymentRequests();
       if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminDashboard();
       showToast('Demann peman rejte.');
@@ -2818,6 +2905,7 @@
           caption: caption || 'Shot Video', videoData: e.target.result, isLive: false, expiresAt: null, createdAt: new Date().toLocaleString()
         });
         localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
+        broadcastSync();
         document.getElementById('short-caption').value = '';
         document.getElementById('short-file-input').value = '';
         renderShorts();
@@ -2919,6 +3007,7 @@
       };
       posts.unshift(newPost);
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      broadcastSync();
 
       users.forEach(u => {
         if (u.id !== me.id && u.notifyFrom && u.notifyFrom.includes(authorId)) {
@@ -3029,6 +3118,7 @@
       if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`); }
       else p.likes.splice(i, 1);
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      broadcastSync();
       renderFeed();
     }
 
@@ -3045,6 +3135,7 @@
       const p = posts.find(x => x.id === postId);
       p.comments.push({ user: me.fullName, text: txt });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      broadcastSync();
       pushNotification(p.authorId, p.id, `${me.fullName} kòmante sou pòs ou a: "${txt.slice(0, 35)}". Klike pou wè.`);
       renderFeed();
       document.getElementById(`cbox_${postId}`).style.display = 'block';
@@ -3075,6 +3166,7 @@
         isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
       });
       localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      broadcastSync();
       pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`);
       renderFeed();
       showToast('Pòs pataje!');
@@ -3172,7 +3264,7 @@
       const me = getCurrentUser();
       const list = document.getElementById('users-directory-list');
       const others = users.filter(u => u.id !== me.id);
-      if (!others.length) { list.innerHTML = ''; return; }
+      if (!others.length) { list.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem;">Poko gen lòt manb sou aparèy sa a.</p>`; return; }
       list.innerHTML = others.map(u => {
         const isFriend = me.friends.includes(u.id);
         const isSub = me.following.includes(u.id);
