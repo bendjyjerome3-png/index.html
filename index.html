@@ -44,20 +44,51 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       max-width: 740px;
       margin: 0 auto;
     }
 
-    .logo { font-size: 1.2rem; font-weight: 800; color: var(--gold); cursor: pointer; white-space: nowrap; }
+    .logo { font-size: 1.15rem; font-weight: 800; color: var(--gold); cursor: pointer; white-space: nowrap; }
     .logo span { color: #fff; }
 
-    .search-bar { flex: 1; max-width: 240px; position: relative; }
-    .search-bar input {
-      width: 100%; padding: 7px 10px 7px 28px; border-radius: 20px;
-      border: 1px solid var(--border); background: var(--bg-dark); color: #fff; font-size: 0.82rem; margin: 0;
+    .search-bar {
+      flex: 1;
+      max-width: 255px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 4px 2px 8px;
+      gap: 4px;
     }
-    .search-bar span { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; }
+    .search-bar input {
+      flex: 1;
+      width: 100%;
+      padding: 5px 4px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 0.8rem;
+      margin: 0;
+      outline: none;
+    }
+    .search-send-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
     .header-actions { display: flex; align-items: center; gap: 5px; }
     .icon-btn {
@@ -163,7 +194,7 @@
     .p-act-btn.active-fav { color: var(--gold); font-weight: bold; }
 
     .comments-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: none; }
-    .comment-row { background: var(--bg-dark); padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 0.82rem; }
+    .comment-row { background: var(--bg-dark); padding: 8px 10px; border-radius: 8px; margin-bottom: 7px; font-size: 0.82rem; }
 
     /* ======================================================
        SÈN LIVE AN PLEN EKRAN + BA BLE/WOUJ SÈLMAN LÈ GEN PATISIPAN
@@ -199,7 +230,6 @@
       border-radius: 999px;
     }
 
-    /* Ti logo filter sou ekran moun k ap live la */
     .live-filter-logo {
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(251, 191, 36, 0.65);
@@ -210,7 +240,6 @@
       border-radius: 999px;
     }
 
-    /* Ba ble & wouj: parèt SÈLMAN lè gen lòt patisipan sou ekran an */
     .multi-battle-bar-wrap {
       position: relative;
       z-index: 20;
@@ -275,7 +304,6 @@
       object-fit: cover;
     }
 
-    /* Ekriti san fon (pa bare videyo a) */
     .transparent-feed-overlay {
       position: absolute;
       left: 12px;
@@ -374,7 +402,7 @@
       overflow-y: auto;
     }
 
-    /* Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) */
+    /* Animasyon kado espesyal */
     .gift-anim-stage {
       position: absolute;
       inset: 0;
@@ -531,7 +559,7 @@
       font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
     }
 
-    .person-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .person-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .chat-messages-box {
       background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px;
       padding: 10px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
@@ -539,6 +567,23 @@
     .msg-bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.84rem; line-height: 1.35; }
     .msg-sent { align-self: flex-end; background: var(--navy); border: 1px solid var(--gold); color: #fff; }
     .msg-received { align-self: flex-start; background: #1f2937; color: var(--text-main); }
+
+    .admin-user-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .admin-user-card:hover { border-color: var(--gold); }
+    .admin-detail-panel {
+      background: #0b1220;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
 
     #toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
@@ -560,8 +605,8 @@
       <div class="logo" onclick="openView('feed')">JB-<span>SOCIAL</span></div>
 
       <div class="search-bar">
-        <span>🔍</span>
-        <input type="text" id="global-search" placeholder="Chèche moun, paj..." oninput="handleSearch(this.value)">
+        <input type="text" id="global-search" placeholder="Chèche non..." oninput="handleLiveSearchPreview(this.value)" onkeydown="if(event.key==='Enter') submitSearchQuery()">
+        <button type="button" class="search-send-btn" title="Voye rechèch la" onclick="submitSearchQuery()">➔</button>
       </div>
 
       <div class="header-actions">
@@ -667,11 +712,11 @@
     <!-- 2. SEKSIYON PRENSIPAL YO -->
     <div id="app-views" class="hidden">
 
-      <!-- RECHÈCH -->
+      <!-- RECHÈCH (NON KI SANBLE + BOUTON AKSYON) -->
       <div id="view-search" class="hidden">
         <div class="card">
           <div class="row-flex between" style="margin-bottom: 10px;">
-            <h3 style="color: var(--gold);">🔍 Rechèch</h3>
+            <h3 style="color: var(--gold);">🔍 Rezilta Rechèch</h3>
             <button class="btn btn-sm btn-outline" onclick="clearSearch()">Fèmen</button>
           </div>
           <div id="search-results-list"></div>
@@ -684,7 +729,7 @@
           <div class="banner-card">
             <span class="banner-tag">🎥 LIVE & BATTLE</span>
             <h4>Live, VoiceChat, Games & Battle</h4>
-            <p>Ikòn sèlman, ekriti san fon, 50 kado ak animasyon bato sou oseyan.</p>
+            <p>Antre gade lòt moun k ap live oswa kòmanse pwòp Live ou.</p>
             <button class="btn btn-sm btn-gold" onclick="openView('camera')">Ouvri Live</button>
           </div>
           <div class="banner-card p2">
@@ -713,9 +758,10 @@
           </div>
         </div>
 
+        <!-- ESPAS POU GADE LÒT MOUN K AP LIVE -->
         <div class="card" id="active-lives-directory">
-          <div class="row-flex between" style="margin-bottom: 6px;">
-            <h4 style="color: var(--gold);">🔴 Moun K ap Live Kounye a</h4>
+          <div class="row-flex between" style="margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+            <h4 style="color: var(--gold);">🔴 Gade Moun K ap Live</h4>
             <button class="btn btn-sm btn-gold" onclick="openView('camera')">🎥 Ale Sou Live</button>
           </div>
           <div id="active-lives-list"></div>
@@ -809,11 +855,11 @@
       <div id="view-camera" class="hidden">
         <div class="live-box-fullscreen" id="live-box-fullscreen">
 
-          <!-- Top strip: LIVE + Ti logo filter sou ekran moun k ap live la -->
           <div class="live-top-strip">
-            <div class="row-flex" style="gap:6px;">
+            <div class="row-flex" style="gap:6px; flex-wrap:wrap;">
               <span class="live-pill">LIVE</span>
               <span class="live-filter-logo" id="live-filter-badge">✨ Nòmal</span>
+              <span class="live-filter-logo" id="watching-host-badge" style="color:#93c5fd; border-color:rgba(147,197,253,0.6);">Chanm Live</span>
             </div>
             <div class="row-flex" style="gap:6px;">
               <button class="tk-circle-btn" style="width:34px;height:34px;font-size:0.9rem;" title="Kontwòl & Battle" onclick="toggleLiveDrawer('controls')">⚙️</button>
@@ -821,7 +867,6 @@
             </div>
           </div>
 
-          <!-- Ba ble & wouj: afiche SÈLMAN lè gen lòt patisipan sou ekran an -->
           <div class="multi-battle-bar-wrap hidden" id="multi-battle-bar-wrap">
             <div class="row-flex between" style="font-size:0.72rem;">
               <span style="color:#93c5fd;">🔵 A: <b id="battle-pts-a">0</b></span>
@@ -835,7 +880,6 @@
             <div id="battle-bonus-alert" class="bonus-float-text hidden">⚡ BONIS x2 (10s) ⚡</div>
           </div>
 
-          <!-- Sèn videyo / voicechat / patisipan -->
           <div class="live-media-grid" id="live-media-grid">
             <div class="live-cam-slot" id="primary-live-slot">
               <video id="cam-live-video" autoplay muted playsinline></video>
@@ -843,16 +887,17 @@
                 <div style="font-size:3.2rem;">🎙️</div>
                 <div style="color:var(--gold); font-weight:800; margin-top:6px;">LIVE VOICECHAT</div>
               </div>
+              <div id="watching-room-card" style="text-align:center; padding:20px; max-width:340px;">
+                <div style="font-size:2.8rem;">🔴</div>
+                <div style="color:var(--gold); font-weight:800; font-size:1.05rem; margin-top:6px;" id="room-host-title">Sal Live JB-SOCIAL</div>
+                <div style="color:#d1d5db; font-size:0.82rem; margin-top:4px;" id="room-status-sub">Klike 📷 pou limen kamera ou, oswa voye like/kado/kòmantè sou Live la.</div>
+              </div>
             </div>
           </div>
 
-          <!-- Animasyon kado espesyal (Batiman sou oseyan, Rwayal, Enèji, Nòmal) -->
           <div class="gift-anim-stage" id="gift-anim-stage"></div>
-
-          <!-- Ekriti san fon kap monte (like, pataje, kòmantè) -->
           <div class="transparent-feed-overlay" id="transparent-feed-overlay"></div>
 
-          <!-- Ikòn sou kote dwat -->
           <div class="live-right-icons">
             <button class="tk-circle-btn" title="Like" onclick="sendLiveLike()">❤️</button>
             <button class="tk-circle-btn" title="Pataje" onclick="sendLiveShare()">🔄</button>
@@ -860,7 +905,6 @@
             <button class="tk-circle-btn" title="Emoji" onclick="toggleLiveDrawer('emojis')">😊</button>
           </div>
 
-          <!-- Ba anba -->
           <div class="live-bottom-bar">
             <div class="row-flex" style="gap:6px;">
               <button class="btn btn-sm btn-gold" onclick="startCameraPreview()">📷</button>
@@ -870,7 +914,6 @@
             <button class="tiny-gift-box-btn" title="Bwat Kado" onclick="toggleLiveDrawer('gifts')">🎁</button>
           </div>
 
-          <!-- TIRO 1: 50 KADO -->
           <div class="live-drawer-sheet hidden" id="drawer-gifts">
             <div class="row-flex between" style="margin-bottom:6px;">
               <strong style="color:var(--gold); font-size:0.84rem;">🎁 Kado (50) • <span id="cam-jb-bal">0 JB</span></strong>
@@ -886,7 +929,6 @@
             <div class="gifts-50-grid" id="gifts-50-container"></div>
           </div>
 
-          <!-- TIRO 2: KÒMANTÈ -->
           <div class="live-drawer-sheet hidden" id="drawer-comments">
             <div class="row-flex between" style="margin-bottom:6px;">
               <strong style="color:var(--gold); font-size:0.84rem;">💬 Kòmantè Live</strong>
@@ -898,7 +940,6 @@
             </div>
           </div>
 
-          <!-- TIRO 3: EMOJI -->
           <div class="live-drawer-sheet hidden" id="drawer-emojis">
             <div class="row-flex between" style="margin-bottom:8px;">
               <strong style="color:var(--gold); font-size:0.84rem;">😊 Emoji</strong>
@@ -913,7 +954,6 @@
             </div>
           </div>
 
-          <!-- TIRO 4: KONTWÒL KAMERA, BATTLE 4 MINIT, FILTRE & PIBLIKASYON -->
           <div class="live-drawer-sheet hidden" id="drawer-controls">
             <div class="row-flex between" style="margin-bottom:8px;">
               <strong style="color:var(--gold); font-size:0.86rem;">⚙️ Kontwòl Live & Battle</strong>
@@ -971,15 +1011,32 @@
         </div>
       </div>
 
-      <!-- PAJ ADMIN (SÈL ADMIN NAN KI WÈ L) -->
+      <!-- PAJ ADMIN (KLASE TOUT ITILIZATÈ, CHÈCHE PA IMEL, BLOKE/DEBLOKE & RETRIKSYON TAN) -->
       <div id="view-admin" class="hidden">
         <div class="card">
-          <h3 style="color: var(--gold); margin-bottom: 6px;">🛡️ Paj Admin — Tout Aktivite Sit La</h3>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
-            Paj sa a aksesib sèlman pou kont Admin nan.
-          </p>
+          <h3 style="color: var(--gold); margin-bottom: 6px;">🛡️ Paj Admin — Jesyon Itilizatè & Aktivite</h3>
           <div class="grid-2" id="admin-stats-grid" style="margin-bottom: 12px;"></div>
-          <h4 style="color: var(--gold); margin-bottom: 6px;">📋 Tout Demann Peman & Aktivite</h4>
+
+          <!-- Rechèch pa imel -->
+          <div style="background: var(--bg-dark); border: 1px solid var(--gold); border-radius: 10px; padding: 10px; margin-bottom: 12px;">
+            <label style="font-size: 0.8rem; color: var(--gold); font-weight: 700;">🔎 Chèche Itilizatè Pa Imel (Monte Tout Sa L Fè Sou Sit La) :</label>
+            <div class="row-flex" style="margin-top: 4px;">
+              <input type="email" id="admin-email-search-input" placeholder="Ekri imel itilizatè a (ex: non@gmail.com)..." style="margin:0;" oninput="renderAdminEmailInspector()">
+              <button class="btn btn-sm btn-gold" onclick="renderAdminEmailInspector()">Chèche</button>
+              <button class="btn btn-sm btn-outline" onclick="clearAdminEmailInspector()">Efase</button>
+            </div>
+            <div id="admin-email-inspector-result" style="margin-top: 8px;"></div>
+          </div>
+
+          <!-- Detay itilizatè lè admin klike sou li -->
+          <div id="admin-selected-user-panel" class="admin-detail-panel hidden"></div>
+
+          <!-- Lis klase tout itilizatè yo -->
+          <h4 style="color: var(--gold); margin-bottom: 8px;">👥 Lis Klase Tout Itilizatè Yo (Klike Pou Wè Tout Enfòmasyon)</h4>
+          <div id="admin-users-ranked-list" style="margin-bottom: 14px;"></div>
+
+          <!-- Demann peman -->
+          <h4 style="color: var(--gold); margin-bottom: 6px;">💳 Demann Rechaj Bous JB</h4>
           <div id="admin-full-activity-list"></div>
         </div>
       </div>
@@ -1325,6 +1382,7 @@
     let selectedMedia = null;
     let selectedMediaType = '';
     let viewingUserId = null;
+    let selectedAdminUserId = null;
 
     let pendingPurchaseDraft = null;
     let payProofBase64 = '';
@@ -1354,6 +1412,23 @@
     function isCurrentUserAdmin() {
       const me = getCurrentUser();
       return !!(me && me.email && me.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
+
+    function isUserBlockedOrRestricted(userObj) {
+      if (!userObj) return { blocked: false, msg: '' };
+      if (userObj.blocked) {
+        return { blocked: true, msg: 'Kont ou bloke pa Administratè a.' };
+      }
+      if (userObj.restrictedUntil && Date.now() < userObj.restrictedUntil) {
+        const expStr = new Date(userObj.restrictedUntil).toLocaleString();
+        return { blocked: true, msg: `Kont ou gen retriksyon jiska ${expStr}.` };
+      }
+      if (userObj.restrictedUntil && Date.now() >= userObj.restrictedUntil) {
+        userObj.restrictedUntil = null;
+        userObj.restrictionLabel = '';
+        saveUsers();
+      }
+      return { blocked: false, msg: '' };
     }
 
     function cleanupExpiredLiveVideos() {
@@ -1431,7 +1506,7 @@
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2600);
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
     function formatWhatsAppURL(rawInput, prefillText = '') {
@@ -1498,6 +1573,10 @@
         password: tempRegData.password,
         dob: `${day}/${month}/${year}`,
         gender,
+        createdAt: new Date().toLocaleString(),
+        blocked: false,
+        restrictedUntil: null,
+        restrictionLabel: '',
         jbBalance: 0,
         avatar: '',
         bio: '',
@@ -1523,7 +1602,14 @@
       const pass = document.getElementById('log-pass').value;
       const found = users.find(u => u.email === email && u.password === pass);
       if (!found) return showToast('Gmail oswa modpas pa kòrèk!');
+
+      const check = isUserBlockedOrRestricted(found);
+      if (check.blocked) {
+        return showToast(check.msg);
+      }
+
       if (typeof found.jbBalance !== 'number') found.jbBalance = 0;
+      if (!found.createdAt) found.createdAt = 'Pa disponib (ansyen kont)';
       found.online = true;
       localStorage.setItem('jbs_users', JSON.stringify(users));
       currentUserId = found.id;
@@ -1563,7 +1649,16 @@
       processMaturedRewards();
       const me = getCurrentUser();
       if (!me) return;
+
+      const check = isUserBlockedOrRestricted(me);
+      if (check.blocked) {
+        showToast(check.msg);
+        logout();
+        return;
+      }
+
       if (typeof me.jbBalance !== 'number') me.jbBalance = 0;
+      if (!me.createdAt) me.createdAt = 'Pa disponib';
       me.online = true;
       saveUsers();
 
@@ -1592,6 +1687,16 @@
       cleanupExpiredLiveVideos();
       processMaturedRewards();
 
+      const me = getCurrentUser();
+      if (me) {
+        const check = isUserBlockedOrRestricted(me);
+        if (check.blocked) {
+          showToast(check.msg);
+          logout();
+          return;
+        }
+      }
+
       if (viewName === 'admin' && !isCurrentUserAdmin()) {
         return showToast('Aksè rezève sèlman pou Admin!');
       }
@@ -1614,7 +1719,6 @@
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
 
-      const me = getCurrentUser();
       if (viewName === 'feed') {
         renderActiveLivesDirectory();
         renderFeed();
@@ -1654,7 +1758,17 @@
       openView('feed');
     }
 
-    // LIS MOUN K AP LIVE SOU SIT LA
+    // ======================================================
+    // ESPAS POU GADE LÒT MOUN K AP LIVE
+    // ======================================================
+    function enterLiveRoom(hostName, modeLabel = 'Live') {
+      document.getElementById('watching-host-badge').innerText = `🔴 ${hostName}`;
+      document.getElementById('room-host-title').innerText = `${hostName} — ${modeLabel}`;
+      document.getElementById('room-status-sub').innerText = `W ap gade espas Live ${hostName}. Ou ka like, kòmante, voye kado, oswa klike 📷 pou limen pwòp kamera ou.`;
+      openView('camera');
+      pushFramelessOverlayLine(`👀 Ou antre sou Live <b>${hostName}</b>`);
+    }
+
     function registerCurrentLiveSession(title = '', mode = 'live_video') {
       const me = getCurrentUser();
       if (!me) return;
@@ -1678,23 +1792,413 @@
       cleanupExpiredLiveVideos();
       const box = document.getElementById('active-lives-list');
       if (!box) return;
-      if (!activeLives.length) {
-        box.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen moun k ap live kounye a.</p>`;
+
+      const me = getCurrentUser();
+      const otherUsers = users.filter(u => u.id !== (me ? me.id : ''));
+
+      let html = '';
+      if (activeLives.length) {
+        html += activeLives.map(l => `
+          <div class="person-item" style="padding:7px 0;">
+            <div>
+              <span class="live-badge">LIVE</span>
+              <strong style="margin-left:5px;">${l.hostName}</strong>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${l.title} • Depi ${l.startedAt}</div>
+            </div>
+            <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${l.hostName.replace(/'/g, '')}', '${l.title.replace(/'/g, '')}')">Gade Live</button>
+          </div>
+        `).join('');
+      }
+
+      if (otherUsers.length) {
+        html += otherUsers.slice(0, 6).map(u => `
+          <div class="person-item" style="padding:7px 0;">
+            <div>
+              <span class="pro-badge">SAL LIVE</span>
+              <strong style="margin-left:5px;">${u.fullName}</strong>
+              <div style="font-size:0.73rem; color:var(--text-muted);">${u.online ? '🟢 Anliy' : '⚫ Pa anliy'}</div>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="enterLiveRoom('${u.fullName.replace(/'/g, '')}', 'Sal Live')">Antre Gade</button>
+          </div>
+        `).join('');
+      }
+
+      if (!html) {
+        html = `
+          <div class="person-item" style="padding:7px 0;">
+            <div>
+              <span class="pro-badge">SAL LIVE</span>
+              <strong style="margin-left:5px;">Sal Live JB-SOCIAL</strong>
+              <div style="font-size:0.73rem; color:var(--text-muted);">Ouvri espas Live la pou gade oswa kòmanse yon Live.</div>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="enterLiveRoom('JB-SOCIAL', 'Sal Live')">Ouvri</button>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    // ======================================================
+    // RECHÈCH AK BOUTON VOYE + NON KI SANBLE + BOUTON AKSYON
+    // ======================================================
+    function findMatchingUsers(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      return users.filter(u =>
+        u.fullName.toLowerCase().includes(q) ||
+        u.firstName.toLowerCase().includes(q) ||
+        u.lastName.toLowerCase().includes(q)
+      );
+    }
+
+    function renderSearchResults(rawQuery) {
+      const q = rawQuery.trim();
+      const me = getCurrentUser();
+      const box = document.getElementById('search-results-list');
+      if (!q) {
+        box.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem;">Ekri yon non epi peze bouton voye (➔).</p>`;
         return;
       }
-      box.innerHTML = activeLives.map(l => `
-        <div class="person-item" style="padding:7px 0;">
-          <div>
-            <span class="live-badge">LIVE</span>
-            <strong style="margin-left:5px;">${l.hostName}</strong>
-            <div style="font-size:0.74rem; color:var(--text-muted);">${l.title} • Depi ${l.startedAt}</div>
+
+      const matchedUsers = findMatchingUsers(q);
+      const matchedPages = pages.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
+      const matchedGroups = groups.filter(g => g.name.toLowerCase().includes(q.toLowerCase()));
+
+      let html = `<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Non ki sanble ak "<b>${q}</b>" : ${matchedUsers.length}</div>`;
+
+      if (matchedUsers.length) {
+        html += matchedUsers.map(u => {
+          const isMe = me && u.id === me.id;
+          const isFriend = me && me.friends.includes(u.id);
+          const isSub = me && me.following.includes(u.id);
+          const isPro = u.accountType === 'professional';
+
+          let relButtons = '';
+          if (!isMe && me) {
+            if (isFriend) {
+              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${u.fullName}')">Ami(e)</button>`;
+            } else if (isPro) {
+              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${u.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
+            } else {
+              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${u.fullName}')">Mande zanmi</button>`;
+            }
+            relButtons += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${u.id}')">💬 Mesaj</button>`;
+          }
+
+          return `
+            <div class="person-item">
+              <div class="row-flex clickable-author" onclick="openOtherProfile('${u.id}')">
+                <div class="avatar-wrap">
+                  <div class="avatar">${u.avatar ? `<img src="${u.avatar}">` : u.firstName[0].toUpperCase()}</div>
+                  <span class="status-dot ${u.online ? 'dot-online' : 'dot-offline'}"></span>
+                </div>
+                <div>
+                  <strong>${u.fullName}</strong>
+                  <div style="font-size:0.73rem; color:var(--text-muted);">${u.online ? '🟢 Anliy' : '⚫ Pa anliy'} • ${isPro ? 'Pwofesyonèl' : 'Pèsonèl'}</div>
+                </div>
+              </div>
+              <div class="row-flex" style="flex-wrap:wrap;">
+                <button class="btn btn-sm btn-gold" onclick="openOtherProfile('${u.id}')">Pwofil</button>
+                ${relButtons}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${q}".</p>`;
+      }
+
+      matchedPages.forEach(p => {
+        html += `<div class="comment-row">📄 Paj: <b>${p.name}</b> (${p.category})</div>`;
+      });
+      matchedGroups.forEach(g => {
+        html += `<div class="comment-row">👥 Gwoup: <b>${g.name}</b> (${g.privacy})</div>`;
+      });
+
+      box.innerHTML = html;
+    }
+
+    function handleLiveSearchPreview(val) {
+      if (!val.trim()) return;
+      openView('search');
+      renderSearchResults(val);
+    }
+
+    function submitSearchQuery() {
+      const val = document.getElementById('global-search').value;
+      if (!val.trim()) return showToast('Ekri yon non an premye!');
+      openView('search');
+      renderSearchResults(val);
+    }
+
+    function clearSearch() {
+      document.getElementById('global-search').value = '';
+      openView('feed');
+    }
+
+    // ======================================================
+    // PAJ ADMIN : KLASE TOUT ITILIZATÈ, CHÈCHE PA IMEL, BLOKE/DEBLOKE & RETRIKSYON TAN
+    // ======================================================
+    function renderAdminDashboard() {
+      if (!isCurrentUserAdmin()) return;
+
+      const statsGrid = document.getElementById('admin-stats-grid');
+      const totalJB = users.reduce((sum, u) => sum + (u.jbBalance || 0), 0);
+      statsGrid.innerHTML = `
+        <div class="game-card"><h4>${users.length}</h4><p>Total Itilizatè</p></div>
+        <div class="game-card"><h4>${posts.length}</h4><p>Pòs</p></div>
+        <div class="game-card"><h4>${shortVideos.length}</h4><p>Shot / Live</p></div>
+        <div class="game-card"><h4>${totalJB} JB</h4><p>Total JB</p></div>
+      `;
+
+      renderAdminRankedUsers();
+      renderAdminSelectedUserPanel();
+      renderAdminEmailInspector();
+
+      const listBox = document.getElementById('admin-full-activity-list');
+      if (!paymentRequests.length) {
+        listBox.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann peman pou kounye a.</p>`;
+        return;
+      }
+
+      listBox.innerHTML = paymentRequests.map(r => {
+        const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
+        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant');
+        const btns = r.status === 'pending'
+          ? `<div class="row-flex" style="margin-top:6px;">
+               <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
+               <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
+             </div>` : '';
+        return `
+          <div class="comment-row" style="border-left:3px solid ${badgeColor};">
+            <div class="row-flex between">
+              <strong>💳 ${r.userName} — ${r.jb} JB (${r.htg} HTG)</strong>
+              <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
+            </div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
+            ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:90px; border-radius:6px; margin-top:5px;">` : ''}
+            ${btns}
           </div>
-          <button class="btn btn-sm btn-gold" onclick="openView('camera')">Gade Live</button>
+        `;
+      }).join('');
+    }
+
+    function getUserStatusBadgeText(u) {
+      if (u.blocked) return `<span style="color:var(--danger); font-weight:800;">🚫 BLOKE</span>`;
+      if (u.restrictedUntil && Date.now() < u.restrictedUntil) {
+        return `<span style="color:var(--gold); font-weight:800;">⏳ RETRIKSYON (${u.restrictionLabel || 'Aktif'})</span>`;
+      }
+      return `<span style="color:var(--success); font-weight:700;">✅ Aktif</span>`;
+    }
+
+    function renderAdminRankedUsers() {
+      const box = document.getElementById('admin-users-ranked-list');
+      if (!box) return;
+      const sorted = [...users].sort((a, b) => a.fullName.localeCompare(b.fullName));
+      box.innerHTML = sorted.map((u, idx) => `
+        <div class="admin-user-card" onclick="selectAdminUser('${u.id}')">
+          <div class="row-flex between">
+            <div>
+              <strong style="color:var(--gold);">#${idx + 1} ${u.fullName}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">📧 ${u.email} • 🎂 ${u.dob || 'N/A'}</div>
+            </div>
+            <div style="text-align:right; font-size:0.75rem;">
+              ${getUserStatusBadgeText(u)}
+              <div style="color:var(--text-muted); font-size:0.7rem;">Klike pou detay</div>
+            </div>
+          </div>
         </div>
       `).join('');
     }
 
+    function selectAdminUser(userId) {
+      selectedAdminUserId = userId;
+      renderAdminSelectedUserPanel();
+      document.getElementById('admin-selected-user-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildModerationControlsHTML(u) {
+      const isSelf = u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      if (isSelf) {
+        return `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Kont Administratè prensipal.</div>`;
+      }
+      const blockBtn = u.blocked
+        ? `<button class="btn btn-sm btn-whatsapp" onclick="adminToggleBlockUser('${u.id}', false)">🔓 Debloke Kont</button>`
+        : `<button class="btn btn-sm btn-danger" onclick="adminToggleBlockUser('${u.id}', true)">🚫 Bloke Kont</button>`;
+
+      const clearRestBtn = (u.restrictedUntil && Date.now() < u.restrictedUntil)
+        ? `<button class="btn btn-sm btn-outline" onclick="adminClearRestriction('${u.id}')">↩️ Retire Retriksyon</button>`
+        : '';
+
+      return `
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+          <div class="row-flex" style="flex-wrap:wrap;">
+            ${blockBtn}
+            ${clearRestBtn}
+          </div>
+          <div style="margin-top: 8px;">
+            <label style="font-size:0.75rem; color:var(--gold);">Bay Retriksyon (Kantite + Jou / Mwa / Ane) :</label>
+            <div class="row-flex" style="margin-top:4px;">
+              <input type="number" id="rest-qty-${u.id}" min="1" value="1" style="width:80px; margin:0; padding:6px;">
+              <select id="rest-unit-${u.id}" style="width:auto; margin:0; padding:6px;">
+                <option value="days">Jou</option>
+                <option value="months">Mwa</option>
+                <option value="years">Ane</option>
+              </select>
+              <button class="btn btn-sm btn-gold" onclick="adminApplyRestriction('${u.id}')">⏳ Aplike Retriksyon</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminSelectedUserPanel() {
+      const panel = document.getElementById('admin-selected-user-panel');
+      if (!panel) return;
+      if (!selectedAdminUserId) {
+        panel.classList.add('hidden');
+        return;
+      }
+      const u = users.find(x => x.id === selectedAdminUserId);
+      if (!u) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="row-flex between" style="margin-bottom:6px;">
+          <h4 style="color:var(--gold);">📋 Enfòmasyon Konplè Itilizatè</h4>
+          <button class="btn btn-sm btn-outline" onclick="selectedAdminUserId=null; renderAdminSelectedUserPanel();">✕</button>
+        </div>
+        <div style="font-size:0.82rem; line-height:1.55;">
+          <div><b>Non Konplè :</b> ${u.fullName}</div>
+          <div><b>Imel :</b> ${u.email}</div>
+          <div><b>Modpas :</b> <span style="color:var(--gold);">${u.password}</span></div>
+          <div><b>Dat li fèt :</b> ${u.dob || 'Pa presize'} (${u.gender || ''})</div>
+          <div><b>Dat li kreye kont lan :</b> ${u.createdAt || 'Pa disponib'}</div>
+          <div><b>Bous JB :</b> ${u.jbBalance || 0} JB</div>
+          <div><b>Estati :</b> ${getUserStatusBadgeText(u)} ${u.restrictedUntil ? `(Jiska ${new Date(u.restrictedUntil).toLocaleString()})` : ''}</div>
+        </div>
+        ${buildModerationControlsHTML(u)}
+      `;
+    }
+
+    function adminToggleBlockUser(userId, shouldBlock) {
+      if (!isCurrentUserAdmin()) return;
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+      u.blocked = shouldBlock;
+      if (shouldBlock) u.online = false;
+      saveUsers();
+      renderAdminDashboard();
+      showToast(shouldBlock ? `${u.fullName} bloke!` : `${u.fullName} debloke!`);
+    }
+
+    function adminApplyRestriction(userId) {
+      if (!isCurrentUserAdmin()) return;
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+
+      const qty = parseInt(document.getElementById(`rest-qty-${userId}`)?.value, 10) || 0;
+      const unit = document.getElementById(`rest-unit-${userId}`)?.value || 'days';
+      if (qty < 1) return showToast('Mete yon kantite ki pi gran pase 0!');
+
+      const now = new Date();
+      const targetDate = new Date(now.getTime());
+      let unitLabel = 'Jou';
+
+      if (unit === 'days') {
+        targetDate.setDate(targetDate.getDate() + qty);
+        unitLabel = qty > 1 ? 'Jou' : 'Jou';
+      } else if (unit === 'months') {
+        targetDate.setMonth(targetDate.getMonth() + qty);
+        unitLabel = 'Mwa';
+      } else if (unit === 'years') {
+        targetDate.setFullYear(targetDate.getFullYear() + qty);
+        unitLabel = 'Ane';
+      }
+
+      u.restrictedUntil = targetDate.getTime();
+      u.restrictionLabel = `${qty} ${unitLabel}`;
+      saveUsers();
+      renderAdminDashboard();
+      showToast(`Retriksyon ${qty} ${unitLabel} mete sou ${u.fullName}.`);
+    }
+
+    function adminClearRestriction(userId) {
+      if (!isCurrentUserAdmin()) return;
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+      u.restrictedUntil = null;
+      u.restrictionLabel = '';
+      saveUsers();
+      renderAdminDashboard();
+      showToast(`Retriksyon retire sou ${u.fullName}.`);
+    }
+
+    function clearAdminEmailInspector() {
+      document.getElementById('admin-email-search-input').value = '';
+      document.getElementById('admin-email-inspector-result').innerHTML = '';
+    }
+
+    function renderAdminEmailInspector() {
+      const box = document.getElementById('admin-email-inspector-result');
+      if (!box) return;
+      const qEmail = document.getElementById('admin-email-search-input').value.trim().toLowerCase();
+      if (!qEmail) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const foundUser = users.find(u => u.email.toLowerCase() === qEmail);
+      if (!foundUser) {
+        box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">Okenn kont pa koresponn ak imel "${qEmail}".</div>`;
+        return;
+      }
+
+      const userPosts = posts.filter(p => p.authorId === foundUser.id);
+      const userShorts = shortVideos.filter(s => s.authorId === foundUser.id);
+      const userMsgs = privateMessages.filter(m => m.senderId === foundUser.id || m.receiverId === foundUser.id);
+      const userPays = paymentRequests.filter(r => r.userId === foundUser.id);
+
+      let activityHtml = '';
+      userPosts.forEach(p => {
+        activityHtml += `<div class="comment-row">📝 <b>Pòs (${p.createdAt}):</b> ${p.text || '[Medya]'}</div>`;
+      });
+      userShorts.forEach(s => {
+        activityHtml += `<div class="comment-row">🎬 <b>Shot/Live (${s.createdAt}):</b> ${s.caption}</div>`;
+      });
+      userMsgs.forEach(m => {
+        activityHtml += `<div class="comment-row">💬 <b>Chat (${m.time}):</b> ${m.text}</div>`;
+      });
+      userPays.forEach(r => {
+        activityHtml += `<div class="comment-row">💳 <b>Peman (${r.createdAt}):</b> ${r.jb} JB / ${r.htg} HTG — ${r.status}</div>`;
+      });
+      if (!activityHtml) {
+        activityHtml = `<div style="font-size:0.76rem; color:var(--text-muted);">Itilizatè sa a poko gen aktivite anrejistre.</div>`;
+      }
+
+      box.innerHTML = `
+        <div class="admin-detail-panel" style="margin:6px 0 0;">
+          <div style="font-size:0.82rem; line-height:1.5;">
+            <div><b style="color:var(--gold);">Kont Jwenn :</b> ${foundUser.fullName} (${foundUser.email})</div>
+            <div><b>Modpas :</b> ${foundUser.password} | <b>Dat fèt :</b> ${foundUser.dob || 'N/A'} | <b>Kreye :</b> ${foundUser.createdAt || 'N/A'}</div>
+            <div><b>Estati :</b> ${getUserStatusBadgeText(foundUser)}</div>
+          </div>
+          ${buildModerationControlsHTML(foundUser)}
+          <div style="margin-top:10px;">
+            <strong style="font-size:0.78rem; color:var(--gold);">Aktivite Moun nan (${userPosts.length + userShorts.length + userMsgs.length + userPays.length}) :</strong>
+            <div style="margin-top:5px; max-height:220px; overflow-y:auto;">${activityHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ======================================================
     // TIRO YO SOU EKRAN LIVE
+    // ======================================================
     function closeLiveDrawers() {
       ['drawer-gifts', 'drawer-comments', 'drawer-emojis', 'drawer-controls'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
@@ -1970,12 +2474,17 @@
       const mode = document.getElementById('cam-mode-select').value;
       const vid = document.getElementById('cam-live-video');
       const voiceBox = document.getElementById('voice-only-placeholder');
+      const roomCard = document.getElementById('watching-room-card');
       if (mode === 'live_voice') {
         vid.classList.add('hidden');
+        roomCard.classList.add('hidden');
         voiceBox.classList.remove('hidden');
       } else {
         voiceBox.classList.add('hidden');
-        vid.classList.remove('hidden');
+        if (camStream || screenStream) {
+          roomCard.classList.add('hidden');
+          vid.classList.remove('hidden');
+        }
       }
     }
 
@@ -1983,6 +2492,7 @@
       try {
         stopCameraStream();
         liveEndedAt = null;
+        const me = getCurrentUser();
         const mode = document.getElementById('cam-mode-select').value;
         const title = document.getElementById('cam-title-input').value.trim();
         const isVoiceOnly = mode === 'live_voice';
@@ -1995,6 +2505,8 @@
         const vid = document.getElementById('cam-live-video');
         vid.srcObject = camStream;
         applyLiveFilter();
+        document.getElementById('watching-room-card')?.classList.add('hidden');
+        if (me) document.getElementById('watching-host-badge').innerText = `🔴 ${me.fullName}`;
         onCamModeChange();
         updateMultiBattleBarVisibility();
 
@@ -2016,6 +2528,7 @@
         screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
         const vid = document.getElementById('cam-live-video');
         vid.srcObject = screenStream;
+        document.getElementById('watching-room-card')?.classList.add('hidden');
         vid.classList.remove('hidden');
         document.getElementById('voice-only-placeholder').classList.add('hidden');
         showToast('Ekran an ap pataje!');
@@ -2289,46 +2802,6 @@
         </div>
       `).join('');
       renderPaymentRequests();
-    }
-
-    function renderAdminDashboard() {
-      if (!isCurrentUserAdmin()) return;
-
-      const statsGrid = document.getElementById('admin-stats-grid');
-      const totalJB = users.reduce((sum, u) => sum + (u.jbBalance || 0), 0);
-      statsGrid.innerHTML = `
-        <div class="game-card"><h4>${users.length}</h4><p>Itilizatè</p></div>
-        <div class="game-card"><h4>${posts.length}</h4><p>Pòs</p></div>
-        <div class="game-card"><h4>${shortVideos.length}</h4><p>Shot / Live</p></div>
-        <div class="game-card"><h4>${totalJB} JB</h4><p>Total JB Sou Kont</p></div>
-      `;
-
-      const listBox = document.getElementById('admin-full-activity-list');
-      if (!paymentRequests.length) {
-        listBox.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted);">Pa gen demann peman pou kounye a.</p>`;
-        return;
-      }
-
-      listBox.innerHTML = paymentRequests.map(r => {
-        const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
-        const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant');
-        const btns = r.status === 'pending'
-          ? `<div class="row-flex" style="margin-top:6px;">
-               <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
-               <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
-             </div>` : '';
-        return `
-          <div class="comment-row" style="border-left:3px solid ${badgeColor};">
-            <div class="row-flex between">
-              <strong>💳 ${r.userName} — ${r.jb} JB (${r.htg} HTG)</strong>
-              <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
-            </div>
-            <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
-            ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:90px; border-radius:6px; margin-top:5px;">` : ''}
-            ${btns}
-          </div>
-        `;
-      }).join('');
     }
 
     // SHOT VIDEO, PÒS, CHAT, PWOFIL, MARKETPLACE, PAJ, GWOUP
@@ -2614,6 +3087,9 @@
       else { me.friends.splice(i, 1); showToast(`Retire zanmi : ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
+      if (!document.getElementById('view-search').classList.contains('hidden')) {
+        renderSearchResults(document.getElementById('global-search').value);
+      }
     }
 
     function toggleSubscribe(targetId, targetName) {
@@ -2623,6 +3099,9 @@
       else { me.following.splice(i, 1); showToast(`Dezabonman ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
+      if (!document.getElementById('view-search').classList.contains('hidden')) {
+        renderSearchResults(document.getElementById('global-search').value);
+      }
     }
 
     function toggleAuthorNotif(authorId, authorName) {
@@ -2941,7 +3420,6 @@
       document.getElementById('favorites-posts-container').innerHTML = favs.map(buildPostHTML).join('');
     }
 
-    // CHIF NOTIFIKASYON: KONTÈ SÈLMAN SA KI POKO LI (!n.read)
     function updateBadges() {
       const me = getCurrentUser();
       if (!me) return;
@@ -3001,24 +3479,6 @@
           setTimeout(() => el.classList.remove('highlight'), 2500);
         }
       }, 150);
-    }
-
-    function handleSearch(q) {
-      const term = q.trim().toLowerCase();
-      if (!term) { openView('feed'); return; }
-      openView('search');
-      let html = '';
-      users.filter(u => u.fullName.toLowerCase().includes(term)).forEach(u => {
-        html += `<div class="comment-row row-flex between"><span>${u.fullName}</span><button class="btn btn-sm btn-gold" onclick="openOtherProfile('${u.id}')">Wè</button></div>`;
-      });
-      pages.filter(p => p.name.toLowerCase().includes(term)).forEach(p => { html += `<div class="comment-row">📄 ${p.name}</div>`; });
-      groups.filter(g => g.name.toLowerCase().includes(term)).forEach(g => { html += `<div class="comment-row">👥 ${g.name}</div>`; });
-      document.getElementById('search-results-list').innerHTML = html;
-    }
-
-    function clearSearch() {
-      document.getElementById('global-search').value = '';
-      openView('feed');
     }
 
     if (currentUserId && getCurrentUser()) bootApp();
