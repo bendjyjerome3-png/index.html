@@ -3826,5 +3826,49 @@
 
     if (currentUserId && getCurrentUser()) bootApp();
   </script>
+  <!-- 1. Bibliyotèk Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. Koneksyon pwojè Supabase + Kontwòl Itilizatè -->
+<script>
+  const SUPABASE_URL = 'https://hjxbhjbjrctpmblcnagu.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_qmcjVRRm9QBok6OgZC7wCA_r4zD7wHK';
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Tcheke si gen yon itilizatè ki konekte sou sit la
+  async function verifyeSesyonItilizate() {
+    const { data: { session }, error } = await supabase.auth.getSession();
+
+    if (error) {
+      console.error('Erè pandan tcheke sesyon an:', error.message);
+      return null;
+    }
+
+    if (session && session.user) {
+      console.log('Itilizatè konekte:', session.user.email);
+      return session.user;
+    } else {
+      console.log('Vizitè pa konekte.');
+      return null;
+    }
+  }
+
+  // Dekonekte itilizatè a lè w bezwen
+  async function dekonekteItilizate() {
+    const { error } = await supabase.auth.signOut();
+    if (!error) {
+      console.log('Itilizatè dekonekte.');
+      window.location.reload();
+    }
+  }
+
+  // Koute chak fwa estati koneksyon an chanje (login / logout)
+  supabase.auth.onAuthStateChange((event, session) => {
+    console.log('Evènman Auth:', event, session?.user?.email || 'Pa gen sesyon');
+  });
+
+  verifyeSesyonItilizate();
+</script>
 </body>
 </html>
