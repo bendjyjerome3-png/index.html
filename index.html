@@ -144,7 +144,6 @@
     .btn-outline { background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
 
-    /* ANIMASYON AKÈY POU KLIYAN YO */
     .welcome-hero-anim {
       position: relative;
       overflow: hidden;
@@ -163,141 +162,62 @@
       100% { background-position: 0% 50%; }
     }
     .pulse-orb {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85);
-      animation: orbPulse 1.8s infinite;
-      flex-shrink: 0;
+      width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85); animation: orbPulse 1.8s infinite; flex-shrink: 0;
     }
     @keyframes orbPulse {
       0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); }
       70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
       100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
     }
-    .float-spark {
-      display: inline-block;
-      animation: floatSpark 2.4s ease-in-out infinite;
-    }
+    .float-spark { display: inline-block; animation: floatSpark 2.4s ease-in-out infinite; }
     @keyframes floatSpark {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-4px) rotate(6deg); }
     }
 
-    /* STORY / ESTATI 24H */
     .stories-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px;
     }
-    .stories-track {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-top: 8px;
-      padding-bottom: 4px;
-    }
+    .stories-track { display: flex; gap: 10px; overflow-x: auto; padding-top: 8px; padding-bottom: 4px; }
     .story-bubble-card {
-      min-width: 108px;
-      max-width: 108px;
-      height: 155px;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      background: linear-gradient(160deg, #1e293b, #090d16);
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8px;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      min-width: 108px; max-width: 108px; height: 155px; border-radius: 12px; border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #1e293b, #090d16); position: relative; overflow: hidden;
+      flex-shrink: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 8px; transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
-    .story-bubble-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.22);
-    }
+    .story-bubble-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(251, 191, 36, 0.22); }
     .story-bubble-card.add-story {
-      border-style: dashed;
-      border-color: #60a5fa;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: rgba(30, 58, 138, 0.22);
+      border-style: dashed; border-color: #60a5fa; justify-content: center; align-items: center;
+      text-align: center; background: rgba(30, 58, 138, 0.22);
     }
-    .story-bg-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.52;
-      z-index: 0;
-    }
-    .story-fg {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-    }
+    .story-bg-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.52; z-index: 0; }
+    .story-fg { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
     .story-timer-tag {
-      background: rgba(0, 0, 0, 0.72);
-      color: var(--gold);
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 999px;
-      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.72); color: var(--gold); font-size: 0.64rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 999px; align-self: flex-start;
     }
-    .story-author-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 1px 4px #000;
-      line-height: 1.2;
-    }
+    .story-author-tag { font-size: 0.74rem; font-weight: 700; color: #fff; text-shadow: 0 1px 4px #000; line-height: 1.2; }
     .story-viewer-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 18, 0.92);
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.92); z-index: 500;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .story-viewer-box {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 14px;
+      width: 100%; max-width: 440px; background: var(--card-bg); border: 2px solid var(--gold); border-radius: 14px; padding: 14px;
     }
 
-    .category-filter-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
-    }
+    .category-filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
     .cat-pill {
       background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
       cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
     }
-    .cat-pill.active {
-      background: var(--gold); color: #000; border-color: var(--gold);
-    }
+    .cat-pill.active { background: var(--gold); color: #000; border-color: var(--gold); }
 
     .banners-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .banner-card {
       min-width: 245px; background: linear-gradient(135deg, #1e3a8a, #0f172a);
-      border: 1px solid var(--gold); border-radius: 12px; padding: 13px; flex-shrink: 0;
-      transition: transform 0.18s ease;
+      border: 1px solid var(--gold); border-radius: 12px; padding: 13px; flex-shrink: 0; transition: transform 0.18s ease;
     }
     .banner-card:hover { transform: translateY(-2px); }
     .banner-card.p2 { background: linear-gradient(135deg, #311042, #111827); }
@@ -355,7 +275,6 @@
     .comments-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: none; }
     .comment-row { background: var(--bg-dark); padding: 8px 10px; border-radius: 8px; margin-bottom: 7px; font-size: 0.82rem; }
 
-    /* SÈN LIVE AN PLEN EKRAN */
     .live-box-fullscreen {
       position: fixed; inset: 0; width: 100vw; height: 100dvh;
       background: radial-gradient(circle at top, #172554, #050811);
@@ -401,7 +320,6 @@
     .gift-tile .g-name { font-size: 0.72rem; font-weight: 700; display: block; margin-top: 2px; }
     .gift-tile .g-cost { font-size: 0.7rem; color: var(--gold); font-weight: 800; }
 
-    /* BOUS JB */
     .jb-paper-note { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #78350f 100%); border: 2px solid var(--gold); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
     .jb-note-stamp { background: var(--gold); color: #000; font-weight: 900; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
     .packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
@@ -503,8 +421,8 @@
         </p>
 
         <div class="row-flex" style="margin-bottom: 10px;">
-          <button class="btn btn-gold" style="flex:1" id="tab-reg-btn" onclick="toggleAuthMode('register')">Kreye Kont</button>
-          <button class="btn btn-outline" style="flex:1" id="tab-log-btn" onclick="toggleAuthMode('login')">Konekte</button>
+          <button type="button" class="btn btn-gold" style="flex:1" id="tab-reg-btn" onclick="toggleAuthMode('register')">Kreye Kont</button>
+          <button type="button" class="btn btn-outline" style="flex:1" id="tab-log-btn" onclick="toggleAuthMode('login')">Konekte</button>
         </div>
 
         <div id="register-form-1">
@@ -513,13 +431,13 @@
           <input type="email" id="reg-email" placeholder="3. Gmail">
           <input type="password" id="reg-pass1" placeholder="4. Modpas">
           <input type="password" id="reg-pass2" placeholder="4. Konfime Modpas la (2yèm fwa)">
-          <button class="btn btn-primary" onclick="goToStep2()">Kontinye (Etap 2/2) ➡️</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep2()">Kontinye (Etap 2/2) ➡️</button>
         </div>
 
         <div id="login-form" class="hidden">
           <input type="email" id="log-email" placeholder="Adrès Gmail">
           <input type="password" id="log-pass" placeholder="Modpas">
-          <button class="btn btn-primary" onclick="handleLogin()">Konekte</button>
+          <button type="button" class="btn btn-primary" onclick="handleLogin()">Konekte</button>
         </div>
       </div>
 
@@ -551,8 +469,8 @@
         </select>
 
         <div class="row-flex" style="margin-top: 10px;">
-          <button class="btn btn-outline" onclick="backToStep1()">⬅️ Retounen</button>
-          <button class="btn btn-primary" style="margin-top: 0;" onclick="completeRegistration()">Fini & Ouvri Akèy la ✅</button>
+          <button type="button" class="btn btn-outline" onclick="backToStep1()">⬅️ Retounen</button>
+          <button type="button" class="btn btn-primary" style="margin-top: 0;" onclick="completeRegistration()">Fini & Ouvri Akèy la ✅</button>
         </div>
       </div>
     </div>
@@ -560,7 +478,6 @@
     <!-- 2. SEKSIYON PRENSIPAL YO -->
     <div id="app-views" class="hidden">
 
-      <!-- RECHÈCH -->
       <div id="view-search" class="hidden">
         <div class="card">
           <div class="row-flex between" style="margin-bottom: 10px;">
@@ -571,10 +488,7 @@
         </div>
       </div>
 
-      <!-- PAJ AKÈY -->
       <div id="view-feed">
-
-        <!-- ANIMASYON AKÈY POU KLIYAN YO -->
         <div class="welcome-hero-anim">
           <div class="row-flex between" style="gap: 8px; flex-wrap: wrap;">
             <div class="row-flex" style="gap: 8px;">
@@ -596,7 +510,6 @@
           </div>
         </div>
 
-        <!-- ESTATI / STORY 24H -->
         <div class="stories-section">
           <div class="row-flex between">
             <h4 style="color: var(--gold); font-size: 0.88rem;">⏳ Estati / Story 24h (Efase otomatik apre 24h)</h4>
@@ -765,7 +678,6 @@
       <!-- PAJ LIVE AN PLEN EKRAN -->
       <div id="view-camera" class="hidden">
         <div class="live-box-fullscreen" id="live-box-fullscreen">
-
           <div class="live-top-strip">
             <div class="row-flex" style="gap:6px; flex-wrap:wrap;">
               <span class="live-pill">LIVE</span>
@@ -918,7 +830,6 @@
               <button class="btn btn-primary" style="margin-top:6px;" onclick="publishRecordedMedia()">Pibliye Anrejistreman an</button>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -1208,6 +1119,44 @@
     <div class="story-viewer-box" id="story-viewer-content"></div>
   </div>
 
+  <!-- 1. Bibliyotèk Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2. Koneksyon pwojè Supabase + Kontwòl Itilizatè -->
+  <script>
+    const SUPABASE_URL = 'https://hjxbhjbjrctpmblcnagu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_qmcjVRRm9QBok6OgZC7wCA_r4zD7wHK';
+    const sbClient = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    async function verifyeSesyonItilizate() {
+      if (!sbClient) return null;
+      const { data: { session }, error } = await sbClient.auth.getSession();
+      if (error) {
+        console.error('Erè pandan tcheke sesyon an:', error.message);
+        return null;
+      }
+      return session?.user || null;
+    }
+
+    async function dekonekteItilizate() {
+      if (!sbClient) return;
+      const { error } = await sbClient.auth.signOut();
+      if (!error) {
+        window.location.reload();
+      }
+    }
+
+    if (sbClient) {
+      sbClient.auth.onAuthStateChange((event, session) => {
+        console.log('Evènman Auth:', event, session?.user?.email || 'Pa gen sesyon');
+      });
+      verifyeSesyonItilizate();
+    }
+  </script>
+
+  <!-- 3. Kòd Aplikasyon JB-SOCIAL -->
   <script>
     const ADMIN_EMAIL = 'bendjyjerome3@gmail.com';
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -1417,12 +1366,9 @@
 
     function isUserBlockedOrRestricted(userObj) {
       if (!userObj) return { blocked: false, msg: '' };
-      if (userObj.blocked) {
-        return { blocked: true, msg: 'Kont ou bloke pa Administratè a.' };
-      }
+      if (userObj.blocked) return { blocked: true, msg: 'Kont ou bloke pa Administratè a.' };
       if (userObj.restrictedUntil && Date.now() < userObj.restrictedUntil) {
-        const expStr = new Date(userObj.restrictedUntil).toLocaleString();
-        return { blocked: true, msg: `Kont ou gen retriksyon jiska ${expStr}.` };
+        return { blocked: true, msg: `Kont ou gen retriksyon jiska ${new Date(userObj.restrictedUntil).toLocaleString()}.` };
       }
       if (userObj.restrictedUntil && Date.now() >= userObj.restrictedUntil) {
         userObj.restrictedUntil = null;
@@ -1436,9 +1382,7 @@
       const now = Date.now();
       const before = stories24h.length;
       stories24h = stories24h.filter(st => st.expiresAt && now < st.expiresAt);
-      if (stories24h.length !== before) {
-        safeSetItem('jbs_stories_24h', stories24h);
-      }
+      if (stories24h.length !== before) safeSetItem('jbs_stories_24h', stories24h);
     }
 
     function formatRemaining24h(expiresAt) {
@@ -1446,8 +1390,7 @@
       const totalMins = Math.floor(diffMs / 60000);
       const hrs = Math.floor(totalMins / 60);
       const mins = totalMins % 60;
-      if (hrs > 0) return `${hrs}h ${mins}m`;
-      return `${mins}m`;
+      return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
     }
 
     function openStoryCreator() {
@@ -1505,7 +1448,7 @@
       broadcastSync();
       closeStoryCreator();
       renderStories24h();
-      showToast('Estati 24h pibliye! L ap efase otomatikman apre 24h.');
+      showToast('Estati 24h pibliye!');
     }
 
     function renderStories24h() {
@@ -1523,11 +1466,8 @@
       html += stories24h.map(st => {
         const rem = formatRemaining24h(st.expiresAt);
         let bgMedia = '';
-        if (st.media && st.mediaType === 'image') {
-          bgMedia = `<img src="${st.media}" class="story-bg-media">`;
-        } else if (st.media && st.mediaType === 'video') {
-          bgMedia = `<video src="${st.media}" class="story-bg-media" muted></video>`;
-        }
+        if (st.media && st.mediaType === 'image') bgMedia = `<img src="${st.media}" class="story-bg-media">`;
+        else if (st.media && st.mediaType === 'video') bgMedia = `<video src="${st.media}" class="story-bg-media" muted></video>`;
         return `
           <div class="story-bubble-card" onclick="openStoryViewer('${st.id}')">
             ${bgMedia}
@@ -1552,7 +1492,7 @@
       const st = stories24h.find(x => x.id === storyId);
       if (!st) {
         renderStories24h();
-        return showToast('Estati 24h sa a deja ekspire epi efase.');
+        return showToast('Estati 24h sa a deja ekspire.');
       }
       const me = getCurrentUser();
       const canDelete = me && (me.id === st.authorId || isCurrentUserAdmin());
@@ -1671,6 +1611,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.innerText = msg;
       t.style.display = 'block';
       setTimeout(() => { t.style.display = 'none'; }, 2800);
@@ -1713,7 +1654,8 @@
       const pass2 = document.getElementById('reg-pass2').value;
       if (!firstName || !lastName || !email || !pass1 || !pass2) return showToast('Ranpli tout chan yo!');
       if (pass1 !== pass2) return showToast('De modpas yo pa menm!');
-      if (users.some(u => u.email === email)) return showToast('Gmail sa a deja anrejistre!');
+      if (users.some(u => u.email === email)) return showToast('Gmail sa a deja anrejistre sou aparèy sa a!');
+
       tempRegData = { firstName, lastName, email, password: pass1 };
       document.getElementById('auth-step-1').classList.add('hidden');
       document.getElementById('auth-step-2').classList.remove('hidden');
@@ -1724,12 +1666,34 @@
       document.getElementById('auth-step-1').classList.remove('hidden');
     }
 
-    function completeRegistration() {
+    async function completeRegistration() {
       const day = document.getElementById('dob-day').value;
       const month = document.getElementById('dob-month').value;
       const year = document.getElementById('dob-year').value;
       const gender = document.getElementById('reg-gender').value;
       if (!day || !month || !year || !gender) return showToast('Chwazi dat nesans ou ak sèks ou!');
+
+      if (!tempRegData.email) {
+        backToStep1();
+        return showToast('Ranpli Etap 1 an premye.');
+      }
+
+      if (sbClient) {
+        const { error: signUpErr } = await sbClient.auth.signUp({
+          email: tempRegData.email,
+          password: tempRegData.password,
+          options: {
+            data: {
+              full_name: `${tempRegData.firstName} ${tempRegData.lastName}`,
+              dob: `${day}/${month}/${year}`,
+              gender
+            }
+          }
+        });
+        if (signUpErr) {
+          console.warn('Supabase signUp:', signUpErr.message);
+        }
+      }
 
       const newUser = {
         id: 'user_' + Date.now(),
@@ -1761,20 +1725,61 @@
       safeSetItem('jbs_users', users);
       currentUserId = newUser.id;
       localStorage.setItem('jbs_active_user_id', currentUserId);
+      tempRegData = {};
       broadcastSync();
       bootApp();
     }
 
-    function handleLogin() {
+    async function handleLogin() {
       const email = document.getElementById('log-email').value.trim().toLowerCase();
       const pass = document.getElementById('log-pass').value;
-      const found = users.find(u => u.email === email && u.password === pass);
+      if (!email || !pass) return showToast('Antre Gmail ak modpas ou!');
+
+      if (sbClient) {
+        const { error: authErr } = await sbClient.auth.signInWithPassword({ email, password: pass });
+        if (authErr) {
+          console.warn('Supabase signInWithPassword:', authErr.message);
+        }
+      }
+
+      let found = users.find(u => u.email === email && u.password === pass);
+      if (!found && sbClient) {
+        const { data: { session } } = await sbClient.auth.getSession();
+        if (session?.user?.email?.toLowerCase() === email) {
+          const baseName = email.split('@')[0];
+          found = {
+            id: 'user_' + Date.now(),
+            firstName: baseName,
+            lastName: 'JB',
+            fullName: session.user.user_metadata?.full_name || baseName,
+            email,
+            password: pass,
+            dob: '01/01/2000',
+            gender: 'Gason',
+            createdAt: new Date().toLocaleString(),
+            blocked: false,
+            restrictedUntil: null,
+            restrictionLabel: '',
+            jbBalance: 0,
+            avatar: '',
+            bio: '',
+            accountType: 'personal',
+            profileLocked: false,
+            online: true,
+            lang: 'ht',
+            following: [],
+            friends: [],
+            notifyFrom: [],
+            favorites: []
+          };
+          users.push(found);
+        }
+      }
+
       if (!found) return showToast('Gmail oswa modpas pa kòrèk!');
 
       const check = isUserBlockedOrRestricted(found);
-      if (check.blocked) {
-        return showToast(check.msg);
-      }
+      if (check.blocked) return showToast(check.msg);
 
       if (typeof found.jbBalance !== 'number') found.jbBalance = 0;
       if (!found.createdAt) found.createdAt = 'Pa disponib (ansyen kont)';
@@ -1786,8 +1791,11 @@
       bootApp();
     }
 
-    function logout() {
+    async function logout() {
       stopCameraStream();
+      if (sbClient) {
+        try { await sbClient.auth.signOut(); } catch {}
+      }
       const me = getCurrentUser();
       if (me) {
         me.online = false;
@@ -1814,18 +1822,8 @@
     function exportAllSiteData() {
       const payload = {
         exportedAt: new Date().toISOString(),
-        users,
-        posts,
-        stories24h,
-        shortVideos,
-        pages,
-        groups,
-        marketItems,
-        notifications,
-        privateMessages,
-        paymentRequests,
-        pendingRewards,
-        activeLives
+        users, posts, stories24h, shortVideos, pages, groups, marketItems,
+        notifications, privateMessages, paymentRequests, pendingRewards, activeLives
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1949,31 +1947,16 @@
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
 
-      if (viewName === 'feed') {
-        renderStories24h();
-        renderActiveLivesDirectory();
-        renderFeed();
-      }
+      if (viewName === 'feed') { renderStories24h(); renderActiveLivesDirectory(); renderFeed(); }
       if (viewName === 'shorts') renderShorts();
       if (viewName === 'wallet') renderWallet();
-      if (viewName === 'camera') {
-        closeLiveDrawers();
-        updateMultiBattleBarVisibility();
-        updateJBDisplays();
-        renderGifts50();
-      }
+      if (viewName === 'camera') { closeLiveDrawers(); updateMultiBattleBarVisibility(); updateJBDisplays(); renderGifts50(); }
       if (viewName === 'admin') renderAdminDashboard();
       if (viewName === 'profile') renderProfile();
       if (viewName === 'friends') renderPeopleList();
       if (viewName === 'favorites') renderFavorites();
-      if (viewName === 'notifications') {
-        markNotificationsRead();
-        renderNotifications();
-      }
-      if (viewName === 'chat') {
-        populateChatPartners();
-        renderChatMessages();
-      }
+      if (viewName === 'notifications') { markNotificationsRead(); renderNotifications(); }
+      if (viewName === 'chat') { populateChatPartners(); renderChatMessages(); }
       if (viewName === 'settings' && me) {
         document.getElementById('settings-lang').value = me.lang || 'ht';
         document.getElementById('settings-acct-type').value = me.accountType || 'personal';
@@ -1983,20 +1966,14 @@
       }
     }
 
-    function exitLiveScreen() {
-      stopCameraStream();
-      closeLiveDrawers();
-      openView('feed');
-    }
+    function exitLiveScreen() { stopCameraStream(); closeLiveDrawers(); openView('feed'); }
 
     function enterLiveRoom(hostName, modeLabel = 'Live') {
-      const safeHost = escapeHTML(hostName);
-      const safeMode = escapeHTML(modeLabel);
       document.getElementById('watching-host-badge').innerText = `🔴 ${hostName}`;
       document.getElementById('room-host-title').innerText = `${hostName} — ${modeLabel}`;
       document.getElementById('room-status-sub').innerText = `W ap gade espas Live ${hostName}. Ou ka like, kòmante, voye kado, oswa klike 📷 pou limen pwòp kamera ou.`;
       openView('camera');
-      pushFramelessOverlayLine(`👀 Ou antre sou Live <b>${safeHost}</b> (${safeMode})`);
+      pushFramelessOverlayLine(`👀 Ou antre sou Live <b>${escapeHTML(hostName)}</b> (${escapeHTML(modeLabel)})`);
     }
 
     function registerCurrentLiveSession(title = '', mode = 'live_video') {
@@ -2006,11 +1983,8 @@
       const now = Date.now();
       activeLives = activeLives.filter(l => l.hostId !== me.id);
       activeLives.unshift({
-        id: 'live_' + now,
-        hostId: me.id,
-        hostName: me.fullName,
-        title: title || 'An Dirèk',
-        mode,
+        id: 'live_' + now, hostId: me.id, hostName: me.fullName,
+        title: title || 'An Dirèk', mode,
         startedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         expiresAt: now + SEVEN_DAYS_MS
       });
@@ -2023,11 +1997,10 @@
       cleanupExpiredLiveVideos();
       const box = document.getElementById('active-lives-list');
       if (!box) return;
-
       const me = getCurrentUser();
       const otherUsers = users.filter(u => u.id !== (me ? me.id : ''));
-
       let html = '';
+
       if (activeLives.length) {
         html += activeLives.map(l => `
           <div class="person-item" style="padding:7px 0;">
@@ -2069,7 +2042,6 @@
           </div>
         `;
       }
-
       box.innerHTML = html;
     }
 
@@ -2109,13 +2081,9 @@
 
           let relButtons = '';
           if (!isMe && me) {
-            if (isFriend) {
-              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">✓ Zanmi</button>`;
-            } else if (isPro) {
-              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName.replace(/'/g, '')}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
-            } else {
-              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">➕ Zanmi</button>`;
-            }
+            if (isFriend) relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">✓ Zanmi</button>`;
+            else if (isPro) relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName.replace(/'/g, '')}')">🔔 Abòne</button>`;
+            else relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">➕ Zanmi</button>`;
             relButtons += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${u.id}')">💬 Mesaj</button>`;
           }
 
@@ -2142,13 +2110,8 @@
         html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${escapeHTML(q)}" sou aparèy sa a.</p>`;
       }
 
-      matchedPages.forEach(p => {
-        html += `<div class="comment-row">📄 Paj: <b>${escapeHTML(p.name)}</b> (${escapeHTML(p.category)})</div>`;
-      });
-      matchedGroups.forEach(g => {
-        html += `<div class="comment-row">👥 Gwoup: <b>${escapeHTML(g.name)}</b> (${escapeHTML(g.privacy)})</div>`;
-      });
-
+      matchedPages.forEach(p => { html += `<div class="comment-row">📄 Paj: <b>${escapeHTML(p.name)}</b> (${escapeHTML(p.category)})</div>`; });
+      matchedGroups.forEach(g => { html += `<div class="comment-row">👥 Gwoup: <b>${escapeHTML(g.name)}</b> (${escapeHTML(g.privacy)})</div>`; });
       box.innerHTML = html;
     }
 
@@ -2180,7 +2143,6 @@
 
     function renderAdminDashboard() {
       if (!isCurrentUserAdmin()) return;
-
       const statsGrid = document.getElementById('admin-stats-grid');
       const totalJB = users.reduce((sum, u) => sum + (u.jbBalance || 0), 0);
       statsGrid.innerHTML = `
@@ -2189,7 +2151,6 @@
         <div class="game-card"><h4>${shortVideos.length}</h4><p>Shot / Live</p></div>
         <div class="game-card"><h4>${totalJB} JB</h4><p>Total JB</p></div>
       `;
-
       renderAdminRankedUsers();
       renderAdminSelectedUserPanel();
       renderAdminEmailInspector();
@@ -2258,23 +2219,15 @@
 
     function buildModerationControlsHTML(u) {
       const isSelf = u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-      if (isSelf) {
-        return `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Kont Administratè prensipal.</div>`;
-      }
+      if (isSelf) return `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Kont Administratè prensipal.</div>`;
       const blockBtn = u.blocked
         ? `<button class="btn btn-sm btn-whatsapp" onclick="adminToggleBlockUser('${u.id}', false)">🔓 Debloke Kont</button>`
         : `<button class="btn btn-sm btn-danger" onclick="adminToggleBlockUser('${u.id}', true)">🚫 Bloke Kont</button>`;
-
       const clearRestBtn = (u.restrictedUntil && Date.now() < u.restrictedUntil)
-        ? `<button class="btn btn-sm btn-outline" onclick="adminClearRestriction('${u.id}')">↩️ Retire Retriksyon</button>`
-        : '';
-
+        ? `<button class="btn btn-sm btn-outline" onclick="adminClearRestriction('${u.id}')">↩️ Retire Retriksyon</button>` : '';
       return `
         <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-          <div class="row-flex" style="flex-wrap:wrap;">
-            ${blockBtn}
-            ${clearRestBtn}
-          </div>
+          <div class="row-flex" style="flex-wrap:wrap;">${blockBtn}${clearRestBtn}</div>
           <div style="margin-top: 8px;">
             <label style="font-size:0.75rem; color:var(--gold);">Bay Retriksyon (Kantite + Jou / Mwa / Ane) :</label>
             <div class="row-flex" style="margin-top:4px;">
@@ -2294,16 +2247,9 @@
     function renderAdminSelectedUserPanel() {
       const panel = document.getElementById('admin-selected-user-panel');
       if (!panel) return;
-      if (!selectedAdminUserId) {
-        panel.classList.add('hidden');
-        return;
-      }
+      if (!selectedAdminUserId) { panel.classList.add('hidden'); return; }
       const u = users.find(x => x.id === selectedAdminUserId);
-      if (!u) {
-        panel.classList.add('hidden');
-        return;
-      }
-
+      if (!u) { panel.classList.add('hidden'); return; }
       panel.classList.remove('hidden');
       panel.innerHTML = `
         <div class="row-flex between" style="margin-bottom:6px;">
@@ -2317,7 +2263,7 @@
           <div><b>Dat li fèt :</b> ${escapeHTML(u.dob || 'Pa presize')} (${escapeHTML(u.gender || '')})</div>
           <div><b>Dat li kreye kont lan :</b> ${escapeHTML(u.createdAt || 'Pa disponib')}</div>
           <div><b>Bous JB :</b> ${u.jbBalance || 0} JB</div>
-          <div><b>Estati :</b> ${getUserStatusBadgeText(u)} ${u.restrictedUntil ? `(Jiska ${escapeHTML(new Date(u.restrictedUntil).toLocaleString())})` : ''}</div>
+          <div><b>Estati :</b> ${getUserStatusBadgeText(u)}</div>
         </div>
         ${buildModerationControlsHTML(u)}
       `;
@@ -2329,8 +2275,7 @@
       if (!u) return;
       u.blocked = shouldBlock;
       if (shouldBlock) u.online = false;
-      saveUsers();
-      renderAdminDashboard();
+      saveUsers(); renderAdminDashboard();
       showToast(shouldBlock ? `${u.fullName} bloke!` : `${u.fullName} debloke!`);
     }
 
@@ -2338,29 +2283,17 @@
       if (!isCurrentUserAdmin()) return;
       const u = users.find(x => x.id === userId);
       if (!u) return;
-
       const qty = parseInt(document.getElementById(`rest-qty-${userId}`)?.value, 10) || 0;
       const unit = document.getElementById(`rest-unit-${userId}`)?.value || 'days';
       if (qty < 1) return showToast('Mete yon kantite ki pi gran pase 0!');
-
       const targetDate = new Date(Date.now());
       let unitLabel = 'Jou';
-
-      if (unit === 'days') {
-        targetDate.setDate(targetDate.getDate() + qty);
-        unitLabel = 'Jou';
-      } else if (unit === 'months') {
-        targetDate.setMonth(targetDate.getMonth() + qty);
-        unitLabel = 'Mwa';
-      } else if (unit === 'years') {
-        targetDate.setFullYear(targetDate.getFullYear() + qty);
-        unitLabel = 'Ane';
-      }
-
+      if (unit === 'days') { targetDate.setDate(targetDate.getDate() + qty); unitLabel = 'Jou'; }
+      else if (unit === 'months') { targetDate.setMonth(targetDate.getMonth() + qty); unitLabel = 'Mwa'; }
+      else if (unit === 'years') { targetDate.setFullYear(targetDate.getFullYear() + qty); unitLabel = 'Ane'; }
       u.restrictedUntil = targetDate.getTime();
       u.restrictionLabel = `${qty} ${unitLabel}`;
-      saveUsers();
-      renderAdminDashboard();
+      saveUsers(); renderAdminDashboard();
       showToast(`Retriksyon ${qty} ${unitLabel} mete sou ${u.fullName}.`);
     }
 
@@ -2368,10 +2301,8 @@
       if (!isCurrentUserAdmin()) return;
       const u = users.find(x => x.id === userId);
       if (!u) return;
-      u.restrictedUntil = null;
-      u.restrictionLabel = '';
-      saveUsers();
-      renderAdminDashboard();
+      u.restrictedUntil = null; u.restrictionLabel = '';
+      saveUsers(); renderAdminDashboard();
       showToast(`Retriksyon retire sou ${u.fullName}.`);
     }
 
@@ -2384,44 +2315,28 @@
       const box = document.getElementById('admin-email-inspector-result');
       if (!box) return;
       const qEmail = document.getElementById('admin-email-search-input').value.trim().toLowerCase();
-      if (!qEmail) {
-        box.innerHTML = '';
-        return;
-      }
-
+      if (!qEmail) { box.innerHTML = ''; return; }
       const foundUser = users.find(u => u.email.toLowerCase() === qEmail);
       if (!foundUser) {
         box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">Okenn kont pa koresponn ak imel "${escapeHTML(qEmail)}".</div>`;
         return;
       }
-
       const userPosts = posts.filter(p => p.authorId === foundUser.id);
       const userShorts = shortVideos.filter(s => s.authorId === foundUser.id);
       const userMsgs = privateMessages.filter(m => m.senderId === foundUser.id || m.receiverId === foundUser.id);
       const userPays = paymentRequests.filter(r => r.userId === foundUser.id);
-
       let activityHtml = '';
-      userPosts.forEach(p => {
-        activityHtml += `<div class="comment-row">📝 <b>Pòs (${escapeHTML(p.createdAt)}):</b> ${escapeHTML(p.text || '[Medya]')}</div>`;
-      });
-      userShorts.forEach(s => {
-        activityHtml += `<div class="comment-row">🎬 <b>Shot/Live (${escapeHTML(s.createdAt)}):</b> ${escapeHTML(s.caption)}</div>`;
-      });
-      userMsgs.forEach(m => {
-        activityHtml += `<div class="comment-row">💬 <b>Chat (${escapeHTML(m.time)}):</b> ${escapeHTML(m.text)}</div>`;
-      });
-      userPays.forEach(r => {
-        activityHtml += `<div class="comment-row">💳 <b>Peman (${escapeHTML(r.createdAt)}):</b> ${r.jb} JB / ${r.htg} HTG — ${escapeHTML(r.status)}</div>`;
-      });
-      if (!activityHtml) {
-        activityHtml = `<div style="font-size:0.76rem; color:var(--text-muted);">Itilizatè sa a poko gen aktivite anrejistre.</div>`;
-      }
+      userPosts.forEach(p => { activityHtml += `<div class="comment-row">📝 <b>Pòs (${escapeHTML(p.createdAt)}):</b> ${escapeHTML(p.text || '[Medya]')}</div>`; });
+      userShorts.forEach(s => { activityHtml += `<div class="comment-row">🎬 <b>Shot/Live (${escapeHTML(s.createdAt)}):</b> ${escapeHTML(s.caption)}</div>`; });
+      userMsgs.forEach(m => { activityHtml += `<div class="comment-row">💬 <b>Chat (${escapeHTML(m.time)}):</b> ${escapeHTML(m.text)}</div>`; });
+      userPays.forEach(r => { activityHtml += `<div class="comment-row">💳 <b>Peman (${escapeHTML(r.createdAt)}):</b> ${r.jb} JB / ${r.htg} HTG — ${escapeHTML(r.status)}</div>`; });
+      if (!activityHtml) activityHtml = `<div style="font-size:0.76rem; color:var(--text-muted);">Itilizatè sa a poko gen aktivite anrejistre.</div>`;
 
       box.innerHTML = `
         <div class="admin-detail-panel" style="margin:6px 0 0;">
           <div style="font-size:0.82rem; line-height:1.5;">
             <div><b style="color:var(--gold);">Kont Jwenn :</b> ${escapeHTML(foundUser.fullName)} (${escapeHTML(foundUser.email)})</div>
-            <div><b>Modpas :</b> ${escapeHTML(foundUser.password)} | <b>Dat fèt :</b> ${escapeHTML(foundUser.dob || 'N/A')} | <b>Kreye :</b> ${escapeHTML(foundUser.createdAt || 'N/A')}</div>
+            <div><b>Modpas :</b> ${escapeHTML(foundUser.password)} | <b>Dat fèt :</b> ${escapeHTML(foundUser.dob || 'N/A')}</div>
             <div><b>Estati :</b> ${getUserStatusBadgeText(foundUser)}</div>
           </div>
           ${buildModerationControlsHTML(foundUser)}
@@ -2433,7 +2348,6 @@
       `;
     }
 
-    // LIVE TIRO YO
     function closeLiveDrawers() {
       ['drawer-gifts', 'drawer-comments', 'drawer-emojis', 'drawer-controls'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
@@ -2459,21 +2373,9 @@
       setTimeout(() => line.remove(), 4500);
     }
 
-    function sendLiveLike() {
-      const me = getCurrentUser();
-      pushFramelessOverlayLine(`❤️ <b>${escapeHTML(me.fullName)}</b> voye yon like`);
-    }
-
-    function sendLiveShare() {
-      const me = getCurrentUser();
-      pushFramelessOverlayLine(`🔄 <b>${escapeHTML(me.fullName)}</b> pataje Live la`);
-    }
-
-    function sendLiveEmoji(emo) {
-      const me = getCurrentUser();
-      pushFramelessOverlayLine(`${escapeHTML(emo)} <b>${escapeHTML(me.fullName)}</b>`);
-      closeLiveDrawers();
-    }
+    function sendLiveLike() { pushFramelessOverlayLine(`❤️ <b>${escapeHTML(getCurrentUser().fullName)}</b> voye yon like`); }
+    function sendLiveShare() { pushFramelessOverlayLine(`🔄 <b>${escapeHTML(getCurrentUser().fullName)}</b> pataje Live la`); }
+    function sendLiveEmoji(emo) { pushFramelessOverlayLine(`${escapeHTML(emo)} <b>${escapeHTML(getCurrentUser().fullName)}</b>`); closeLiveDrawers(); }
 
     function sendLiveComment() {
       const me = getCurrentUser();
@@ -2489,52 +2391,26 @@
       const stage = document.getElementById('gift-anim-stage');
       if (!stage) return;
       const safeSender = escapeHTML(senderName);
-
       if (giftObj.anim === 'vessel') {
         const scene = document.createElement('div');
         scene.className = 'ocean-ship-banner';
-        scene.innerHTML = `
-          <div class="ocean-ship-caption">🌊 ${giftObj.name} (${giftObj.cost} JB${multText}) • ${safeSender}</div>
-          <div class="ocean-ship-runner">${giftObj.icon}</div>
-        `;
+        scene.innerHTML = `<div class="ocean-ship-caption">🌊 ${giftObj.name} (${giftObj.cost} JB${multText}) • ${safeSender}</div><div class="ocean-ship-runner">${giftObj.icon}</div>`;
         stage.appendChild(scene);
         setTimeout(() => scene.remove(), 3400);
         return;
       }
-
-      if (giftObj.anim === 'royal') {
-        const roy = document.createElement('div');
-        roy.className = 'royal-gift-anim';
-        roy.innerHTML = `
-          <div style="font-size:2.9rem;">${giftObj.icon}</div>
-          <div style="font-size:0.92rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-          <div style="font-size:0.76rem; color:#fff;">${safeSender}</div>
-        `;
-        stage.appendChild(roy);
-        setTimeout(() => roy.remove(), 2600);
+      if (giftObj.anim === 'royal' || giftObj.anim === 'power') {
+        const cls = giftObj.anim === 'royal' ? 'royal-gift-anim' : 'power-gift-anim';
+        const el = document.createElement('div');
+        el.className = cls;
+        el.innerHTML = `<div style="font-size:2.9rem;">${giftObj.icon}</div><div style="font-size:0.92rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div><div style="font-size:0.76rem; color:#fff;">${safeSender}</div>`;
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
         return;
       }
-
-      if (giftObj.anim === 'power') {
-        const pow = document.createElement('div');
-        pow.className = 'power-gift-anim';
-        pow.innerHTML = `
-          <div style="font-size:3rem;">${giftObj.icon}</div>
-          <div style="font-size:0.92rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-          <div style="font-size:0.76rem; color:#fff;">${safeSender}</div>
-        `;
-        stage.appendChild(pow);
-        setTimeout(() => pow.remove(), 2400);
-        return;
-      }
-
       const std = document.createElement('div');
       std.className = 'standard-gift-rise';
-      std.innerHTML = `
-        <div style="font-size:2.2rem;">${giftObj.icon}</div>
-        <div style="font-size:0.84rem; font-weight:800; color:var(--gold);">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-        <div style="font-size:0.74rem;">${safeSender}</div>
-      `;
+      std.innerHTML = `<div style="font-size:2.2rem;">${giftObj.icon}</div><div style="font-size:0.84rem; font-weight:800; color:var(--gold);">${giftObj.name} (${giftObj.cost} JB${multText})</div><div style="font-size:0.74rem;">${safeSender}</div>`;
       stage.appendChild(std);
       setTimeout(() => std.remove(), 2300);
     }
@@ -2555,40 +2431,21 @@
       const me = getCurrentUser();
       const giftObj = FIFTY_GIFTS.find(x => x.id === giftId);
       if (!giftObj) return;
-
       const bal = me.jbBalance || 0;
-      if (bal < giftObj.cost) {
-        return showToast(`Ou gen ${bal} JB, men "${giftObj.name}" koute ${giftObj.cost} JB.`);
-      }
+      if (bal < giftObj.cost) return showToast(`Ou gen ${bal} JB, men "${giftObj.name}" koute ${giftObj.cost} JB.`);
 
       me.jbBalance = bal - giftObj.cost;
-      saveUsers();
-      updateJBDisplays();
-
+      saveUsers(); updateJBDisplays();
       const side = document.getElementById('gift-target-side')?.value || 'A';
-      let mult = 1;
-      let multLabel = '';
-
+      let mult = 1, multLabel = '';
       if (battleActive) {
-        if (bonus2xRemaining > 0) {
-          mult = 2;
-          multLabel = ' x2';
-        }
+        if (bonus2xRemaining > 0) { mult = 2; multLabel = ' x2'; }
         const ptsGain = giftObj.cost * mult;
-        if (side === 'B') battlePtsB += ptsGain;
-        else battlePtsA += ptsGain;
+        if (side === 'B') battlePtsB += ptsGain; else battlePtsA += ptsGain;
         updateBattleHUD();
-
         const receiverShare = Math.round(giftObj.cost * 0.20 * 100) / 100;
         if (receiverShare > 0) {
-          const baseEndTime = liveEndedAt || Date.now();
-          pendingRewards.push({
-            id: 'rw_' + Date.now() + Math.random(),
-            userId: me.id,
-            amountJB: receiverShare,
-            releaseAt: baseEndTime + FIFTEEN_MIN_MS,
-            claimed: false
-          });
+          pendingRewards.push({ id: 'rw_' + Date.now() + Math.random(), userId: me.id, amountJB: receiverShare, releaseAt: (liveEndedAt || Date.now()) + FIFTEEN_MIN_MS, claimed: false });
           safeSetItem('jbs_pending_rewards', pendingRewards);
         }
         pushFramelessOverlayLine(`${giftObj.icon} <b>${escapeHTML(me.fullName)}</b> voye ${giftObj.name}${multLabel}`);
@@ -2596,19 +2453,11 @@
         const sharePct = battleEnded ? 0 : 0.30;
         const receiverShare = Math.round(giftObj.cost * sharePct * 100) / 100;
         if (receiverShare > 0) {
-          const baseEndTime = liveEndedAt || Date.now();
-          pendingRewards.push({
-            id: 'rw_' + Date.now() + Math.random(),
-            userId: me.id,
-            amountJB: receiverShare,
-            releaseAt: baseEndTime + FIFTEEN_MIN_MS,
-            claimed: false
-          });
+          pendingRewards.push({ id: 'rw_' + Date.now() + Math.random(), userId: me.id, amountJB: receiverShare, releaseAt: (liveEndedAt || Date.now()) + FIFTEEN_MIN_MS, claimed: false });
           safeSetItem('jbs_pending_rewards', pendingRewards);
         }
         pushFramelessOverlayLine(`${giftObj.icon} <b>${escapeHTML(me.fullName)}</b> voye ${giftObj.name}`);
       }
-
       closeLiveDrawers();
       triggerSpecialGiftAnimation(me.fullName, giftObj, multLabel);
     }
@@ -2617,89 +2466,53 @@
       const grid = document.getElementById('live-media-grid');
       const barWrap = document.getElementById('multi-battle-bar-wrap');
       const hasParticipants = grid && grid.children.length > 1;
-      if (hasParticipants) {
-        grid.classList.add('has-participants');
-        barWrap?.classList.remove('hidden');
-      } else {
-        grid?.classList.remove('has-participants');
-        barWrap?.classList.add('hidden');
-      }
+      if (hasParticipants) { grid.classList.add('has-participants'); barWrap?.classList.remove('hidden'); }
+      else { grid?.classList.remove('has-participants'); barWrap?.classList.add('hidden'); }
     }
 
     function formatMMSS(totalSec) {
       const s = Math.max(0, totalSec);
-      const mm = String(Math.floor(s / 60)).padStart(2, '0');
-      const ss = String(s % 60).padStart(2, '0');
-      return `${mm}:${ss}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function updateBattleHUD() {
       document.getElementById('battle-timer-label').innerText = formatMMSS(battleSecondsLeft);
       document.getElementById('battle-pts-a').innerText = battlePtsA;
       document.getElementById('battle-pts-b').innerText = battlePtsB;
-
       const total = battlePtsA + battlePtsB;
       const pctA = total > 0 ? Math.round((battlePtsA / total) * 100) : 50;
       document.getElementById('battle-bar-a').style.width = `${pctA}%`;
       document.getElementById('battle-bar-b').style.width = `${100 - pctA}%`;
-
       const bonusEl = document.getElementById('battle-bonus-alert');
-      if (bonus2xRemaining > 0 && battleActive) {
-        bonusEl.classList.remove('hidden');
-        bonusEl.innerText = `⚡ BONIS x2 (${bonus2xRemaining}s) ⚡`;
-      } else {
-        bonusEl.classList.add('hidden');
-      }
+      if (bonus2xRemaining > 0 && battleActive) { bonusEl.classList.remove('hidden'); bonusEl.innerText = `⚡ BONIS x2 (${bonus2xRemaining}s) ⚡`; }
+      else bonusEl.classList.add('hidden');
     }
 
     function startBattle4Min() {
       if (battleInterval) clearInterval(battleInterval);
-      battleSecondsLeft = BATTLE_TOTAL_SEC;
-      bonus2xRemaining = 0;
-      battlePtsA = 0;
-      battlePtsB = 0;
-      battleActive = true;
-      battleEnded = false;
-      liveEndedAt = null;
-      updateBattleHUD();
-      showToast('Battle 4:00 kòmanse!');
-
+      battleSecondsLeft = BATTLE_TOTAL_SEC; bonus2xRemaining = 0; battlePtsA = 0; battlePtsB = 0;
+      battleActive = true; battleEnded = false; liveEndedAt = null;
+      updateBattleHUD(); showToast('Battle 4:00 kòmanse!');
       battleInterval = setInterval(() => {
         if (!battleActive) return;
         battleSecondsLeft -= 1;
-
-        if (battleSecondsLeft === 120) {
-          bonus2xRemaining = 10;
-          pushFramelessOverlayLine(`⚡ 2 minit! Bonis x2 pandan 10 segond!`);
-        } else if (bonus2xRemaining > 0) {
-          bonus2xRemaining -= 1;
-        }
-
+        if (battleSecondsLeft === 120) { bonus2xRemaining = 10; pushFramelessOverlayLine(`⚡ 2 minit! Bonis x2 pandan 10 segond!`); }
+        else if (bonus2xRemaining > 0) bonus2xRemaining -= 1;
         if (battleSecondsLeft <= 0) {
-          battleSecondsLeft = 0;
-          bonus2xRemaining = 0;
-          battleActive = false;
-          battleEnded = true;
-          clearInterval(battleInterval);
-          pushFramelessOverlayLine(`🏁 4 minit fini! Live la kontinye.`);
+          battleSecondsLeft = 0; bonus2xRemaining = 0; battleActive = false; battleEnded = true;
+          clearInterval(battleInterval); pushFramelessOverlayLine(`🏁 4 minit fini! Live la kontinye.`);
         }
-
         updateBattleHUD();
       }, 1000);
     }
 
-    function restartBattle4Min() {
-      startBattle4Min();
-      showToast('Defi rekonmanse (4:00)!');
-    }
+    function restartBattle4Min() { startBattle4Min(); showToast('Defi rekonmanse (4:00)!'); }
 
     function applyLiveFilter() {
       const sel = document.getElementById('cam-filter-select');
       const filterVal = sel.value;
-      const filterText = sel.selectedOptions[0].text;
       const badge = document.getElementById('live-filter-badge');
-      if (badge) badge.innerText = filterText;
-
+      if (badge) badge.innerText = sel.selectedOptions[0].text;
       const vid = document.getElementById('cam-live-video');
       const pb = document.getElementById('cam-recorded-playback');
       if (vid) vid.style.filter = filterVal;
@@ -2711,17 +2524,8 @@
       const vid = document.getElementById('cam-live-video');
       const voiceBox = document.getElementById('voice-only-placeholder');
       const roomCard = document.getElementById('watching-room-card');
-      if (mode === 'live_voice') {
-        vid.classList.add('hidden');
-        roomCard.classList.add('hidden');
-        voiceBox.classList.remove('hidden');
-      } else {
-        voiceBox.classList.add('hidden');
-        if (camStream || screenStream) {
-          roomCard.classList.add('hidden');
-          vid.classList.remove('hidden');
-        }
-      }
+      if (mode === 'live_voice') { vid.classList.add('hidden'); roomCard.classList.add('hidden'); voiceBox.classList.remove('hidden'); }
+      else { voiceBox.classList.add('hidden'); if (camStream || screenStream) { roomCard.classList.add('hidden'); vid.classList.remove('hidden'); } }
     }
 
     async function startCameraPreview() {
@@ -2732,12 +2536,7 @@
         const mode = document.getElementById('cam-mode-select').value;
         const title = document.getElementById('cam-title-input').value.trim();
         const isVoiceOnly = mode === 'live_voice';
-
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: isVoiceOnly ? false : { facingMode: 'user' },
-          audio: true
-        });
-
+        camStream = await navigator.mediaDevices.getUserMedia({ video: isVoiceOnly ? false : { facingMode: 'user' }, audio: true });
         const vid = document.getElementById('cam-live-video');
         vid.srcObject = camStream;
         applyLiveFilter();
@@ -2745,22 +2544,16 @@
         if (me) document.getElementById('watching-host-badge').innerText = `🔴 ${me.fullName}`;
         onCamModeChange();
         updateMultiBattleBarVisibility();
-
-        if (mode !== 'video') {
-          registerCurrentLiveSession(title, mode);
-        }
-
+        if (mode !== 'video') registerCurrentLiveSession(title, mode);
         showToast(isVoiceOnly ? 'Mikwo limen!' : 'Kamera limen!');
-      } catch (err) {
+      } catch {
         showToast('Verifye pèmisyon kamera/mikwo (oswa itilize HTTPS).');
       }
     }
 
     async function shareScreenForLiveGame() {
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-          return showToast('Aparèy sa a pa sipòte pataj ekran dirèk.');
-        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return showToast('Aparèy sa a pa sipòte pataj ekran dirèk.');
         screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
         const vid = document.getElementById('cam-live-video');
         vid.srcObject = screenStream;
@@ -2768,7 +2561,7 @@
         vid.classList.remove('hidden');
         document.getElementById('voice-only-placeholder').classList.add('hidden');
         showToast('Ekran an ap pataje!');
-      } catch (err) {
+      } catch {
         showToast('Pataj ekran anile.');
       }
     }
@@ -2780,27 +2573,17 @@
       const div = document.createElement('div');
       div.className = 'live-cam-slot';
       div.id = slotId;
-      div.innerHTML = `
-        <div style="text-align:center;">
-          <div style="font-size:2rem;">🎙️</div>
-          <div style="font-size:0.78rem; color:var(--gold);">Patisipan #${coHostCounter}</div>
-          <button class="btn btn-sm btn-outline" style="margin-top:6px;" onclick="removeCoHostSlot('${slotId}')">Retire</button>
-        </div>
-      `;
+      div.innerHTML = `<div style="text-align:center;"><div style="font-size:2rem;">🎙️</div><div style="font-size:0.78rem; color:var(--gold);">Patisipan #${coHostCounter}</div><button class="btn btn-sm btn-outline" style="margin-top:6px;" onclick="removeCoHostSlot('${slotId}')">Retire</button></div>`;
       grid.appendChild(div);
       updateMultiBattleBarVisibility();
     }
 
-    function removeCoHostSlot(slotId) {
-      document.getElementById(slotId)?.remove();
-      updateMultiBattleBarVisibility();
-    }
+    function removeCoHostSlot(slotId) { document.getElementById(slotId)?.remove(); updateMultiBattleBarVisibility(); }
 
     function startRecording() {
       const activeStream = screenStream || camStream;
       if (!activeStream) return showToast('Limen kamera/mikwo an premye!');
-      recordedChunks = [];
-      recordedVideoBase64 = '';
+      recordedChunks = []; recordedVideoBase64 = '';
       mediaRecorder = new MediaRecorder(activeStream);
       mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
@@ -2846,7 +2629,6 @@
       const isLive = mode !== 'video';
       const now = Date.now();
       const expiresAt = isLive ? now + SEVEN_DAYS_MS : null;
-
       let modeTag = '🎬 Shot Video';
       if (mode === 'live_video') modeTag = '🔴 Live Video (7 jou)';
       if (mode === 'live_voice') modeTag = '🎙️ Live VoiceChat (7 jou)';
@@ -2854,39 +2636,24 @@
       const caption = title || `${modeTag} • ${filterName}`;
       const category = mode === 'live_game' ? 'Gaming' : 'Kilti';
 
-      const newShort = {
-        id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-        caption, videoData: recordedVideoBase64, isLive, expiresAt, createdAt: new Date().toLocaleString()
-      };
-      const newPost = {
-        id: 'post_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional', category, contextLabel: `${modeTag} • ${filterName}`,
-        text: caption, waContact: '', media: recordedVideoBase64, mediaType: 'video',
-        isLive, expiresAt, likes: [], comments: [], createdAt: new Date().toLocaleString()
-      };
+      const newShort = { id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar, caption, videoData: recordedVideoBase64, isLive, expiresAt, createdAt: new Date().toLocaleString() };
+      const newPost = { id: 'post_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar, isPro: me.accountType === 'professional', category, contextLabel: `${modeTag} • ${filterName}`, text: caption, waContact: '', media: recordedVideoBase64, mediaType: 'video', isLive, expiresAt, likes: [], comments: [], createdAt: new Date().toLocaleString() };
 
-      const prevShorts = [...shortVideos];
-      const prevPosts = [...posts];
-      shortVideos.unshift(newShort);
-      posts.unshift(newPost);
-
+      const prevShorts = [...shortVideos], prevPosts = [...posts];
+      shortVideos.unshift(newShort); posts.unshift(newPost);
       if (!safeSetItem('jbs_shorts', shortVideos) || !safeSetItem('jbs_posts', posts)) {
-        shortVideos = prevShorts;
-        posts = prevPosts;
-        return;
+        shortVideos = prevShorts; posts = prevPosts; return;
       }
 
       broadcastSync();
       recordedVideoBase64 = '';
       document.getElementById('cam-title-input').value = '';
       document.getElementById('cam-recorded-playback').classList.add('hidden');
-      stopCameraStream();
-      closeLiveDrawers();
+      stopCameraStream(); closeLiveDrawers();
       showToast(isLive ? 'Live pibliye! L ap efase apre 7 jou.' : 'Videyo pibliye!');
       openView(isLive ? 'feed' : 'shorts');
     }
 
-    // BOUS JB + VOYE DEMANN PEMAN BAY ADMIN SÈLMAN
     function updateJBDisplays() {
       const me = getCurrentUser();
       if (!me) return;
@@ -2905,9 +2672,8 @@
         preview.innerText = `Minimòm acha se ${MIN_PURCHASE_HTG} HTG (= ${MIN_PURCHASE_HTG / JB_PRICE_HTG} JB).`;
         return;
       }
-      const jbAmount = Math.floor(htg / JB_PRICE_HTG);
       preview.style.color = '#10b981';
-      preview.innerText = `${htg} HTG = ${jbAmount} JB (1 JB = 0,50 HTG)`;
+      preview.innerText = `${htg} HTG = ${Math.floor(htg / JB_PRICE_HTG)} JB (1 JB = 0,50 HTG)`;
     }
 
     function openPaymentBoxFor(htgAmount, jbAmount, packLabel) {
@@ -2917,15 +2683,13 @@
       document.getElementById('pay-tx-id').value = '';
       document.getElementById('pay-proof-file').value = '';
       document.getElementById('pay-proof-preview').innerHTML = '';
-      document.getElementById('pay-summary-line').innerText =
-        `Acha : ${jbAmount} JB pou ${htgAmount} HTG (${packLabel}) — Ap voye bay Admin pou validasyon.`;
+      document.getElementById('pay-summary-line').innerText = `Acha : ${jbAmount} JB pou ${htgAmount} HTG (${packLabel}) — Ap voye bay Admin pou validasyon.`;
       document.getElementById('payment-submission-box').classList.remove('hidden');
       document.getElementById('payment-submission-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function cancelPaymentBox() {
-      pendingPurchaseDraft = null;
-      payProofBase64 = '';
+      pendingPurchaseDraft = null; payProofBase64 = '';
       document.getElementById('payment-submission-box').classList.add('hidden');
     }
 
@@ -2941,14 +2705,14 @@
       const reader = new FileReader();
       reader.onload = e => {
         payProofBase64 = e.target.result;
-        document.getElementById('pay-proof-preview').innerHTML =
-          `<img src="${payProofBase64}" style="max-height:130px; border-radius:8px; border:1px solid var(--gold);">`;
+        document.getElementById('pay-proof-preview').innerHTML = `<img src="${payProofBase64}" style="max-height:130px; border-radius:8px; border:1px solid var(--gold);">`;
       };
       reader.readAsDataURL(file);
     }
 
-async function submitPaymentRequest() {
+    async function submitPaymentRequest() {
       const me = getCurrentUser();
+      if (!me) return showToast('Konekte an premye!');
       if (!pendingPurchaseDraft) return showToast('Chwazi yon pake oswa montan an premye!');
       const method = document.getElementById('pay-method-select').value;
       const txId = document.getElementById('pay-tx-id').value.trim();
@@ -2958,28 +2722,19 @@ async function submitPaymentRequest() {
       const reqId = 'pay_' + Date.now();
       const prevReqs = [...paymentRequests];
       paymentRequests.unshift({
-        id: reqId,
-        userId: me.id,
-        userName: me.fullName,
-        userEmail: me.email,
-        targetAdminEmail: ADMIN_EMAIL,
-        method,
-        htg: pendingPurchaseDraft.htg,
-        jb: pendingPurchaseDraft.jb,
-        txId,
-        proofImg: payProofBase64,
-        status: 'pending',
-        createdAt: new Date().toLocaleString()
+        id: reqId, userId: me.id, userName: me.fullName, userEmail: me.email,
+        targetAdminEmail: ADMIN_EMAIL, method, htg: pendingPurchaseDraft.htg, jb: pendingPurchaseDraft.jb,
+        txId, proofImg: payProofBase64, status: 'pending', createdAt: new Date().toLocaleString()
       });
       if (!safeSetItem('jbs_pay_requests', paymentRequests)) {
         paymentRequests = prevReqs;
         return;
       }
 
-      if (typeof supabase !== 'undefined') {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session && session.user && session.user.email) {
-          const { error: sbErr } = await supabase
+      if (sbClient) {
+        const { data: { session } } = await sbClient.auth.getSession();
+        if (session?.user?.email) {
+          const { error: sbErr } = await sbClient
             .from('jbw_wallet_requests')
             .insert({
               id: reqId,
@@ -2988,55 +2743,24 @@ async function submitPaymentRequest() {
               method_or_dest: method,
               amount_htg: Math.round(pendingPurchaseDraft.htg)
             });
-
-          if (sbErr) {
-            console.warn('Supabase jbw_wallet_requests insert:', sbErr.message);
-          }
+          if (sbErr) console.warn('Supabase jbw_wallet_requests insert:', sbErr.message);
         }
       }
 
       const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
       if (adminUser) {
         notifications.unshift({
-          id: 'paynotif_' + Date.now(),
-          targetUserId: adminUser.id,
-          targetView: 'admin',
-          postId: '',
-          read: false,
+          id: 'paynotif_' + Date.now(), targetUserId: adminUser.id, targetView: 'admin',
+          postId: '', read: false,
           message: `💳 ${me.fullName} voye demann peman ${pendingPurchaseDraft.jb} JB (${pendingPurchaseDraft.htg} HTG) — ID: ${txId}. Klike pou wè.`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         safeSetItem('jbs_notifs', notifications);
       }
 
-      broadcastSync();
-      updateBadges();
-      cancelPaymentBox();
+      broadcastSync(); updateBadges(); cancelPaymentBox();
       document.getElementById('custom-htg-input').value = '';
-      updateCustomCalc();
-      renderPaymentRequests();
-      showToast('Demann peman voye bay Admin!');
-    
-      const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-      if (adminUser) {
-        notifications.unshift({
-          id: 'paynotif_' + Date.now(),
-          targetUserId: adminUser.id,
-          targetView: 'admin',
-          postId: '',
-          read: false,
-          message: `💳 ${me.fullName} voye demann peman ${pendingPurchaseDraft.jb} JB (${pendingPurchaseDraft.htg} HTG) — ID: ${txId}. Klike pou wè.`,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        safeSetItem('jbs_notifs', notifications);
-      }
-
-      broadcastSync();
-      updateBadges();
-      cancelPaymentBox();
-      document.getElementById('custom-htg-input').value = '';
-      updateCustomCalc();
-      renderPaymentRequests();
+      updateCustomCalc(); renderPaymentRequests();
       showToast('Demann peman voye bay Admin!');
     }
 
@@ -3049,11 +2773,8 @@ async function submitPaymentRequest() {
         buyer.jbBalance = (buyer.jbBalance || 0) + reqObj.jb;
         saveUsers();
         notifications.unshift({
-          id: 'appr_' + Date.now(),
-          targetUserId: buyer.id,
-          targetView: 'wallet',
-          postId: '',
-          read: false,
+          id: 'appr_' + Date.now(), targetUserId: buyer.id, targetView: 'wallet',
+          postId: '', read: false,
           message: `✅ Peman ou (${reqObj.jb} JB) valide pa Admin! Klike pou wè Bous JB ou.`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
@@ -3061,9 +2782,7 @@ async function submitPaymentRequest() {
       }
       reqObj.status = 'approved';
       safeSetItem('jbs_pay_requests', paymentRequests);
-      broadcastSync();
-      updateJBDisplays();
-      renderPaymentRequests();
+      broadcastSync(); updateJBDisplays(); renderPaymentRequests();
       if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminDashboard();
       showToast(`Peman valide! +${reqObj.jb} JB ajoute sou bous ${reqObj.userName}.`);
     }
@@ -3074,8 +2793,7 @@ async function submitPaymentRequest() {
       if (!reqObj || reqObj.status !== 'pending') return;
       reqObj.status = 'rejected';
       safeSetItem('jbs_pay_requests', paymentRequests);
-      broadcastSync();
-      renderPaymentRequests();
+      broadcastSync(); renderPaymentRequests();
       if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminDashboard();
       showToast('Demann peman rejte.');
     }
@@ -3084,10 +2802,7 @@ async function submitPaymentRequest() {
       const me = getCurrentUser();
       const canValidate = isCurrentUserAdmin();
       const cardEl = document.getElementById('wallet-admin-validation-card');
-      if (!canValidate) {
-        cardEl?.classList.add('hidden');
-        return;
-      }
+      if (!canValidate) { cardEl?.classList.add('hidden'); return; }
       cardEl?.classList.remove('hidden');
 
       const box = document.getElementById('payment-requests-list');
@@ -3103,7 +2818,7 @@ async function submitPaymentRequest() {
       box.innerHTML = paymentRequests.map(r => {
         const badgeColor = r.status === 'approved' ? 'var(--success)' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
         const statusLabel = r.status === 'approved' ? 'Validé' : (r.status === 'rejected' ? 'Rejte' : 'An atant Admin');
-        const adminBtns = (r.status === 'pending')
+        const adminBtns = r.status === 'pending'
           ? `<div class="row-flex" style="margin-top:6px;">
                <button class="btn btn-sm btn-whatsapp" onclick="approvePaymentRequest('${r.id}')">✅ Validé</button>
                <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest('${r.id}')">❌ Rejte</button>
@@ -3125,8 +2840,7 @@ async function submitPaymentRequest() {
     }
 
     function renderWallet() {
-      applyAdminVisibility();
-      updateJBDisplays();
+      applyAdminVisibility(); updateJBDisplays();
       document.getElementById('jb-packs-grid').innerHTML = JB_PACKS.map(pk => `
         <div class="pack-card">
           <div style="font-size:0.7rem;color:#93c5fd;">${escapeHTML(pk.label)}</div>
@@ -3138,7 +2852,6 @@ async function submitPaymentRequest() {
       renderPaymentRequests();
     }
 
-    // SHOT VIDEO, PÒS, CHAT, PWOFIL, MARKETPLACE, PAJ, GWOUP
     function publishShortVideo() {
       const me = getCurrentUser();
       const caption = document.getElementById('short-caption').value.trim();
@@ -3148,19 +2861,12 @@ async function submitPaymentRequest() {
       reader.onload = e => {
         const now = Date.now();
         const prevShorts = [...shortVideos];
-        shortVideos.unshift({
-          id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-          caption: caption || 'Shot Video', videoData: e.target.result, isLive: false, expiresAt: null, createdAt: new Date().toLocaleString()
-        });
-        if (!safeSetItem('jbs_shorts', shortVideos)) {
-          shortVideos = prevShorts;
-          return;
-        }
+        shortVideos.unshift({ id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar, caption: caption || 'Shot Video', videoData: e.target.result, isLive: false, expiresAt: null, createdAt: new Date().toLocaleString() });
+        if (!safeSetItem('jbs_shorts', shortVideos)) { shortVideos = prevShorts; return; }
         broadcastSync();
         document.getElementById('short-caption').value = '';
         document.getElementById('short-file-input').value = '';
-        renderShorts();
-        showToast('Shot Video pibliye!');
+        renderShorts(); showToast('Shot Video pibliye!');
       };
       reader.readAsDataURL(file);
     }
@@ -3168,10 +2874,7 @@ async function submitPaymentRequest() {
     function renderShorts() {
       cleanupExpiredLiveVideos();
       const box = document.getElementById('shorts-feed-list');
-      if (!shortVideos.length) {
-        box.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen Shot Video.</div>`;
-        return;
-      }
+      if (!shortVideos.length) { box.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen Shot Video.</div>`; return; }
       box.innerHTML = shortVideos.map(s => {
         const av = s.authorAvatar ? `<img src="${s.authorAvatar}">` : escapeHTML(s.authorName[0].toUpperCase());
         return `
@@ -3198,15 +2901,7 @@ async function submitPaymentRequest() {
     function pushNotification(targetUserId, postId, message, targetView = 'feed') {
       const me = getCurrentUser();
       if (!targetUserId || !me || targetUserId === me.id) return;
-      notifications.unshift({
-        id: 'notif_' + Date.now() + Math.random(),
-        targetUserId,
-        targetView,
-        postId,
-        read: false,
-        message,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
+      notifications.unshift({ id: 'notif_' + Date.now() + Math.random(), targetUserId, targetView, postId, read: false, message, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
       safeSetItem('jbs_notifs', notifications);
       updateBadges();
     }
@@ -3253,17 +2948,10 @@ async function submitPaymentRequest() {
         if (gObj) contextLabel = `Gwoup: ${gObj.name}`;
       }
 
-      const newPost = {
-        id: 'post_' + Date.now(), authorId, authorName, authorAvatar, isPro, category, contextLabel,
-        text, waContact, media: selectedMedia || '', mediaType: selectedMediaType,
-        isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
-      };
+      const newPost = { id: 'post_' + Date.now(), authorId, authorName, authorAvatar, isPro, category, contextLabel, text, waContact, media: selectedMedia || '', mediaType: selectedMediaType, isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString() };
       const prevPosts = [...posts];
       posts.unshift(newPost);
-      if (!safeSetItem('jbs_posts', posts)) {
-        posts = prevPosts;
-        return;
-      }
+      if (!safeSetItem('jbs_posts', posts)) { posts = prevPosts; return; }
       broadcastSync();
 
       users.forEach(u => {
@@ -3276,10 +2964,8 @@ async function submitPaymentRequest() {
       document.getElementById('post-wa-contact').value = '';
       document.getElementById('post-media-input').value = '';
       document.getElementById('media-preview-box').classList.add('hidden');
-      selectedMedia = null;
-      selectedMediaType = '';
-      renderFeed();
-      showToast('Pibliye!');
+      selectedMedia = null; selectedMediaType = '';
+      renderFeed(); showToast('Pibliye!');
     }
 
     function buildPostHTML(post) {
@@ -3297,13 +2983,9 @@ async function submitPaymentRequest() {
 
       let relationBtn = '';
       if (!isMe) {
-        if (isFriend) {
-          relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">✓ Zanmi</button>`;
-        } else if (post.isPro) {
-          relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${safeAuthorAttr}')">${isSubscribed ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
-        } else {
-          relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">➕ Zanmi</button>`;
-        }
+        if (isFriend) relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">✓ Zanmi</button>`;
+        else if (post.isPro) relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${safeAuthorAttr}')">🔔 Abòne</button>`;
+        else relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">➕ Zanmi</button>`;
         relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" title="Notifikasyon" onclick="toggleAuthorNotif('${post.authorId}', '${safeAuthorAttr}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
       }
 
@@ -3374,13 +3056,8 @@ async function submitPaymentRequest() {
     function renderFeed() {
       cleanupExpiredLiveVideos();
       const c = document.getElementById('feed-posts-container');
-      const list = activeFeedCategory === 'Tout'
-        ? posts
-        : posts.filter(p => (p.category || 'Kilti') === activeFeedCategory);
-      if (!list.length) {
-        c.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs nan kategori sa a.</div>`;
-        return;
-      }
+      const list = activeFeedCategory === 'Tout' ? posts : posts.filter(p => (p.category || 'Kilti') === activeFeedCategory);
+      if (!list.length) { c.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs nan kategori sa a.</div>`; return; }
       c.innerHTML = list.map(buildPostHTML).join('');
     }
 
@@ -3390,9 +3067,7 @@ async function submitPaymentRequest() {
       const i = p.likes.indexOf(me.id);
       if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`, 'feed'); }
       else p.likes.splice(i, 1);
-      safeSetItem('jbs_posts', posts);
-      broadcastSync();
-      renderFeed();
+      safeSetItem('jbs_posts', posts); broadcastSync(); renderFeed();
     }
 
     function toggleComments(postId) {
@@ -3407,8 +3082,7 @@ async function submitPaymentRequest() {
       if (!txt) return;
       const p = posts.find(x => x.id === postId);
       p.comments.push({ user: me.fullName, text: txt });
-      safeSetItem('jbs_posts', posts);
-      broadcastSync();
+      safeSetItem('jbs_posts', posts); broadcastSync();
       pushNotification(p.authorId, p.id, `${me.fullName} kòmante sou pòs ou a: "${txt.slice(0, 35)}". Klike pou wè.`, 'feed');
       renderFeed();
       document.getElementById(`cbox_${postId}`).style.display = 'block';
@@ -3419,8 +3093,7 @@ async function submitPaymentRequest() {
       const i = me.favorites.indexOf(postId);
       if (i === -1) { me.favorites.push(postId); showToast('⭐ Sove nan Favori'); }
       else { me.favorites.splice(i, 1); showToast('Retire nan Favori'); }
-      saveUsers();
-      renderFeed();
+      saveUsers(); renderFeed();
       if (!document.getElementById('view-favorites').classList.contains('hidden')) renderFavorites();
     }
 
@@ -3433,17 +3106,10 @@ async function submitPaymentRequest() {
       const me = getCurrentUser();
       const orig = posts.find(x => x.id === postId);
       if (!orig) return;
-      posts.unshift({
-        id: 'post_' + Date.now(), authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional', category: orig.category || 'Kilti', contextLabel: `Pataje • ${orig.authorName}`,
-        text: orig.text, waContact: orig.waContact || '', media: orig.media, mediaType: orig.mediaType,
-        isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
-      });
-      safeSetItem('jbs_posts', posts);
-      broadcastSync();
+      posts.unshift({ id: 'post_' + Date.now(), authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar, isPro: me.accountType === 'professional', category: orig.category || 'Kilti', contextLabel: `Pataje • ${orig.authorName}`, text: orig.text, waContact: orig.waContact || '', media: orig.media, mediaType: orig.mediaType, isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString() });
+      safeSetItem('jbs_posts', posts); broadcastSync();
       pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`, 'feed');
-      renderFeed();
-      showToast('Pòs pataje!');
+      renderFeed(); showToast('Pòs pataje!');
     }
 
     function toggleFriend(targetId, targetName) {
@@ -3453,9 +3119,7 @@ async function submitPaymentRequest() {
       else { me.friends.splice(i, 1); showToast(`Retire zanmi : ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
-      if (!document.getElementById('view-search').classList.contains('hidden')) {
-        renderSearchResults(document.getElementById('global-search').value);
-      }
+      if (!document.getElementById('view-search').classList.contains('hidden')) renderSearchResults(document.getElementById('global-search').value);
     }
 
     function toggleSubscribe(targetId, targetName) {
@@ -3465,9 +3129,7 @@ async function submitPaymentRequest() {
       else { me.following.splice(i, 1); showToast(`Dezabonman ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
-      if (!document.getElementById('view-search').classList.contains('hidden')) {
-        renderSearchResults(document.getElementById('global-search').value);
-      }
+      if (!document.getElementById('view-search').classList.contains('hidden')) renderSearchResults(document.getElementById('global-search').value);
     }
 
     function toggleAuthorNotif(authorId, authorName) {
@@ -3484,17 +3146,11 @@ async function submitPaymentRequest() {
       const sel = document.getElementById('chat-partner-select');
       const currentVal = preselectId || sel.value;
       const others = users.filter(u => u.id !== me.id);
-      sel.innerHTML = `<option value="">-- Chwazi yon itilizatè --</option>` + others.map(u =>
-        `<option value="${u.id}">${escapeHTML(u.fullName)} ${u.online ? '(Anliy)' : '(Pa anliy)'}</option>`
-      ).join('');
+      sel.innerHTML = `<option value="">-- Chwazi yon itilizatè --</option>` + others.map(u => `<option value="${u.id}">${escapeHTML(u.fullName)} ${u.online ? '(Anliy)' : '(Pa anliy)'}</option>`).join('');
       if (currentVal) sel.value = currentVal;
     }
 
-    function startChatWith(partnerId) {
-      openView('chat');
-      populateChatPartners(partnerId);
-      renderChatMessages();
-    }
+    function startChatWith(partnerId) { openView('chat'); populateChatPartners(partnerId); renderChatMessages(); }
 
     function sendPrivateMessage() {
       const me = getCurrentUser();
@@ -3503,34 +3159,19 @@ async function submitPaymentRequest() {
       const text = inp.value.trim();
       if (!partnerId) return showToast('Chwazi yon moun pou w ekri!');
       if (!text) return;
-      privateMessages.push({
-        id: 'dm_' + Date.now(), senderId: me.id, receiverId: partnerId, text,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
+      privateMessages.push({ id: 'dm_' + Date.now(), senderId: me.id, receiverId: partnerId, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
       safeSetItem('jbs_dm_messages', privateMessages);
-      inp.value = '';
-      renderChatMessages();
+      inp.value = ''; renderChatMessages();
     }
 
     function renderChatMessages() {
       const me = getCurrentUser();
       const partnerId = document.getElementById('chat-partner-select').value;
       const box = document.getElementById('chat-messages-list');
-      if (!partnerId) {
-        box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">Chwazi yon moun anlè a pou kòmanse yon dyalog prive.</div>`;
-        return;
-      }
-      const conv = privateMessages.filter(m =>
-        (m.senderId === me.id && m.receiverId === partnerId) || (m.senderId === partnerId && m.receiverId === me.id)
-      );
-      if (!conv.length) {
-        box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.8rem; margin:auto;">Poko gen mesaj ant nou. Voye premye mesaj la!</div>`;
-        return;
-      }
-      box.innerHTML = conv.map(m => {
-        const mine = m.senderId === me.id;
-        return `<div class="msg-bubble ${mine ? 'msg-sent' : 'msg-received'}"><div>${escapeHTML(m.text)}</div><div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${escapeHTML(m.time)}</div></div>`;
-      }).join('');
+      if (!partnerId) { box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">Chwazi yon moun anlè a pou kòmanse yon dyalog prive.</div>`; return; }
+      const conv = privateMessages.filter(m => (m.senderId === me.id && m.receiverId === partnerId) || (m.senderId === partnerId && m.receiverId === me.id));
+      if (!conv.length) { box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.8rem; margin:auto;">Poko gen mesaj ant nou. Voye premye mesaj la!</div>`; return; }
+      box.innerHTML = conv.map(m => `<div class="msg-bubble ${m.senderId === me.id ? 'msg-sent' : 'msg-received'}"><div>${escapeHTML(m.text)}</div><div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${escapeHTML(m.time)}</div></div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -3540,16 +3181,13 @@ async function submitPaymentRequest() {
       const others = users.filter(u => u.id !== me.id);
       if (!others.length) { list.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem;">Poko gen lòt manb sou aparèy sa a.</p>`; return; }
       list.innerHTML = others.map(u => {
-        const isFriend = me.friends.includes(u.id);
-        const isSub = me.following.includes(u.id);
-        const isPro = u.accountType === 'professional';
+        const isFriend = me.friends.includes(u.id), isSub = me.following.includes(u.id), isPro = u.accountType === 'professional';
         const statusText = u.online ? '🟢 Anliy' : '⚫ Pa anliy';
         const safeName = escapeHTML(u.fullName).replace(/'/g, '');
         let btnHTML = '';
         if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName}')">✓ Zanmi</button>`;
-        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
+        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName}')">🔔 Abòne</button>`;
         else btnHTML = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName}')">➕ Zanmi</button>`;
-
         return `
           <div class="person-item">
             <div class="row-flex clickable-author" onclick="openOtherProfile('${u.id}')">
@@ -3581,25 +3219,18 @@ async function submitPaymentRequest() {
       document.getElementById('other-prof-name').innerText = target.fullName;
       document.getElementById('other-prof-online-label').innerText = target.online ? '🟢 Anliy' : '⚫ Pa anliy';
       document.getElementById('other-prof-bio').innerText = target.bio || '';
-
-      const isFriend = me.friends.includes(target.id);
-      const isSub = me.following.includes(target.id);
-      const isPro = target.accountType === 'professional';
+      const isFriend = me.friends.includes(target.id), isSub = me.following.includes(target.id), isPro = target.accountType === 'professional';
       const safeName = escapeHTML(target.fullName).replace(/'/g, '');
       let actHtml = `<button class="btn btn-sm btn-outline" onclick="startChatWith('${target.id}')">💬 Ekri An Prive</button>`;
       if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${safeName}')">✓ Zanmi</button>`;
-      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${safeName}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
+      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${safeName}')">🔔 Abòne</button>`;
       else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${safeName}')">➕ Zanmi</button>`;
       document.getElementById('other-prof-actions').innerHTML = actHtml;
-
       document.getElementById('other-prof-privacy-box').innerHTML = target.profileLocked
         ? '🔒 Pwofil lock : Enfòmasyon pèsonèl yo kache.'
         : `🎂 Dat nesans: ${escapeHTML(target.dob)} • Sèks: ${escapeHTML(target.gender)}`;
-
       const targetPosts = posts.filter(p => p.authorId === target.id);
-      document.getElementById('other-prof-posts').innerHTML = targetPosts.length
-        ? targetPosts.map(buildPostHTML).join('')
-        : '<div class="card" style="text-align:center;color:var(--text-muted);">Pa gen pòs.</div>';
+      document.getElementById('other-prof-posts').innerHTML = targetPosts.length ? targetPosts.map(buildPostHTML).join('') : '<div class="card" style="text-align:center;color:var(--text-muted);">Pa gen pòs.</div>';
       openView('other-profile');
     }
 
@@ -3625,8 +3256,7 @@ async function submitPaymentRequest() {
       reader.onload = e => {
         me.avatar = e.target.result;
         posts.forEach(p => { if (p.authorId === me.id) p.authorAvatar = me.avatar; });
-        safeSetItem('jbs_posts', posts);
-        saveUsers(); renderProfile(); showToast('Foto pwofil ajou!');
+        safeSetItem('jbs_posts', posts); saveUsers(); renderProfile(); showToast('Foto pwofil ajou!');
       };
       reader.readAsDataURL(file);
     }
@@ -3635,7 +3265,7 @@ async function submitPaymentRequest() {
       const me = getCurrentUser();
       me.profileLocked = !me.profileLocked;
       saveUsers(); renderProfile(); openView('settings');
-      showToast(me.profileLocked ? 'Pwofil lock! Enfòmasyon pèsonèl yo kache.' : 'Pwofil debloke!');
+      showToast(me.profileLocked ? 'Pwofil lock!' : 'Pwofil debloke!');
     }
 
     function toggleEditProfile() {
@@ -3673,12 +3303,7 @@ async function submitPaymentRequest() {
       if (notify) showToast('Langaj chanje!');
     }
 
-    function quickChangeAcctType(val) {
-      const me = getCurrentUser();
-      me.accountType = val;
-      saveUsers();
-      showToast('Estati kont chanje!');
-    }
+    function quickChangeAcctType(val) { const me = getCurrentUser(); me.accountType = val; saveUsers(); showToast('Estati kont chanje!'); }
 
     function renderGames() {
       document.getElementById('games-grid').innerHTML = jbGamesList.map(g => `
@@ -3700,14 +3325,10 @@ async function submitPaymentRequest() {
       const waGroup = document.getElementById('mkt-wa-group').value.trim();
       const file = document.getElementById('mkt-img').files[0];
       if (!title || !price) return showToast('Mete non ak pri!');
-
       const finish = img => {
         const prevMarket = [...marketItems];
         marketItems.unshift({ id: 'm_' + Date.now(), sellerId: me.id, seller: me.fullName, title, price, desc, whatsapp, waGroup, img });
-        if (!safeSetItem('jbs_market', marketItems)) {
-          marketItems = prevMarket;
-          return;
-        }
+        if (!safeSetItem('jbs_market', marketItems)) { marketItems = prevMarket; return; }
         document.getElementById('mkt-title').value = '';
         document.getElementById('mkt-price').value = '';
         document.getElementById('mkt-desc').value = '';
@@ -3715,7 +3336,6 @@ async function submitPaymentRequest() {
         document.getElementById('mkt-wa-group').value = '';
         renderMarket(); showToast('Atik pibliye!');
       };
-
       if (file) { const r = new FileReader(); r.onload = e => finish(e.target.result); r.readAsDataURL(file); }
       else finish('');
     }
@@ -3728,7 +3348,6 @@ async function submitPaymentRequest() {
         if (directWa) btns += `<a class="btn btn-sm btn-whatsapp" href="${directWa}" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:4px;">📲 WhatsApp</a>`;
         if (m.waGroup) btns += `<a class="btn btn-sm btn-gold" href="${escapeHTML(m.waGroup)}" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:4px;">👥 Gwoup WA</a>`;
         if (m.sellerId && me && m.sellerId !== me.id) btns += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${m.sellerId}')" style="width:100%; margin-top:4px;">💬 JB Chat</button>`;
-
         return `
           <div class="market-card" style="text-align:left;">
             ${m.img ? `<img src="${m.img}" style="width:100%;height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;">` : ''}
@@ -3789,9 +3408,7 @@ async function submitPaymentRequest() {
     function renderFavorites() {
       const me = getCurrentUser();
       const favs = posts.filter(p => me.favorites.includes(p.id));
-      document.getElementById('favorites-posts-container').innerHTML = favs.length
-        ? favs.map(buildPostHTML).join('')
-        : '<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs sove.</div>';
+      document.getElementById('favorites-posts-container').innerHTML = favs.length ? favs.map(buildPostHTML).join('') : '<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs sove.</div>';
     }
 
     function updateBadges() {
@@ -3799,57 +3416,36 @@ async function submitPaymentRequest() {
       if (!me) return;
       const unreadCount = notifications.filter(n => n.targetUserId === me.id && !n.read).length;
       const nb = document.getElementById('notif-badge');
-      if (unreadCount > 0) {
-        nb.innerText = unreadCount;
-        nb.classList.remove('hidden');
-      } else {
-        nb.innerText = '0';
-        nb.classList.add('hidden');
-      }
+      if (unreadCount > 0) { nb.innerText = unreadCount; nb.classList.remove('hidden'); }
+      else { nb.innerText = '0'; nb.classList.add('hidden'); }
     }
 
     function markNotificationsRead() {
       const me = getCurrentUser();
       if (!me) return;
       let changed = false;
-      notifications.forEach(n => {
-        if (n.targetUserId === me.id && !n.read) {
-          n.read = true;
-          changed = true;
-        }
-      });
+      notifications.forEach(n => { if (n.targetUserId === me.id && !n.read) { n.read = true; changed = true; } });
       if (changed) safeSetItem('jbs_notifs', notifications);
       updateBadges();
     }
 
     function handleNotificationClick(postId, targetView) {
-      if (postId) {
-        jumpToPost(postId);
-        return;
-      }
-      if (targetView) {
-        openView(targetView);
-      }
+      if (postId) { jumpToPost(postId); return; }
+      if (targetView) openView(targetView);
     }
 
     function renderNotifications() {
       const me = getCurrentUser();
       const mine = notifications.filter(n => n.targetUserId === me.id);
       document.getElementById('notifications-list').innerHTML = mine.length
-        ? mine.map(n => `
-          <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="handleNotificationClick('${n.postId || ''}', '${n.targetView || ''}')">
-            <div>${escapeHTML(n.message)}</div>
-            <small style="color:var(--text-muted);">${escapeHTML(n.time)}</small>
-          </div>
-        `).join('')
+        ? mine.map(n => `<div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="handleNotificationClick('${n.postId || ''}', '${n.targetView || ''}')"><div>${escapeHTML(n.message)}</div><small style="color:var(--text-muted);">${escapeHTML(n.time)}</small></div>`).join('')
         : '<p style="color:var(--text-muted);font-size:0.82rem;text-align:center;">Pa gen notifikasyon.</p>';
     }
 
     function clearNotifications() {
       const me = getCurrentUser();
       notifications = notifications.filter(n => n.targetUserId !== me.id);
-      safeSetItem('jbs_notifs', notifications);
-      updateBadges(); renderNotifications();
+      safeSetItem('jbs_notifs', notifications); updateBadges(); renderNotifications();
     }
 
     function jumpToPost(postId) {
@@ -3857,59 +3453,11 @@ async function submitPaymentRequest() {
       openView('feed');
       setTimeout(() => {
         const el = document.getElementById(postId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.classList.add('highlight');
-          setTimeout(() => el.classList.remove('highlight'), 2500);
-        }
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('highlight'); setTimeout(() => el.classList.remove('highlight'), 2500); }
       }, 150);
     }
 
     if (currentUserId && getCurrentUser()) bootApp();
   </script>
-  <!-- 1. Bibliyotèk Supabase -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- 2. Koneksyon pwojè Supabase + Kontwòl Itilizatè -->
-<script>
-  const SUPABASE_URL = 'https://hjxbhjbjrctpmblcnagu.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_qmcjVRRm9QBok6OgZC7wCA_r4zD7wHK';
-
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  // Tcheke si gen yon itilizatè ki konekte sou sit la
-  async function verifyeSesyonItilizate() {
-    const { data: { session }, error } = await supabase.auth.getSession();
-
-    if (error) {
-      console.error('Erè pandan tcheke sesyon an:', error.message);
-      return null;
-    }
-
-    if (session && session.user) {
-      console.log('Itilizatè konekte:', session.user.email);
-      return session.user;
-    } else {
-      console.log('Vizitè pa konekte.');
-      return null;
-    }
-  }
-
-  // Dekonekte itilizatè a lè w bezwen
-  async function dekonekteItilizate() {
-    const { error } = await supabase.auth.signOut();
-    if (!error) {
-      console.log('Itilizatè dekonekte.');
-      window.location.reload();
-    }
-  }
-
-  // Koute chak fwa estati koneksyon an chanje (login / logout)
-  supabase.auth.onAuthStateChange((event, session) => {
-    console.log('Evènman Auth:', event, session?.user?.email || 'Pa gen sesyon');
-  });
-
-  verifyeSesyonItilizate();
-</script>
 </body>
 </html>
