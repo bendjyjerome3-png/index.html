@@ -28,11 +28,12 @@
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
-      padding-bottom: 35px;
+      padding-bottom: 40px;
     }
 
     header {
-      background: var(--card-bg);
+      background: rgba(17, 24, 39, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       position: sticky;
@@ -95,7 +96,9 @@
       background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-main);
       width: 33px; height: 33px; border-radius: 50%; display: flex; align-items: center;
       justify-content: center; cursor: pointer; position: relative; font-size: 0.92rem;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
+    .icon-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
     .badge-count {
       position: absolute; top: -4px; right: -4px; background: var(--danger);
       color: white; font-size: 0.65rem; font-weight: bold; padding: 2px 5px; border-radius: 10px;
@@ -108,13 +111,16 @@
     .q-item {
       background: none; border: none; color: var(--text-muted); display: flex;
       flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem;
-      cursor: pointer; padding: 4px 8px; border-radius: 8px;
+      cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: all 0.18s ease;
     }
     .q-item span.ico { font-size: 1.2rem; }
-    .q-item.active { color: var(--gold); background: rgba(251, 191, 36, 0.1); font-weight: bold; }
+    .q-item.active { color: var(--gold); background: rgba(251, 191, 36, 0.12); font-weight: bold; }
 
     .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
-    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 14px; }
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px; margin-bottom: 14px; transition: border-color 0.2s ease;
+    }
 
     input, textarea, select {
       width: 100%; padding: 10px 12px; margin: 7px 0; background: var(--bg-dark);
@@ -125,8 +131,9 @@
     .btn {
       padding: 9px 14px; border-radius: 8px; border: none; font-weight: 600;
       cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center;
-      justify-content: center; gap: 5px; text-decoration: none;
+      justify-content: center; gap: 5px; text-decoration: none; transition: transform 0.14s ease, opacity 0.18s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-primary {
       width: 100%; background: linear-gradient(45deg, var(--navy), var(--blue-bright));
       color: #fff; border: 1px solid var(--gold); margin-top: 8px;
@@ -136,6 +143,18 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
+
+    .category-filter-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .cat-pill {
+      background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+    }
+    .cat-pill.active {
+      background: var(--gold); color: #000; border-color: var(--gold);
+    }
 
     .banners-carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .banner-card {
@@ -168,6 +187,7 @@
     .post-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .author-info { display: flex; align-items: center; gap: 10px; }
     .pro-badge { background: rgba(37, 99, 235, 0.2); color: #60a5fa; border: 1px solid #3b82f6; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; }
+    .cat-badge { background: rgba(251, 191, 36, 0.14); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
     .live-badge { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; font-weight: bold; }
     .lock-badge { background: rgba(251, 191, 36, 0.15); color: var(--gold); border: 1px solid var(--gold); font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; display: inline-block; }
     .post-sub { font-size: 0.74rem; color: var(--text-muted); }
@@ -188,6 +208,7 @@
       background: none; border: none; color: var(--text-muted); padding: 6px 2px;
       border-radius: 6px; cursor: pointer; font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
+    .p-act-btn:hover { background: rgba(255, 255, 255, 0.04); }
     .p-act-btn.active-like { color: #f87171; font-weight: bold; }
     .p-act-btn.active-fav { color: var(--gold); font-weight: bold; }
 
@@ -196,336 +217,52 @@
 
     /* SÈN LIVE AN PLEN EKRAN */
     .live-box-fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
       background: radial-gradient(circle at top, #172554, #050811);
-      z-index: 400;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      z-index: 400; overflow: hidden; display: flex; flex-direction: column;
     }
-
-    .live-top-strip {
-      position: relative;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      gap: 6px;
-    }
-
-    .live-pill {
-      background: rgba(239, 68, 68, 0.88);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .live-filter-logo {
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      color: var(--gold);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .multi-battle-bar-wrap {
-      position: relative;
-      z-index: 20;
-      margin: 0 12px 6px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.4);
-      font-size: 0.72rem;
-    }
-
-    .battle-bar {
-      display: flex;
-      height: 8px;
-      border-radius: 6px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.18);
-      margin-top: 4px;
-    }
+    .live-top-strip { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; gap: 6px; }
+    .live-pill { background: rgba(239, 68, 68, 0.88); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .live-filter-logo { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(251, 191, 36, 0.65); color: var(--gold); font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .multi-battle-bar-wrap { position: relative; z-index: 20; margin: 0 12px 6px; padding: 5px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); font-size: 0.72rem; }
+    .battle-bar { display: flex; height: 8px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.18); margin-top: 4px; }
     .battle-side-a { background: #3b82f6; transition: width 0.3s; }
     .battle-side-b { background: #ef4444; transition: width 0.3s; }
-
-    .bonus-float-text {
-      text-align: center;
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.8rem;
-      margin-top: 4px;
-      text-shadow: 0 2px 6px #000;
-      animation: pulseBonus 0.7s infinite alternate;
-    }
-
-    @keyframes pulseBonus {
-      from { transform: scale(0.98); }
-      to { transform: scale(1.04); }
-    }
-
-    .live-media-grid {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .live-media-grid.has-participants {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .live-cam-slot {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .live-cam-slot video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .transparent-feed-overlay {
-      position: absolute;
-      left: 12px;
-      bottom: 66px;
-      width: 72%;
-      max-height: 165px;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 18;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 4px;
-    }
-
-    .frameless-line {
-      background: none !important;
-      border: none !important;
-      padding: 0;
-      font-size: 0.84rem;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
-      animation: riseFrameless 4.5s ease-out forwards;
-    }
-
-    @keyframes riseFrameless {
-      0% { opacity: 0; transform: translateY(10px); }
-      12% { opacity: 1; transform: translateY(0); }
-      82% { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-16px); }
-    }
-
-    .live-right-icons {
-      position: absolute;
-      right: 10px;
-      bottom: 70px;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .tk-circle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .live-bottom-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 25;
-      padding: 10px 12px;
-      background: rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tiny-gift-box-btn {
-      background: rgba(251, 191, 36, 0.22);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .live-drawer-sheet {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 58px;
-      max-height: 300px;
-      background: rgba(17, 24, 39, 0.96);
-      border-top: 2px solid var(--gold);
-      padding: 12px;
-      z-index: 40;
-      overflow-y: auto;
-    }
-
-    .gift-anim-stage {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 32;
-      overflow: hidden;
-    }
-
-    .ocean-ship-banner {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 20%;
-      height: 135px;
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, rgba(3, 105, 161, 0.58) 55%, rgba(8, 47, 73, 0.88) 100%);
-      overflow: hidden;
-      animation: oceanSceneFade 3.4s ease-in-out forwards;
-    }
-
-    .ocean-ship-runner {
-      position: absolute;
-      bottom: 32px;
-      left: -18%;
-      font-size: 3.4rem;
-      animation: sailAcrossOcean 3.4s linear forwards;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7));
-    }
-
-    .ocean-ship-caption {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-shadow: 0 2px 8px #000;
-      white-space: nowrap;
-    }
-
-    @keyframes sailAcrossOcean {
-      0% { left: -18%; transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
-      100% { left: 105%; transform: translateY(0) rotate(-1deg); }
-    }
-
-    @keyframes oceanSceneFade {
-      0% { opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    .royal-gift-anim {
-      position: absolute;
-      top: 22%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      color: var(--gold);
-      text-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 2px 8px #000;
-      animation: royalDrop 2.6s ease-out forwards;
-    }
-
-    @keyframes royalDrop {
-      0% { opacity: 0; transform: translate(-50%, -40px) scale(0.7); }
-      25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
-      80% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-50%, 20px) scale(0.95); }
-    }
-
-    .power-gift-anim {
-      position: absolute;
-      top: 34%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      color: #fde047;
-      text-shadow: 0 0 18px #ef4444, 0 2px 8px #000;
-      animation: powerBurst 2.4s ease-out forwards;
-    }
-
-    @keyframes powerBurst {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
-    }
-
-    .standard-gift-rise {
-      position: absolute;
-      bottom: 24%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      color: #fff;
-      text-shadow: 0 2px 8px #000;
-      animation: giftRiseClean 2.3s ease-out forwards;
-    }
-
-    @keyframes giftRiseClean {
-      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.8); }
-      20% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
-      100% { opacity: 0; transform: translate(-50%, -80px) scale(1); }
-    }
-
-    .gifts-50-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 7px;
-      max-height: 205px;
-      overflow-y: auto;
-      margin-top: 6px;
-    }
-    .gift-tile {
-      background: var(--bg-dark); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 5px; text-align: center; cursor: pointer;
-    }
+    .bonus-float-text { text-align: center; color: var(--gold); font-weight: 900; font-size: 0.8rem; margin-top: 4px; text-shadow: 0 2px 6px #000; animation: pulseBonus 0.7s infinite alternate; }
+    @keyframes pulseBonus { from { transform: scale(0.98); } to { transform: scale(1.04); } }
+    .live-media-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; }
+    .live-media-grid.has-participants { grid-template-columns: repeat(2, 1fr); }
+    .live-cam-slot { position: relative; width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .live-cam-slot video { width: 100%; height: 100%; object-fit: cover; }
+    .transparent-feed-overlay { position: absolute; left: 12px; bottom: 66px; width: 72%; max-height: 165px; overflow: hidden; pointer-events: none; z-index: 18; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .frameless-line { background: none !important; border: none !important; padding: 0; font-size: 0.84rem; color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85); animation: riseFrameless 4.5s ease-out forwards; }
+    @keyframes riseFrameless { 0% { opacity: 0; transform: translateY(10px); } 12% { opacity: 1; transform: translateY(0); } 82% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px); } }
+    .live-right-icons { position: absolute; right: 10px; bottom: 70px; z-index: 25; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .tk-circle-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .live-bottom-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tiny-gift-box-btn { background: rgba(251, 191, 36, 0.22); border: 1px solid var(--gold); color: var(--gold); width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; }
+    .live-drawer-sheet { position: absolute; left: 0; right: 0; bottom: 58px; max-height: 300px; background: rgba(17, 24, 39, 0.96); border-top: 2px solid var(--gold); padding: 12px; z-index: 40; overflow-y: auto; }
+    .gift-anim-stage { position: absolute; inset: 0; pointer-events: none; z-index: 32; overflow: hidden; }
+    .ocean-ship-banner { position: absolute; left: 0; right: 0; bottom: 20%; height: 135px; background: linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, rgba(3, 105, 161, 0.58) 55%, rgba(8, 47, 73, 0.88) 100%); overflow: hidden; animation: oceanSceneFade 3.4s ease-in-out forwards; }
+    .ocean-ship-runner { position: absolute; bottom: 32px; left: -18%; font-size: 3.4rem; animation: sailAcrossOcean 3.4s linear forwards; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7)); }
+    .ocean-ship-caption { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); color: #fff; font-weight: 800; font-size: 0.85rem; text-shadow: 0 2px 8px #000; white-space: nowrap; }
+    @keyframes sailAcrossOcean { 0% { left: -18%; transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } 100% { left: 105%; transform: translateY(0) rotate(-1deg); } }
+    @keyframes oceanSceneFade { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+    .royal-gift-anim { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); text-align: center; color: var(--gold); text-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 2px 8px #000; animation: royalDrop 2.6s ease-out forwards; }
+    @keyframes royalDrop { 0% { opacity: 0; transform: translate(-50%, -40px) scale(0.7); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 20px) scale(0.95); } }
+    .power-gift-anim { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #fde047; text-shadow: 0 0 18px #ef4444, 0 2px 8px #000; animation: powerBurst 2.4s ease-out forwards; }
+    @keyframes powerBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); } }
+    .standard-gift-rise { position: absolute; bottom: 24%; left: 50%; transform: translateX(-50%); text-align: center; color: #fff; text-shadow: 0 2px 8px #000; animation: giftRiseClean 2.3s ease-out forwards; }
+    @keyframes giftRiseClean { 0% { opacity: 0; transform: translate(-50%, 16px) scale(0.8); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -80px) scale(1); } }
+    .gifts-50-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 7px; max-height: 205px; overflow-y: auto; margin-top: 6px; }
+    .gift-tile { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 8px; padding: 7px 5px; text-align: center; cursor: pointer; }
     .gift-tile:hover { border-color: var(--gold); }
     .gift-tile .g-ico { font-size: 1.3rem; }
     .gift-tile .g-name { font-size: 0.72rem; font-weight: 700; display: block; margin-top: 2px; }
     .gift-tile .g-cost { font-size: 0.7rem; color: var(--gold); font-weight: 800; }
 
     /* BOUS JB */
-    .jb-paper-note {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #78350f 100%);
-      border: 2px solid var(--gold); border-radius: 10px; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .jb-paper-note { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #78350f 100%); border: 2px solid var(--gold); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
     .jb-note-stamp { background: var(--gold); color: #000; font-weight: 900; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
     .packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
     .pack-card { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
@@ -534,56 +271,32 @@
     .payment-modal-box { background: #0f172a; border: 2px solid var(--gold); border-radius: 12px; padding: 14px; margin-top: 12px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .game-card, .market-card, .menu-tile {
-      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center;
-    }
+    .game-card, .market-card, .menu-tile { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
     .game-card h4 { color: var(--gold); margin: 6px 0 3px; font-size: 0.95rem; }
     .game-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
-    .menu-tile { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 600; font-size: 0.88rem; }
-    .menu-tile:hover { border-color: var(--gold); }
+    .menu-tile { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 600; font-size: 0.88rem; transition: border-color 0.2s ease, transform 0.15s ease; }
+    .menu-tile:hover { border-color: var(--gold); transform: translateY(-2px); }
     .menu-tile span { font-size: 1.5rem; }
 
-    .profile-cover {
-      height: 100px; background: linear-gradient(90deg, var(--navy), #0f172a, var(--navy));
-      border-radius: 10px 10px 0 0; margin: -15px -15px 0 -15px; border-bottom: 2px solid var(--gold);
-    }
+    .profile-cover { height: 100px; background: linear-gradient(90deg, var(--navy), #0f172a, var(--navy)); border-radius: 10px 10px 0 0; margin: -15px -15px 0 -15px; border-bottom: 2px solid var(--gold); }
     .profile-avatar-wrap { position: relative; width: 80px; height: 80px; margin: -40px auto 8px; }
-    .edit-pic-btn {
-      position: absolute; bottom: 0; right: 0; background: var(--gold); color: #000;
-      border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
-      font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
-    }
+    .edit-pic-btn { position: absolute; bottom: 0; right: 0; background: var(--gold); color: #000; border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
 
     .person-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    .chat-messages-box {
-      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
-    }
+    .chat-messages-box { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 10px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
     .msg-bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.84rem; line-height: 1.35; }
     .msg-sent { align-self: flex-end; background: var(--navy); border: 1px solid var(--gold); color: #fff; }
     .msg-received { align-self: flex-start; background: #1f2937; color: var(--text-main); }
 
-    .admin-user-card {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+    .admin-user-card { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
     .admin-user-card:hover { border-color: var(--gold); }
-    .admin-detail-panel {
-      background: #0b1220;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0 14px;
-    }
+    .admin-detail-panel { background: #0b1220; border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin: 10px 0 14px; }
 
     #toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: var(--gold); color: #000; padding: 9px 16px; border-radius: 20px;
       font-weight: bold; font-size: 0.84rem; z-index: 999; display: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
     }
 
     .hidden { display: none !important; }
@@ -765,11 +478,18 @@
           <textarea id="post-text" rows="2" placeholder="Sa k ap pase? Pataje tèks, foto oswa videyo..."></textarea>
           <input type="text" id="post-wa-contact" placeholder="Opsyonèl: Nimewo oswa lyen WhatsApp pou kontakte w sou pòs sa a">
           <div class="row-flex between" style="margin-top: 8px; flex-wrap: wrap;">
-            <div class="row-flex">
+            <div class="row-flex" style="flex-wrap: wrap;">
               <label class="btn btn-sm btn-outline" style="cursor: pointer;">
                 📷 Foto / Videyo
                 <input type="file" id="post-media-input" accept="image/*,video/*" hidden onchange="previewMedia(event)">
               </label>
+              <select id="post-category" style="width: auto; margin: 0; padding: 5px 8px; font-size: 0.78rem;">
+                <option value="Kilti">🇭🇹 Kilti</option>
+                <option value="Mizik">🎵 Mizik</option>
+                <option value="Gaming">🎮 Gaming</option>
+                <option value="Biznis">💼 Biznis</option>
+                <option value="Nouvèl">📰 Nouvèl</option>
+              </select>
               <select id="post-context" style="width: auto; margin: 0; padding: 5px 8px; font-size: 0.78rem;">
                 <option value="personal">Pwofil Mwen</option>
               </select>
@@ -777,6 +497,15 @@
             <button class="btn btn-sm btn-gold" onclick="publishPost()" data-i18n="btn_publish">Pibliye</button>
           </div>
           <div id="media-preview-box" class="hidden" style="margin-top: 8px;"></div>
+        </div>
+
+        <div class="category-filter-bar" id="feed-category-bar">
+          <button type="button" class="cat-pill active" data-cat="Tout" onclick="setFeedCategory('Tout')">Tout</button>
+          <button type="button" class="cat-pill" data-cat="Mizik" onclick="setFeedCategory('Mizik')">🎵 Mizik</button>
+          <button type="button" class="cat-pill" data-cat="Gaming" onclick="setFeedCategory('Gaming')">🎮 Gaming</button>
+          <button type="button" class="cat-pill" data-cat="Biznis" onclick="setFeedCategory('Biznis')">💼 Biznis</button>
+          <button type="button" class="cat-pill" data-cat="Kilti" onclick="setFeedCategory('Kilti')">🇭🇹 Kilti</button>
+          <button type="button" class="cat-pill" data-cat="Nouvèl" onclick="setFeedCategory('Nouvèl')">📰 Nouvèl</button>
         </div>
 
         <div id="feed-posts-container"></div>
@@ -1364,18 +1093,45 @@
       { id: 50, name: 'Legann JB', icon: '🌟', cost: 5000, anim: 'royal' }
     ];
 
-    let users = JSON.parse(localStorage.getItem('jbs_users')) || [];
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function safeSetItem(key, value) {
+      try {
+        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+        return true;
+      } catch (err) {
+        showToast('Memwa aparèy la plen! Eseye yon foto/videyo ki pi lejè.');
+        return false;
+      }
+    }
+
+    function safeParse(key, fallback = []) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let users = safeParse('jbs_users', []);
     let currentUserId = localStorage.getItem('jbs_active_user_id') || null;
-    let posts = JSON.parse(localStorage.getItem('jbs_posts')) || [];
-    let shortVideos = JSON.parse(localStorage.getItem('jbs_shorts')) || [];
-    let pages = JSON.parse(localStorage.getItem('jbs_pages')) || [];
-    let groups = JSON.parse(localStorage.getItem('jbs_groups')) || [];
-    let marketItems = JSON.parse(localStorage.getItem('jbs_market')) || [];
-    let notifications = JSON.parse(localStorage.getItem('jbs_notifs')) || [];
-    let privateMessages = JSON.parse(localStorage.getItem('jbs_dm_messages')) || [];
-    let paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
-    let pendingRewards = JSON.parse(localStorage.getItem('jbs_pending_rewards')) || [];
-    let activeLives = JSON.parse(localStorage.getItem('jbs_active_lives')) || [];
+    let posts = safeParse('jbs_posts', []);
+    let shortVideos = safeParse('jbs_shorts', []);
+    let pages = safeParse('jbs_pages', []);
+    let groups = safeParse('jbs_groups', []);
+    let marketItems = safeParse('jbs_market', []);
+    let notifications = safeParse('jbs_notifs', []);
+    let privateMessages = safeParse('jbs_dm_messages', []);
+    let paymentRequests = safeParse('jbs_pay_requests', []);
+    let pendingRewards = safeParse('jbs_pending_rewards', []);
+    let activeLives = safeParse('jbs_active_lives', []);
+    let activeFeedCategory = 'Tout';
 
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('jb_social_sync') : null;
     if (syncChannel) {
@@ -1384,12 +1140,12 @@
     window.addEventListener('storage', () => reloadFromStorage());
 
     function reloadFromStorage() {
-      users = JSON.parse(localStorage.getItem('jbs_users')) || [];
-      posts = JSON.parse(localStorage.getItem('jbs_posts')) || [];
-      shortVideos = JSON.parse(localStorage.getItem('jbs_shorts')) || [];
-      paymentRequests = JSON.parse(localStorage.getItem('jbs_pay_requests')) || [];
-      notifications = JSON.parse(localStorage.getItem('jbs_notifs')) || [];
-      activeLives = JSON.parse(localStorage.getItem('jbs_active_lives')) || [];
+      users = safeParse('jbs_users', []);
+      posts = safeParse('jbs_posts', []);
+      shortVideos = safeParse('jbs_shorts', []);
+      paymentRequests = safeParse('jbs_pay_requests', []);
+      notifications = safeParse('jbs_notifs', []);
+      activeLives = safeParse('jbs_active_lives', []);
       if (getCurrentUser()) {
         updateBadges();
         renderActiveLivesDirectory();
@@ -1463,15 +1219,15 @@
       const now = Date.now();
       const beforePosts = posts.length;
       posts = posts.filter(p => !(p.isLive && p.expiresAt && now > p.expiresAt));
-      if (posts.length !== beforePosts) localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      if (posts.length !== beforePosts) safeSetItem('jbs_posts', posts);
 
       const beforeShorts = shortVideos.length;
       shortVideos = shortVideos.filter(s => !(s.isLive && s.expiresAt && now > s.expiresAt));
-      if (shortVideos.length !== beforeShorts) localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
+      if (shortVideos.length !== beforeShorts) safeSetItem('jbs_shorts', shortVideos);
 
       const beforeLives = activeLives.length;
       activeLives = activeLives.filter(l => now < l.expiresAt);
-      if (activeLives.length !== beforeLives) localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives));
+      if (activeLives.length !== beforeLives) safeSetItem('jbs_active_lives', activeLives);
     }
 
     function processMaturedRewards() {
@@ -1498,8 +1254,8 @@
       });
       if (changed) {
         saveUsers();
-        localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
-        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+        safeSetItem('jbs_pending_rewards', pendingRewards);
+        safeSetItem('jbs_notifs', notifications);
         updateBadges();
       }
     }
@@ -1620,7 +1376,7 @@
       };
 
       users.push(newUser);
-      localStorage.setItem('jbs_users', JSON.stringify(users));
+      safeSetItem('jbs_users', users);
       currentUserId = newUser.id;
       localStorage.setItem('jbs_active_user_id', currentUserId);
       broadcastSync();
@@ -1641,7 +1397,7 @@
       if (typeof found.jbBalance !== 'number') found.jbBalance = 0;
       if (!found.createdAt) found.createdAt = 'Pa disponib (ansyen kont)';
       found.online = true;
-      localStorage.setItem('jbs_users', JSON.stringify(users));
+      safeSetItem('jbs_users', users);
       currentUserId = found.id;
       localStorage.setItem('jbs_active_user_id', currentUserId);
       broadcastSync();
@@ -1653,7 +1409,7 @@
       const me = getCurrentUser();
       if (me) {
         me.online = false;
-        localStorage.setItem('jbs_users', JSON.stringify(users));
+        safeSetItem('jbs_users', users);
       }
       currentUserId = null;
       localStorage.removeItem('jbs_active_user_id');
@@ -1669,7 +1425,7 @@
     }
 
     function saveUsers() {
-      localStorage.setItem('jbs_users', JSON.stringify(users));
+      safeSetItem('jbs_users', users);
       broadcastSync();
     }
 
@@ -1707,12 +1463,12 @@
       reader.onload = e => {
         try {
           const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.users)) { users = data.users; localStorage.setItem('jbs_users', JSON.stringify(users)); }
-          if (Array.isArray(data.posts)) { posts = data.posts; localStorage.setItem('jbs_posts', JSON.stringify(posts)); }
-          if (Array.isArray(data.shortVideos)) { shortVideos = data.shortVideos; localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos)); }
-          if (Array.isArray(data.paymentRequests)) { paymentRequests = data.paymentRequests; localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests)); }
-          if (Array.isArray(data.notifications)) { notifications = data.notifications; localStorage.setItem('jbs_notifs', JSON.stringify(notifications)); }
-          if (Array.isArray(data.activeLives)) { activeLives = data.activeLives; localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives)); }
+          if (Array.isArray(data.users)) { users = data.users; safeSetItem('jbs_users', users); }
+          if (Array.isArray(data.posts)) { posts = data.posts; safeSetItem('jbs_posts', posts); }
+          if (Array.isArray(data.shortVideos)) { shortVideos = data.shortVideos; safeSetItem('jbs_shorts', shortVideos); }
+          if (Array.isArray(data.paymentRequests)) { paymentRequests = data.paymentRequests; safeSetItem('jbs_pay_requests', paymentRequests); }
+          if (Array.isArray(data.notifications)) { notifications = data.notifications; safeSetItem('jbs_notifs', notifications); }
+          if (Array.isArray(data.activeLives)) { activeLives = data.activeLives; safeSetItem('jbs_active_lives', activeLives); }
           broadcastSync();
           updateBadges();
           renderAdminDashboard();
@@ -1847,11 +1603,13 @@
     }
 
     function enterLiveRoom(hostName, modeLabel = 'Live') {
+      const safeHost = escapeHTML(hostName);
+      const safeMode = escapeHTML(modeLabel);
       document.getElementById('watching-host-badge').innerText = `🔴 ${hostName}`;
       document.getElementById('room-host-title').innerText = `${hostName} — ${modeLabel}`;
       document.getElementById('room-status-sub').innerText = `W ap gade espas Live ${hostName}. Ou ka like, kòmante, voye kado, oswa klike 📷 pou limen pwòp kamera ou.`;
       openView('camera');
-      pushFramelessOverlayLine(`👀 Ou antre sou Live <b>${hostName}</b>`);
+      pushFramelessOverlayLine(`👀 Ou antre sou Live <b>${safeHost}</b> (${safeMode})`);
     }
 
     function registerCurrentLiveSession(title = '', mode = 'live_video') {
@@ -1869,7 +1627,7 @@
         startedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         expiresAt: now + SEVEN_DAYS_MS
       });
-      localStorage.setItem('jbs_active_lives', JSON.stringify(activeLives));
+      safeSetItem('jbs_active_lives', activeLives);
       broadcastSync();
       renderActiveLivesDirectory();
     }
@@ -1888,10 +1646,10 @@
           <div class="person-item" style="padding:7px 0;">
             <div>
               <span class="live-badge">LIVE</span>
-              <strong style="margin-left:5px;">${l.hostName}</strong>
-              <div style="font-size:0.74rem; color:var(--text-muted);">${l.title} • Depi ${l.startedAt}</div>
+              <strong style="margin-left:5px;">${escapeHTML(l.hostName)}</strong>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHTML(l.title)} • Depi ${escapeHTML(l.startedAt)}</div>
             </div>
-            <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${l.hostName.replace(/'/g, '')}', '${l.title.replace(/'/g, '')}')">Gade Live</button>
+            <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${escapeHTML(l.hostName).replace(/'/g, '')}', '${escapeHTML(l.title).replace(/'/g, '')}')">Gade Live</button>
           </div>
         `).join('');
       }
@@ -1901,12 +1659,12 @@
           <div class="person-item" style="padding:7px 0;">
             <div>
               <span class="pro-badge">${u.online ? '🟢 ANLIY' : '⚫ MANB'}</span>
-              <strong style="margin-left:5px;">${u.fullName}</strong>
-              <div style="font-size:0.73rem; color:var(--text-muted);">${u.email}</div>
+              <strong style="margin-left:5px;">${escapeHTML(u.fullName)}</strong>
+              <div style="font-size:0.73rem; color:var(--text-muted);">${escapeHTML(u.email)}</div>
             </div>
             <div class="row-flex">
               <button class="btn btn-sm btn-outline" onclick="openOtherProfile('${u.id}')">Pwofil</button>
-              <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${u.fullName.replace(/'/g, '')}', 'Sal Live')">Gade Live</button>
+              <button class="btn btn-sm btn-gold" onclick="enterLiveRoom('${escapeHTML(u.fullName).replace(/'/g, '')}', 'Sal Live')">Gade Live</button>
             </div>
           </div>
         `).join('');
@@ -1952,7 +1710,7 @@
       const matchedPages = pages.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
       const matchedGroups = groups.filter(g => g.name.toLowerCase().includes(q.toLowerCase()));
 
-      let html = `<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Non ki sanble ak "${q}" : ${matchedUsers.length}</div>`;
+      let html = `<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Non ki sanble ak "${escapeHTML(q)}" : ${matchedUsers.length}</div>`;
 
       if (matchedUsers.length) {
         html += matchedUsers.map(u => {
@@ -1960,15 +1718,16 @@
           const isFriend = me && me.friends.includes(u.id);
           const isSub = me && me.following.includes(u.id);
           const isPro = u.accountType === 'professional';
+          const safeName = escapeHTML(u.fullName);
 
           let relButtons = '';
           if (!isMe && me) {
             if (isFriend) {
-              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${u.fullName}')">Ami(e)</button>`;
+              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">Ami(e)</button>`;
             } else if (isPro) {
-              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${u.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
+              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName.replace(/'/g, '')}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
             } else {
-              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${u.fullName}')">Mande zanmi</button>`;
+              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">Mande zanmi</button>`;
             }
             relButtons += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${u.id}')">💬 Mesaj</button>`;
           }
@@ -1977,11 +1736,11 @@
             <div class="person-item">
               <div class="row-flex clickable-author" onclick="openOtherProfile('${u.id}')">
                 <div class="avatar-wrap">
-                  <div class="avatar">${u.avatar ? `<img src="${u.avatar}">` : u.firstName[0].toUpperCase()}</div>
+                  <div class="avatar">${u.avatar ? `<img src="${u.avatar}">` : escapeHTML(u.firstName[0].toUpperCase())}</div>
                   <span class="status-dot ${u.online ? 'dot-online' : 'dot-offline'}"></span>
                 </div>
                 <div>
-                  <strong>${u.fullName}</strong>
+                  <strong>${safeName}</strong>
                   <div style="font-size:0.73rem; color:var(--text-muted);">${u.online ? '🟢 Anliy' : '⚫ Pa anliy'} • ${isPro ? 'Pwofesyonèl' : 'Pèsonèl'}</div>
                 </div>
               </div>
@@ -1993,14 +1752,14 @@
           `;
         }).join('');
       } else {
-        html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${q}" sou aparèy sa a.</p>`;
+        html += `<p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:8px;">Pa gen okenn non ki sanble ak "${escapeHTML(q)}" sou aparèy sa a.</p>`;
       }
 
       matchedPages.forEach(p => {
-        html += `<div class="comment-row">📄 Paj: <b>${p.name}</b> (${p.category})</div>`;
+        html += `<div class="comment-row">📄 Paj: <b>${escapeHTML(p.name)}</b> (${escapeHTML(p.category)})</div>`;
       });
       matchedGroups.forEach(g => {
-        html += `<div class="comment-row">👥 Gwoup: <b>${g.name}</b> (${g.privacy})</div>`;
+        html += `<div class="comment-row">👥 Gwoup: <b>${escapeHTML(g.name)}</b> (${escapeHTML(g.privacy)})</div>`;
       });
 
       box.innerHTML = html;
@@ -2022,6 +1781,14 @@
     function clearSearch() {
       document.getElementById('global-search').value = '';
       openView('feed');
+    }
+
+    function setFeedCategory(cat) {
+      activeFeedCategory = cat;
+      document.querySelectorAll('#feed-category-bar .cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderFeed();
     }
 
     function renderAdminDashboard() {
@@ -2057,10 +1824,10 @@
         return `
           <div class="comment-row" style="border-left:3px solid ${badgeColor};">
             <div class="row-flex between">
-              <strong>💳 ${r.userName} (${r.userEmail || ''}) — ${r.jb} JB (${r.htg} HTG)</strong>
+              <strong>💳 ${escapeHTML(r.userName)} (${escapeHTML(r.userEmail || '')}) — ${r.jb} JB (${r.htg} HTG)</strong>
               <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
             </div>
-            <div style="font-size:0.74rem; color:var(--text-muted);">${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHTML(r.method)} | ID: <b>${escapeHTML(r.txId)}</b> | ${escapeHTML(r.createdAt)}</div>
             ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:90px; border-radius:6px; margin-top:5px;">` : ''}
             ${btns}
           </div>
@@ -2071,7 +1838,7 @@
     function getUserStatusBadgeText(u) {
       if (u.blocked) return `<span style="color:var(--danger); font-weight:800;">🚫 BLOKE</span>`;
       if (u.restrictedUntil && Date.now() < u.restrictedUntil) {
-        return `<span style="color:var(--gold); font-weight:800;">⏳ RETRIKSYON (${u.restrictionLabel || 'Aktif'})</span>`;
+        return `<span style="color:var(--gold); font-weight:800;">⏳ RETRIKSYON (${escapeHTML(u.restrictionLabel || 'Aktif')})</span>`;
       }
       return `<span style="color:var(--success); font-weight:700;">✅ Aktif</span>`;
     }
@@ -2084,8 +1851,8 @@
         <div class="admin-user-card" onclick="selectAdminUser('${u.id}')">
           <div class="row-flex between">
             <div>
-              <strong style="color:var(--gold);">#${idx + 1} ${u.fullName}</strong>
-              <div style="font-size:0.75rem; color:var(--text-muted);">📧 ${u.email} • 🎂 ${u.dob || 'N/A'}</div>
+              <strong style="color:var(--gold);">#${idx + 1} ${escapeHTML(u.fullName)}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">📧 ${escapeHTML(u.email)} • 🎂 ${escapeHTML(u.dob || 'N/A')}</div>
             </div>
             <div style="text-align:right; font-size:0.75rem;">
               ${getUserStatusBadgeText(u)}
@@ -2157,13 +1924,13 @@
           <button class="btn btn-sm btn-outline" onclick="selectedAdminUserId=null; renderAdminSelectedUserPanel();">✕</button>
         </div>
         <div style="font-size:0.82rem; line-height:1.55;">
-          <div><b>Non Konplè :</b> ${u.fullName}</div>
-          <div><b>Imel :</b> ${u.email}</div>
-          <div><b>Modpas :</b> <span style="color:var(--gold);">${u.password}</span></div>
-          <div><b>Dat li fèt :</b> ${u.dob || 'Pa presize'} (${u.gender || ''})</div>
-          <div><b>Dat li kreye kont lan :</b> ${u.createdAt || 'Pa disponib'}</div>
+          <div><b>Non Konplè :</b> ${escapeHTML(u.fullName)}</div>
+          <div><b>Imel :</b> ${escapeHTML(u.email)}</div>
+          <div><b>Modpas :</b> <span style="color:var(--gold);">${escapeHTML(u.password)}</span></div>
+          <div><b>Dat li fèt :</b> ${escapeHTML(u.dob || 'Pa presize')} (${escapeHTML(u.gender || '')})</div>
+          <div><b>Dat li kreye kont lan :</b> ${escapeHTML(u.createdAt || 'Pa disponib')}</div>
           <div><b>Bous JB :</b> ${u.jbBalance || 0} JB</div>
-          <div><b>Estati :</b> ${getUserStatusBadgeText(u)} ${u.restrictedUntil ? `(Jiska ${new Date(u.restrictedUntil).toLocaleString()})` : ''}</div>
+          <div><b>Estati :</b> ${getUserStatusBadgeText(u)} ${u.restrictedUntil ? `(Jiska ${escapeHTML(new Date(u.restrictedUntil).toLocaleString())})` : ''}</div>
         </div>
         ${buildModerationControlsHTML(u)}
       `;
@@ -2237,7 +2004,7 @@
 
       const foundUser = users.find(u => u.email.toLowerCase() === qEmail);
       if (!foundUser) {
-        box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">Okenn kont pa koresponn ak imel "${qEmail}".</div>`;
+        box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">Okenn kont pa koresponn ak imel "${escapeHTML(qEmail)}".</div>`;
         return;
       }
 
@@ -2248,16 +2015,16 @@
 
       let activityHtml = '';
       userPosts.forEach(p => {
-        activityHtml += `<div class="comment-row">📝 <b>Pòs (${p.createdAt}):</b> ${p.text || '[Medya]'}</div>`;
+        activityHtml += `<div class="comment-row">📝 <b>Pòs (${escapeHTML(p.createdAt)}):</b> ${escapeHTML(p.text || '[Medya]')}</div>`;
       });
       userShorts.forEach(s => {
-        activityHtml += `<div class="comment-row">🎬 <b>Shot/Live (${s.createdAt}):</b> ${s.caption}</div>`;
+        activityHtml += `<div class="comment-row">🎬 <b>Shot/Live (${escapeHTML(s.createdAt)}):</b> ${escapeHTML(s.caption)}</div>`;
       });
       userMsgs.forEach(m => {
-        activityHtml += `<div class="comment-row">💬 <b>Chat (${m.time}):</b> ${m.text}</div>`;
+        activityHtml += `<div class="comment-row">💬 <b>Chat (${escapeHTML(m.time)}):</b> ${escapeHTML(m.text)}</div>`;
       });
       userPays.forEach(r => {
-        activityHtml += `<div class="comment-row">💳 <b>Peman (${r.createdAt}):</b> ${r.jb} JB / ${r.htg} HTG — ${r.status}</div>`;
+        activityHtml += `<div class="comment-row">💳 <b>Peman (${escapeHTML(r.createdAt)}):</b> ${r.jb} JB / ${r.htg} HTG — ${escapeHTML(r.status)}</div>`;
       });
       if (!activityHtml) {
         activityHtml = `<div style="font-size:0.76rem; color:var(--text-muted);">Itilizatè sa a poko gen aktivite anrejistre.</div>`;
@@ -2266,8 +2033,8 @@
       box.innerHTML = `
         <div class="admin-detail-panel" style="margin:6px 0 0;">
           <div style="font-size:0.82rem; line-height:1.5;">
-            <div><b style="color:var(--gold);">Kont Jwenn :</b> ${foundUser.fullName} (${foundUser.email})</div>
-            <div><b>Modpas :</b> ${foundUser.password} | <b>Dat fèt :</b> ${foundUser.dob || 'N/A'} | <b>Kreye :</b> ${foundUser.createdAt || 'N/A'}</div>
+            <div><b style="color:var(--gold);">Kont Jwenn :</b> ${escapeHTML(foundUser.fullName)} (${escapeHTML(foundUser.email)})</div>
+            <div><b>Modpas :</b> ${escapeHTML(foundUser.password)} | <b>Dat fèt :</b> ${escapeHTML(foundUser.dob || 'N/A')} | <b>Kreye :</b> ${escapeHTML(foundUser.createdAt || 'N/A')}</div>
             <div><b>Estati :</b> ${getUserStatusBadgeText(foundUser)}</div>
           </div>
           ${buildModerationControlsHTML(foundUser)}
@@ -2294,12 +2061,12 @@
       if (!wasOpen && el) el.classList.remove('hidden');
     }
 
-    function pushFramelessOverlayLine(text) {
+    function pushFramelessOverlayLine(htmlText) {
       const box = document.getElementById('transparent-feed-overlay');
       if (!box) return;
       const line = document.createElement('div');
       line.className = 'frameless-line';
-      line.innerHTML = text;
+      line.innerHTML = htmlText;
       box.appendChild(line);
       while (box.children.length > 5) box.removeChild(box.firstChild);
       setTimeout(() => line.remove(), 4500);
@@ -2307,17 +2074,17 @@
 
     function sendLiveLike() {
       const me = getCurrentUser();
-      pushFramelessOverlayLine(`❤️ <b>${me.fullName}</b> voye yon like`);
+      pushFramelessOverlayLine(`❤️ <b>${escapeHTML(me.fullName)}</b> voye yon like`);
     }
 
     function sendLiveShare() {
       const me = getCurrentUser();
-      pushFramelessOverlayLine(`🔄 <b>${me.fullName}</b> pataje Live la`);
+      pushFramelessOverlayLine(`🔄 <b>${escapeHTML(me.fullName)}</b> pataje Live la`);
     }
 
     function sendLiveEmoji(emo) {
       const me = getCurrentUser();
-      pushFramelessOverlayLine(`${emo} <b>${me.fullName}</b>`);
+      pushFramelessOverlayLine(`${escapeHTML(emo)} <b>${escapeHTML(me.fullName)}</b>`);
       closeLiveDrawers();
     }
 
@@ -2326,7 +2093,7 @@
       const inp = document.getElementById('live-comment-input');
       const txt = inp.value.trim();
       if (!txt) return;
-      pushFramelessOverlayLine(`<b>${me.fullName}:</b> ${txt}`);
+      pushFramelessOverlayLine(`<b>${escapeHTML(me.fullName)}:</b> ${escapeHTML(txt)}`);
       inp.value = '';
       closeLiveDrawers();
     }
@@ -2334,12 +2101,13 @@
     function triggerSpecialGiftAnimation(senderName, giftObj, multText = '') {
       const stage = document.getElementById('gift-anim-stage');
       if (!stage) return;
+      const safeSender = escapeHTML(senderName);
 
       if (giftObj.anim === 'vessel') {
         const scene = document.createElement('div');
         scene.className = 'ocean-ship-banner';
         scene.innerHTML = `
-          <div class="ocean-ship-caption">🌊 ${giftObj.name} (${giftObj.cost} JB${multText}) • ${senderName}</div>
+          <div class="ocean-ship-caption">🌊 ${giftObj.name} (${giftObj.cost} JB${multText}) • ${safeSender}</div>
           <div class="ocean-ship-runner">${giftObj.icon}</div>
         `;
         stage.appendChild(scene);
@@ -2353,7 +2121,7 @@
         roy.innerHTML = `
           <div style="font-size:2.9rem;">${giftObj.icon}</div>
           <div style="font-size:0.92rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-          <div style="font-size:0.76rem; color:#fff;">${senderName}</div>
+          <div style="font-size:0.76rem; color:#fff;">${safeSender}</div>
         `;
         stage.appendChild(roy);
         setTimeout(() => roy.remove(), 2600);
@@ -2366,7 +2134,7 @@
         pow.innerHTML = `
           <div style="font-size:3rem;">${giftObj.icon}</div>
           <div style="font-size:0.92rem; font-weight:900;">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-          <div style="font-size:0.76rem; color:#fff;">${senderName}</div>
+          <div style="font-size:0.76rem; color:#fff;">${safeSender}</div>
         `;
         stage.appendChild(pow);
         setTimeout(() => pow.remove(), 2400);
@@ -2378,7 +2146,7 @@
       std.innerHTML = `
         <div style="font-size:2.2rem;">${giftObj.icon}</div>
         <div style="font-size:0.84rem; font-weight:800; color:var(--gold);">${giftObj.name} (${giftObj.cost} JB${multText})</div>
-        <div style="font-size:0.74rem;">${senderName}</div>
+        <div style="font-size:0.74rem;">${safeSender}</div>
       `;
       stage.appendChild(std);
       setTimeout(() => std.remove(), 2300);
@@ -2434,9 +2202,9 @@
             releaseAt: baseEndTime + FIFTEEN_MIN_MS,
             claimed: false
           });
-          localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
+          safeSetItem('jbs_pending_rewards', pendingRewards);
         }
-        pushFramelessOverlayLine(`${giftObj.icon} <b>${me.fullName}</b> voye ${giftObj.name}${multLabel}`);
+        pushFramelessOverlayLine(`${giftObj.icon} <b>${escapeHTML(me.fullName)}</b> voye ${giftObj.name}${multLabel}`);
       } else {
         const sharePct = battleEnded ? 0 : 0.30;
         const receiverShare = Math.round(giftObj.cost * sharePct * 100) / 100;
@@ -2449,9 +2217,9 @@
             releaseAt: baseEndTime + FIFTEEN_MIN_MS,
             claimed: false
           });
-          localStorage.setItem('jbs_pending_rewards', JSON.stringify(pendingRewards));
+          safeSetItem('jbs_pending_rewards', pendingRewards);
         }
-        pushFramelessOverlayLine(`${giftObj.icon} <b>${me.fullName}</b> voye ${giftObj.name}`);
+        pushFramelessOverlayLine(`${giftObj.icon} <b>${escapeHTML(me.fullName)}</b> voye ${giftObj.name}`);
       }
 
       closeLiveDrawers();
@@ -2597,7 +2365,7 @@
 
         showToast(isVoiceOnly ? 'Mikwo limen!' : 'Kamera limen!');
       } catch (err) {
-        showToast('Verifye pèmisyon kamera/mikwo.');
+        showToast('Verifye pèmisyon kamera/mikwo (oswa itilize HTTPS).');
       }
     }
 
@@ -2697,22 +2465,31 @@
       if (mode === 'live_voice') modeTag = '🎙️ Live VoiceChat (7 jou)';
       if (mode === 'live_game') modeTag = '🎮 Live Games (7 jou)';
       const caption = title || `${modeTag} • ${filterName}`;
+      const category = mode === 'live_game' ? 'Gaming' : 'Kilti';
 
-      shortVideos.unshift({
+      const newShort = {
         id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
         caption, videoData: recordedVideoBase64, isLive, expiresAt, createdAt: new Date().toLocaleString()
-      });
-      localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
-
-      posts.unshift({
+      };
+      const newPost = {
         id: 'post_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional', contextLabel: `${modeTag} • ${filterName}`,
+        isPro: me.accountType === 'professional', category, contextLabel: `${modeTag} • ${filterName}`,
         text: caption, waContact: '', media: recordedVideoBase64, mediaType: 'video',
         isLive, expiresAt, likes: [], comments: [], createdAt: new Date().toLocaleString()
-      });
-      localStorage.setItem('jbs_posts', JSON.stringify(posts));
-      broadcastSync();
+      };
 
+      const prevShorts = [...shortVideos];
+      const prevPosts = [...posts];
+      shortVideos.unshift(newShort);
+      posts.unshift(newPost);
+
+      if (!safeSetItem('jbs_shorts', shortVideos) || !safeSetItem('jbs_posts', posts)) {
+        shortVideos = prevShorts;
+        posts = prevPosts;
+        return;
+      }
+
+      broadcastSync();
       recordedVideoBase64 = '';
       document.getElementById('cam-title-input').value = '';
       document.getElementById('cam-recorded-playback').classList.add('hidden');
@@ -2792,6 +2569,7 @@
       if (!payProofBase64) return showToast('Voye foto prèv peman an!');
 
       const reqId = 'pay_' + Date.now();
+      const prevReqs = [...paymentRequests];
       paymentRequests.unshift({
         id: reqId,
         userId: me.id,
@@ -2806,7 +2584,10 @@
         status: 'pending',
         createdAt: new Date().toLocaleString()
       });
-      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      if (!safeSetItem('jbs_pay_requests', paymentRequests)) {
+        paymentRequests = prevReqs;
+        return;
+      }
 
       const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
       if (adminUser) {
@@ -2819,7 +2600,7 @@
           message: `💳 ${me.fullName} voye demann peman ${pendingPurchaseDraft.jb} JB (${pendingPurchaseDraft.htg} HTG) — ID: ${txId}. Klike pou wè.`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
-        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+        safeSetItem('jbs_notifs', notifications);
       }
 
       broadcastSync();
@@ -2848,10 +2629,10 @@
           message: `✅ Peman ou (${reqObj.jb} JB) valide pa Admin! Klike pou wè Bous JB ou.`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
-        localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+        safeSetItem('jbs_notifs', notifications);
       }
       reqObj.status = 'approved';
-      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      safeSetItem('jbs_pay_requests', paymentRequests);
       broadcastSync();
       updateJBDisplays();
       renderPaymentRequests();
@@ -2864,7 +2645,7 @@
       const reqObj = paymentRequests.find(r => r.id === reqId);
       if (!reqObj || reqObj.status !== 'pending') return;
       reqObj.status = 'rejected';
-      localStorage.setItem('jbs_pay_requests', JSON.stringify(paymentRequests));
+      safeSetItem('jbs_pay_requests', paymentRequests);
       broadcastSync();
       renderPaymentRequests();
       if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminDashboard();
@@ -2902,11 +2683,11 @@
         return `
           <div class="comment-row" style="border-left:3px solid ${badgeColor};">
             <div class="row-flex between" style="flex-wrap:wrap;">
-              <strong>${r.userName} • ${r.jb} JB (${r.htg} HTG)</strong>
+              <strong>${escapeHTML(r.userName)} • ${r.jb} JB (${r.htg} HTG)</strong>
               <span style="font-size:0.72rem; color:${badgeColor}; font-weight:700;">${statusLabel}</span>
             </div>
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-              Mwayen: ${r.method} | ID: <b>${r.txId}</b> | ${r.createdAt}
+              Mwayen: ${escapeHTML(r.method)} | ID: <b>${escapeHTML(r.txId)}</b> | ${escapeHTML(r.createdAt)}
             </div>
             ${r.proofImg ? `<img src="${r.proofImg}" style="max-height:95px; border-radius:6px; margin-top:6px; display:block;">` : ''}
             ${adminBtns}
@@ -2920,10 +2701,10 @@
       updateJBDisplays();
       document.getElementById('jb-packs-grid').innerHTML = JB_PACKS.map(pk => `
         <div class="pack-card">
-          <div style="font-size:0.7rem;color:#93c5fd;">${pk.label}</div>
+          <div style="font-size:0.7rem;color:#93c5fd;">${escapeHTML(pk.label)}</div>
           <strong>${pk.jb} JB</strong>
           <span>Pri: ${pk.htg} HTG</span>
-          <button class="btn btn-sm btn-gold" style="width:100%;" onclick="openPaymentBoxFor(${pk.htg}, ${pk.jb}, '${pk.label}')">Achte</button>
+          <button class="btn btn-sm btn-gold" style="width:100%;" onclick="openPaymentBoxFor(${pk.htg}, ${pk.jb}, '${escapeHTML(pk.label)}')">Achte</button>
         </div>
       `).join('');
       renderPaymentRequests();
@@ -2938,11 +2719,15 @@
       const reader = new FileReader();
       reader.onload = e => {
         const now = Date.now();
+        const prevShorts = [...shortVideos];
         shortVideos.unshift({
           id: 'short_' + now, authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
           caption: caption || 'Shot Video', videoData: e.target.result, isLive: false, expiresAt: null, createdAt: new Date().toLocaleString()
         });
-        localStorage.setItem('jbs_shorts', JSON.stringify(shortVideos));
+        if (!safeSetItem('jbs_shorts', shortVideos)) {
+          shortVideos = prevShorts;
+          return;
+        }
         broadcastSync();
         document.getElementById('short-caption').value = '';
         document.getElementById('short-file-input').value = '';
@@ -2960,7 +2745,7 @@
         return;
       }
       box.innerHTML = shortVideos.map(s => {
-        const av = s.authorAvatar ? `<img src="${s.authorAvatar}">` : s.authorName[0].toUpperCase();
+        const av = s.authorAvatar ? `<img src="${s.authorAvatar}">` : escapeHTML(s.authorName[0].toUpperCase());
         return `
           <div class="post-card">
             <div class="post-header">
@@ -2968,14 +2753,14 @@
                 <div class="avatar">${av}</div>
                 <div>
                   <div class="row-flex" style="gap:5px;">
-                    <strong>${s.authorName}</strong>
+                    <strong>${escapeHTML(s.authorName)}</strong>
                     ${s.isLive ? '<span class="live-badge">LIVE • 7J</span>' : '<span class="pro-badge">SHOT</span>'}
                   </div>
-                  <div class="post-sub">${s.createdAt}</div>
+                  <div class="post-sub">${escapeHTML(s.createdAt)}</div>
                 </div>
               </div>
             </div>
-            <div style="margin-bottom:8px;">${s.caption}</div>
+            <div style="margin-bottom:8px;">${escapeHTML(s.caption)}</div>
             <video src="${s.videoData}" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" class="post-media"></video>
           </div>
         `;
@@ -2990,11 +2775,11 @@
         targetUserId,
         targetView,
         postId,
-        message,
         read: false,
+        message,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+      safeSetItem('jbs_notifs', notifications);
       updateBadges();
     }
 
@@ -3019,14 +2804,15 @@
       if (!me) return;
       const sel = document.getElementById('post-context');
       sel.innerHTML = `<option value="personal">Pwofil Mwen</option>`;
-      pages.filter(p => p.ownerId === me.id).forEach(p => { sel.innerHTML += `<option value="page_${p.id}">Paj: ${p.name}</option>`; });
-      groups.forEach(g => { sel.innerHTML += `<option value="group_${g.id}">Gwoup: ${g.name}</option>`; });
+      pages.filter(p => p.ownerId === me.id).forEach(p => { sel.innerHTML += `<option value="page_${p.id}">Paj: ${escapeHTML(p.name)}</option>`; });
+      groups.forEach(g => { sel.innerHTML += `<option value="group_${g.id}">Gwoup: ${escapeHTML(g.name)}</option>`; });
     }
 
     function publishPost() {
       const me = getCurrentUser();
       const text = document.getElementById('post-text').value.trim();
       const waContact = document.getElementById('post-wa-contact').value.trim();
+      const category = document.getElementById('post-category').value || 'Kilti';
       const contextVal = document.getElementById('post-context').value;
       if (!text && !selectedMedia) return showToast('Ekri yon mesaj oswa mete foto/videyo!');
 
@@ -3040,12 +2826,16 @@
       }
 
       const newPost = {
-        id: 'post_' + Date.now(), authorId, authorName, authorAvatar, isPro, contextLabel,
+        id: 'post_' + Date.now(), authorId, authorName, authorAvatar, isPro, category, contextLabel,
         text, waContact, media: selectedMedia || '', mediaType: selectedMediaType,
         isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
       };
+      const prevPosts = [...posts];
       posts.unshift(newPost);
-      localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      if (!safeSetItem('jbs_posts', posts)) {
+        posts = prevPosts;
+        return;
+      }
       broadcastSync();
 
       users.forEach(u => {
@@ -3074,16 +2864,18 @@
       const isNotifOn = me.notifyFrom.includes(post.authorId);
       const authorUser = users.find(u => u.id === post.authorId);
       const isOnline = authorUser ? !!authorUser.online : false;
+      const safeAuthorName = escapeHTML(post.authorName);
+      const safeAuthorAttr = safeAuthorName.replace(/'/g, '');
 
       let relationBtn = '';
       if (!isMe) {
-        if (isFriend) relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Ami(e)</button>`;
-        else if (post.isPro) relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${post.authorName}')">${isSubscribed ? 'Abòne ✓' : 'Abòne'}</button>`;
-        else relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${post.authorName}')">Demann zanmi</button>`;
-        relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" onclick="toggleAuthorNotif('${post.authorId}', '${post.authorName}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
+        if (isFriend) relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">Ami(e)</button>`;
+        else if (post.isPro) relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${safeAuthorAttr}')">${isSubscribed ? 'Abòne ✓' : 'Abòne'}</button>`;
+        else relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">Demann zanmi</button>`;
+        relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" onclick="toggleAuthorNotif('${post.authorId}', '${safeAuthorAttr}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
       }
 
-      const avatarHTML = post.authorAvatar ? `<img src="${post.authorAvatar}">` : post.authorName[0].toUpperCase();
+      const avatarHTML = post.authorAvatar ? `<img src="${post.authorAvatar}">` : escapeHTML(post.authorName[0].toUpperCase());
       let mediaHTML = '';
       if (post.media) {
         mediaHTML = post.mediaType === 'video'
@@ -3091,7 +2883,7 @@
           : `<div class="media-frame"><img src="${post.media}" class="post-media"><button type="button" class="dl-photo-btn" onclick="downloadPhoto('${post.media}', 'jb-${post.id}.jpg')">📥 Telechaje</button></div>`;
       }
 
-      const commentsHTML = post.comments.map(c => `<div class="comment-row"><strong style="color:var(--gold)">${c.user}:</strong> ${c.text}</div>`).join('');
+      const commentsHTML = post.comments.map(c => `<div class="comment-row"><strong style="color:var(--gold)">${escapeHTML(c.user)}:</strong> ${escapeHTML(c.text)}</div>`).join('');
       const openAuthorAttr = authorUser ? `onclick="openOtherProfile('${authorUser.id}')"` : '';
       const waUrl = formatWhatsAppURL(post.waContact, `Bonjou ${post.authorName}, mwen wè pòs ou a sou JB-SOCIAL.`);
 
@@ -3099,9 +2891,11 @@
       if (!isMe) {
         contactStripHTML = `<div class="contact-strip">`;
         if (authorUser) contactStripHTML += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${authorUser.id}')">💬 Ekri An Prive</button>`;
-        if (waUrl) contactStripHTML += `<a class="btn btn-sm btn-whatsapp" href="${waUrl}" target="_blank">📲 Kontak WhatsApp</a>`;
+        if (waUrl) contactStripHTML += `<a class="btn btn-sm btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">📲 Kontak WhatsApp</a>`;
         contactStripHTML += `</div>`;
       }
+
+      const catLabel = post.category ? `<span class="cat-badge">${escapeHTML(post.category)}</span>` : '';
 
       return `
         <div class="post-card" id="${post.id}">
@@ -3113,16 +2907,17 @@
               </div>
               <div>
                 <div class="row-flex clickable-author" style="gap:5px; flex-wrap:wrap;" ${openAuthorAttr}>
-                  <strong>${post.authorName}</strong>
+                  <strong>${safeAuthorName}</strong>
+                  ${catLabel}
                   ${post.isPro ? '<span class="pro-badge">Pwofesyonèl</span>' : ''}
                   ${post.isLive ? '<span class="live-badge">LIVE • 7J</span>' : ''}
                 </div>
-                <div class="post-sub">${post.contextLabel ? post.contextLabel + ' • ' : ''}${post.createdAt}</div>
+                <div class="post-sub">${post.contextLabel ? escapeHTML(post.contextLabel) + ' • ' : ''}${escapeHTML(post.createdAt)}</div>
               </div>
             </div>
             <div class="post-follow-tools">${relationBtn}</div>
           </div>
-          <div style="white-space: pre-wrap; line-height: 1.45;">${post.text}</div>
+          <div style="white-space: pre-wrap; line-height: 1.45;">${escapeHTML(post.text)}</div>
           ${mediaHTML}
           ${contactStripHTML}
           <div class="post-stats"><span>❤️ ${post.likes.length}</span><span>💬 ${post.comments.length}</span></div>
@@ -3136,7 +2931,7 @@
           <div class="comments-box" id="cbox_${post.id}">
             ${commentsHTML}
             <div class="row-flex" style="margin-top:6px;">
-              <input type="text" id="cin_${post.id}" placeholder="Kòmante..." style="margin:0;padding:7px;">
+              <input type="text" id="cin_${post.id}" placeholder="Kòmante..." style="margin:0;padding:7px;" onkeydown="if(event.key==='Enter') addComment('${post.id}')">
               <button class="btn btn-sm btn-gold" onclick="addComment('${post.id}')">Voye</button>
             </div>
           </div>
@@ -3147,7 +2942,14 @@
     function renderFeed() {
       cleanupExpiredLiveVideos();
       const c = document.getElementById('feed-posts-container');
-      c.innerHTML = posts.length ? posts.map(buildPostHTML).join('') : '';
+      const list = activeFeedCategory === 'Tout'
+        ? posts
+        : posts.filter(p => (p.category || 'Kilti') === activeFeedCategory);
+      if (!list.length) {
+        c.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs nan kategori sa a.</div>`;
+        return;
+      }
+      c.innerHTML = list.map(buildPostHTML).join('');
     }
 
     function toggleLike(postId) {
@@ -3156,7 +2958,7 @@
       const i = p.likes.indexOf(me.id);
       if (i === -1) { p.likes.push(me.id); pushNotification(p.authorId, p.id, `${me.fullName} like pòs ou a. Klike pou wè.`, 'feed'); }
       else p.likes.splice(i, 1);
-      localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      safeSetItem('jbs_posts', posts);
       broadcastSync();
       renderFeed();
     }
@@ -3173,7 +2975,7 @@
       if (!txt) return;
       const p = posts.find(x => x.id === postId);
       p.comments.push({ user: me.fullName, text: txt });
-      localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      safeSetItem('jbs_posts', posts);
       broadcastSync();
       pushNotification(p.authorId, p.id, `${me.fullName} kòmante sou pòs ou a: "${txt.slice(0, 35)}". Klike pou wè.`, 'feed');
       renderFeed();
@@ -3200,11 +3002,11 @@
       if (!orig) return;
       posts.unshift({
         id: 'post_' + Date.now(), authorId: me.id, authorName: me.fullName, authorAvatar: me.avatar,
-        isPro: me.accountType === 'professional', contextLabel: `Pataje • ${orig.authorName}`,
+        isPro: me.accountType === 'professional', category: orig.category || 'Kilti', contextLabel: `Pataje • ${orig.authorName}`,
         text: orig.text, waContact: orig.waContact || '', media: orig.media, mediaType: orig.mediaType,
         isLive: false, expiresAt: null, likes: [], comments: [], createdAt: new Date().toLocaleString()
       });
-      localStorage.setItem('jbs_posts', JSON.stringify(posts));
+      safeSetItem('jbs_posts', posts);
       broadcastSync();
       pushNotification(orig.authorId, orig.id, `${me.fullName} pataje pòs ou a. Klike pou wè.`, 'feed');
       renderFeed();
@@ -3250,7 +3052,7 @@
       const currentVal = preselectId || sel.value;
       const others = users.filter(u => u.id !== me.id);
       sel.innerHTML = `<option value="">-- Chwazi yon itilizatè --</option>` + others.map(u =>
-        `<option value="${u.id}">${u.fullName} ${u.online ? '(Anliy)' : '(Pa anliy)'}</option>`
+        `<option value="${u.id}">${escapeHTML(u.fullName)} ${u.online ? '(Anliy)' : '(Pa anliy)'}</option>`
       ).join('');
       if (currentVal) sel.value = currentVal;
     }
@@ -3272,7 +3074,7 @@
         id: 'dm_' + Date.now(), senderId: me.id, receiverId: partnerId, text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      localStorage.setItem('jbs_dm_messages', JSON.stringify(privateMessages));
+      safeSetItem('jbs_dm_messages', privateMessages);
       inp.value = '';
       renderChatMessages();
     }
@@ -3294,7 +3096,7 @@
       }
       box.innerHTML = conv.map(m => {
         const mine = m.senderId === me.id;
-        return `<div class="msg-bubble ${mine ? 'msg-sent' : 'msg-received'}"><div>${m.text}</div><div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${m.time}</div></div>`;
+        return `<div class="msg-bubble ${mine ? 'msg-sent' : 'msg-received'}"><div>${escapeHTML(m.text)}</div><div style="font-size:0.65rem; opacity:0.75; margin-top:2px; text-align:right;">${escapeHTML(m.time)}</div></div>`;
       }).join('');
       box.scrollTop = box.scrollHeight;
     }
@@ -3309,20 +3111,21 @@
         const isSub = me.following.includes(u.id);
         const isPro = u.accountType === 'professional';
         const statusText = u.online ? '🟢 Anliy' : '⚫ Pa anliy';
+        const safeName = escapeHTML(u.fullName).replace(/'/g, '');
         let btnHTML = '';
-        if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${u.fullName}')">Ami(e)</button>`;
-        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${u.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
-        else btnHTML = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${u.fullName}')">Demann zanmi</button>`;
+        if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName}')">Ami(e)</button>`;
+        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
+        else btnHTML = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName}')">Demann zanmi</button>`;
 
         return `
           <div class="person-item">
             <div class="row-flex clickable-author" onclick="openOtherProfile('${u.id}')">
               <div class="avatar-wrap">
-                <div class="avatar">${u.avatar ? `<img src="${u.avatar}">` : u.firstName[0].toUpperCase()}</div>
+                <div class="avatar">${u.avatar ? `<img src="${u.avatar}">` : escapeHTML(u.firstName[0].toUpperCase())}</div>
                 <span class="status-dot ${u.online ? 'dot-online' : 'dot-offline'}"></span>
               </div>
               <div>
-                <strong>${u.fullName}</strong>
+                <strong>${escapeHTML(u.fullName)}</strong>
                 <div style="font-size:0.74rem; color:${u.online ? 'var(--success)' : 'var(--text-muted)'};">${statusText}</div>
               </div>
             </div>
@@ -3340,7 +3143,7 @@
       const target = users.find(u => u.id === userId);
       if (!target) return;
       viewingUserId = userId;
-      document.getElementById('other-prof-avatar').innerHTML = target.avatar ? `<img src="${target.avatar}">` : target.firstName[0].toUpperCase();
+      document.getElementById('other-prof-avatar').innerHTML = target.avatar ? `<img src="${target.avatar}">` : escapeHTML(target.firstName[0].toUpperCase());
       document.getElementById('other-prof-dot').className = `status-dot ${target.online ? 'dot-online' : 'dot-offline'}`;
       document.getElementById('other-prof-name').innerText = target.fullName;
       document.getElementById('other-prof-online-label').innerText = target.online ? '🟢 Anliy' : '⚫ Pa anliy';
@@ -3349,15 +3152,16 @@
       const isFriend = me.friends.includes(target.id);
       const isSub = me.following.includes(target.id);
       const isPro = target.accountType === 'professional';
+      const safeName = escapeHTML(target.fullName).replace(/'/g, '');
       let actHtml = `<button class="btn btn-sm btn-outline" onclick="startChatWith('${target.id}')">💬 Ekri An Prive</button>`;
-      if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${target.fullName}')">Ami(e)</button>`;
-      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${target.fullName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
-      else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${target.fullName}')">Demann zanmi</button>`;
+      if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${safeName}')">Ami(e)</button>`;
+      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${safeName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
+      else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${safeName}')">Demann zanmi</button>`;
       document.getElementById('other-prof-actions').innerHTML = actHtml;
 
       document.getElementById('other-prof-privacy-box').innerHTML = target.profileLocked
         ? '🔒 Pwofil lock : Enfòmasyon pèsonèl yo kache.'
-        : `🎂 Dat nesans: ${target.dob} • Sèks: ${target.gender}`;
+        : `🎂 Dat nesans: ${escapeHTML(target.dob)} • Sèks: ${escapeHTML(target.gender)}`;
 
       const targetPosts = posts.filter(p => p.authorId === target.id);
       document.getElementById('other-prof-posts').innerHTML = targetPosts.length
@@ -3375,7 +3179,7 @@
       document.getElementById('prof-lock-badge').classList.toggle('hidden', !me.profileLocked);
       document.getElementById('btn-toggle-lock').innerText = me.profileLocked ? '🔓 Debloke Pwofil' : '🔒 Lock Pwofil';
       document.getElementById('prof-personal-info').innerText = `🎂 ${me.dob} • ${me.gender} • 👥 ${me.friends.length} Zanmi`;
-      document.getElementById('prof-avatar-display').innerHTML = me.avatar ? `<img src="${me.avatar}">` : me.firstName[0].toUpperCase();
+      document.getElementById('prof-avatar-display').innerHTML = me.avatar ? `<img src="${me.avatar}">` : escapeHTML(me.firstName[0].toUpperCase());
       const myPosts = posts.filter(p => p.authorId === me.id);
       document.getElementById('profile-posts-container').innerHTML = myPosts.length ? myPosts.map(buildPostHTML).join('') : '';
     }
@@ -3388,7 +3192,7 @@
       reader.onload = e => {
         me.avatar = e.target.result;
         posts.forEach(p => { if (p.authorId === me.id) p.authorAvatar = me.avatar; });
-        localStorage.setItem('jbs_posts', JSON.stringify(posts));
+        safeSetItem('jbs_posts', posts);
         saveUsers(); renderProfile(); showToast('Foto pwofil ajou!');
       };
       reader.readAsDataURL(file);
@@ -3447,9 +3251,9 @@
       document.getElementById('games-grid').innerHTML = jbGamesList.map(g => `
         <div class="game-card">
           <div style="font-size:2rem;">${g.icon}</div>
-          <h4>${g.name}</h4>
-          <p>${g.desc}</p>
-          <button class="btn btn-sm btn-gold" onclick="showToast('${g.name} : poko kode')">${g.name}</button>
+          <h4>${escapeHTML(g.name)}</h4>
+          <p>${escapeHTML(g.desc)}</p>
+          <button class="btn btn-sm btn-gold" onclick="showToast('${escapeHTML(g.name)} : poko kode')">${escapeHTML(g.name)}</button>
         </div>
       `).join('');
     }
@@ -3465,8 +3269,12 @@
       if (!title || !price) return showToast('Mete non ak pri!');
 
       const finish = img => {
+        const prevMarket = [...marketItems];
         marketItems.unshift({ id: 'm_' + Date.now(), sellerId: me.id, seller: me.fullName, title, price, desc, whatsapp, waGroup, img });
-        localStorage.setItem('jbs_market', JSON.stringify(marketItems));
+        if (!safeSetItem('jbs_market', marketItems)) {
+          marketItems = prevMarket;
+          return;
+        }
         document.getElementById('mkt-title').value = '';
         document.getElementById('mkt-price').value = '';
         document.getElementById('mkt-desc').value = '';
@@ -3484,17 +3292,17 @@
       document.getElementById('market-items-grid').innerHTML = marketItems.map(m => {
         const directWa = formatWhatsAppURL(m.whatsapp, `Bonjou ${m.seller}, mwen enterese ak pwodwi "${m.title}" (${m.price} HTG) sou JB-SOCIAL.`);
         let btns = '';
-        if (directWa) btns += `<a class="btn btn-sm btn-whatsapp" href="${directWa}" target="_blank" style="width:100%; margin-top:4px;">📲 WhatsApp</a>`;
-        if (m.waGroup) btns += `<a class="btn btn-sm btn-gold" href="${m.waGroup}" target="_blank" style="width:100%; margin-top:4px;">👥 Gwoup WA</a>`;
+        if (directWa) btns += `<a class="btn btn-sm btn-whatsapp" href="${directWa}" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:4px;">📲 WhatsApp</a>`;
+        if (m.waGroup) btns += `<a class="btn btn-sm btn-gold" href="${escapeHTML(m.waGroup)}" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:4px;">👥 Gwoup WA</a>`;
         if (m.sellerId && me && m.sellerId !== me.id) btns += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${m.sellerId}')" style="width:100%; margin-top:4px;">💬 JB Chat</button>`;
 
         return `
           <div class="market-card" style="text-align:left;">
             ${m.img ? `<img src="${m.img}" style="width:100%;height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;">` : ''}
-            <strong style="color:var(--gold);">${m.price} HTG</strong>
-            <h4>${m.title}</h4>
-            <p style="font-size:0.75rem;color:var(--text-muted);">${m.desc}</p>
-            <div style="font-size:0.7rem;color:#93c5fd;margin-bottom:4px;">Machann: ${m.seller}</div>
+            <strong style="color:var(--gold);">${escapeHTML(m.price)} HTG</strong>
+            <h4>${escapeHTML(m.title)}</h4>
+            <p style="font-size:0.75rem;color:var(--text-muted);">${escapeHTML(m.desc)}</p>
+            <div style="font-size:0.7rem;color:#93c5fd;margin-bottom:4px;">Machann: ${escapeHTML(m.seller)}</div>
             ${btns}
           </div>
         `;
@@ -3508,7 +3316,7 @@
       const desc = document.getElementById('page-desc').value.trim();
       if (!name) return showToast('Mete non paj la!');
       pages.unshift({ id: Date.now().toString(), ownerId: me.id, name, category, desc });
-      localStorage.setItem('jbs_pages', JSON.stringify(pages));
+      safeSetItem('jbs_pages', pages);
       document.getElementById('page-name').value = '';
       document.getElementById('page-desc').value = '';
       updatePostContextDropdown(); renderPages(); showToast('Paj kreye!');
@@ -3517,7 +3325,7 @@
     function renderPages() {
       document.getElementById('pages-list').innerHTML = pages.map(p => `
         <div class="card row-flex between">
-          <div><strong>${p.name}</strong> <span class="pro-badge">${p.category}</span><p style="font-size:0.78rem;color:var(--text-muted);">${p.desc}</p></div>
+          <div><strong>${escapeHTML(p.name)}</strong> <span class="pro-badge">${escapeHTML(p.category)}</span><p style="font-size:0.78rem;color:var(--text-muted);">${escapeHTML(p.desc)}</p></div>
           <button class="btn btn-sm btn-gold" onclick="showToast('Lyen paj kopye!')">Envite</button>
         </div>
       `).join('');
@@ -3530,7 +3338,7 @@
       const desc = document.getElementById('group-desc').value.trim();
       if (!name) return showToast('Mete non gwoup la!');
       groups.unshift({ id: Date.now().toString(), ownerId: me.id, name, privacy, desc });
-      localStorage.setItem('jbs_groups', JSON.stringify(groups));
+      safeSetItem('jbs_groups', groups);
       document.getElementById('group-name').value = '';
       document.getElementById('group-desc').value = '';
       updatePostContextDropdown(); renderGroups(); showToast('Gwoup kreye!');
@@ -3539,7 +3347,7 @@
     function renderGroups() {
       document.getElementById('groups-list').innerHTML = groups.map(g => `
         <div class="card row-flex between">
-          <div><strong>${g.name}</strong> <span class="pro-badge">${g.privacy}</span><p style="font-size:0.78rem;color:var(--text-muted);">${g.desc}</p></div>
+          <div><strong>${escapeHTML(g.name)}</strong> <span class="pro-badge">${escapeHTML(g.privacy)}</span><p style="font-size:0.78rem;color:var(--text-muted);">${escapeHTML(g.desc)}</p></div>
           <button class="btn btn-sm btn-gold" onclick="showToast('Lyen gwoup kopye!')">Envite</button>
         </div>
       `).join('');
@@ -3575,7 +3383,7 @@
           changed = true;
         }
       });
-      if (changed) localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+      if (changed) safeSetItem('jbs_notifs', notifications);
       updateBadges();
     }
 
@@ -3595,8 +3403,8 @@
       document.getElementById('notifications-list').innerHTML = mine.length
         ? mine.map(n => `
           <div class="comment-row" style="cursor:pointer;border-left:3px solid var(--gold);" onclick="handleNotificationClick('${n.postId || ''}', '${n.targetView || ''}')">
-            <div>${n.message}</div>
-            <small style="color:var(--text-muted);">${n.time}</small>
+            <div>${escapeHTML(n.message)}</div>
+            <small style="color:var(--text-muted);">${escapeHTML(n.time)}</small>
           </div>
         `).join('')
         : '<p style="color:var(--text-muted);font-size:0.82rem;text-align:center;">Pa gen notifikasyon.</p>';
@@ -3605,7 +3413,7 @@
     function clearNotifications() {
       const me = getCurrentUser();
       notifications = notifications.filter(n => n.targetUserId !== me.id);
-      localStorage.setItem('jbs_notifs', JSON.stringify(notifications));
+      safeSetItem('jbs_notifs', notifications);
       updateBadges(); renderNotifications();
     }
 
