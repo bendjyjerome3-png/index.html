@@ -2947,7 +2947,7 @@
       reader.readAsDataURL(file);
     }
 
-    function submitPaymentRequest() {
+async function submitPaymentRequest() {
       const me = getCurrentUser();
       if (!pendingPurchaseDraft) return showToast('Chwazi yon pake oswa montan an premye!');
       const method = document.getElementById('pay-method-select').value;
@@ -2976,6 +2976,47 @@
         return;
       }
 
+      if (typeof supabase !== 'undefined') {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session && session.user && session.user.email) {
+          const { error: sbErr } = await supabase
+            .from('jbw_wallet_requests')
+            .insert({
+              id: reqId,
+              user_email: session.user.email,
+              req_type: 'jb_topup',
+              method_or_dest: method,
+              amount_htg: Math.round(pendingPurchaseDraft.htg)
+            });
+
+          if (sbErr) {
+            console.warn('Supabase jbw_wallet_requests insert:', sbErr.message);
+          }
+        }
+      }
+
+      const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      if (adminUser) {
+        notifications.unshift({
+          id: 'paynotif_' + Date.now(),
+          targetUserId: adminUser.id,
+          targetView: 'admin',
+          postId: '',
+          read: false,
+          message: `💳 ${me.fullName} voye demann peman ${pendingPurchaseDraft.jb} JB (${pendingPurchaseDraft.htg} HTG) — ID: ${txId}. Klike pou wè.`,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        safeSetItem('jbs_notifs', notifications);
+      }
+
+      broadcastSync();
+      updateBadges();
+      cancelPaymentBox();
+      document.getElementById('custom-htg-input').value = '';
+      updateCustomCalc();
+      renderPaymentRequests();
+      showToast('Demann peman voye bay Admin!');
+    
       const adminUser = users.find(u => u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
       if (adminUser) {
         notifications.unshift({
