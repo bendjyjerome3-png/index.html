@@ -144,6 +144,143 @@
     .btn-outline { background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border); }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
 
+    /* ANIMASYON AKÈY POU KLIYAN YO */
+    .welcome-hero-anim {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0f172a, #1e3a8a, #172554, #0f172a);
+      background-size: 260% 260%;
+      animation: heroGradientShift 7s ease infinite;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.55);
+    }
+    @keyframes heroGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .pulse-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85);
+      animation: orbPulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes orbPulse {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); }
+      70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+    .float-spark {
+      display: inline-block;
+      animation: floatSpark 2.4s ease-in-out infinite;
+    }
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(6deg); }
+    }
+
+    /* STORY / ESTATI 24H */
+    .stories-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .stories-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-top: 8px;
+      padding-bottom: 4px;
+    }
+    .story-bubble-card {
+      min-width: 108px;
+      max-width: 108px;
+      height: 155px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #1e293b, #090d16);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .story-bubble-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.22);
+    }
+    .story-bubble-card.add-story {
+      border-style: dashed;
+      border-color: #60a5fa;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(30, 58, 138, 0.22);
+    }
+    .story-bg-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      z-index: 0;
+    }
+    .story-fg {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .story-timer-tag {
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .story-author-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 4px #000;
+      line-height: 1.2;
+    }
+    .story-viewer-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.92);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .story-viewer-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
     .category-filter-bar {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
     }
@@ -160,7 +297,9 @@
     .banner-card {
       min-width: 245px; background: linear-gradient(135deg, #1e3a8a, #0f172a);
       border: 1px solid var(--gold); border-radius: 12px; padding: 13px; flex-shrink: 0;
+      transition: transform 0.18s ease;
     }
+    .banner-card:hover { transform: translateY(-2px); }
     .banner-card.p2 { background: linear-gradient(135deg, #311042, #111827); }
     .banner-card.p3 { background: linear-gradient(135deg, #064e3b, #111827); }
     .banner-card.p4 { background: linear-gradient(135deg, #7c2d12, #111827); }
@@ -191,7 +330,7 @@
     .live-badge { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; font-weight: bold; }
     .lock-badge { background: rgba(251, 191, 36, 0.15); color: var(--gold); border: 1px solid var(--gold); font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; display: inline-block; }
     .post-sub { font-size: 0.74rem; color: var(--text-muted); }
-    .post-follow-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .post-follow-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
     .media-frame { position: relative; margin-top: 8px; }
     .post-media { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; display: block; }
@@ -206,9 +345,10 @@
     .post-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding-top: 7px; }
     .p-act-btn {
       background: none; border: none; color: var(--text-muted); padding: 6px 2px;
-      border-radius: 6px; cursor: pointer; font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      border-radius: 6px; cursor: pointer; font-size: 0.74rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .p-act-btn:hover { background: rgba(255, 255, 255, 0.04); }
+    .p-act-btn .act-ico { font-size: 1.05rem; }
+    .p-act-btn:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
     .p-act-btn.active-like { color: #f87171; font-weight: bold; }
     .p-act-btn.active-fav { color: var(--gold); font-weight: bold; }
 
@@ -433,6 +573,54 @@
 
       <!-- PAJ AKÈY -->
       <div id="view-feed">
+
+        <!-- ANIMASYON AKÈY POU KLIYAN YO -->
+        <div class="welcome-hero-anim">
+          <div class="row-flex between" style="gap: 8px; flex-wrap: wrap;">
+            <div class="row-flex" style="gap: 8px;">
+              <span class="pulse-orb"></span>
+              <strong style="color: var(--gold); font-size: 0.92rem;">JB-SOCIAL KOMINOTE</strong>
+              <span class="float-spark">✨</span>
+            </div>
+            <span style="font-size: 0.72rem; background: rgba(0,0,0,0.45); color: #fde68a; padding: 3px 8px; border-radius: 999px; font-weight: 700;">
+              Story 24h • Live • Market
+            </span>
+          </div>
+          <p id="hero-rotator-msg" style="font-size: 0.83rem; color: #f3f4f6; margin-top: 7px; line-height: 1.4;">
+            Byenvini sou JB-SOCIAL! Pataje estati 24h ou, dekouvri pwodwi nan Market, oswa rantre nan Live la.
+          </p>
+          <div class="row-flex" style="margin-top: 9px; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-gold" onclick="openStoryCreator()">📸 Kreye Estati 24h</button>
+            <button class="btn btn-sm btn-outline" onclick="openView('marketplace')">🛒 Wè Market</button>
+            <button class="btn btn-sm btn-outline" onclick="openView('friends')">👥 Moun</button>
+          </div>
+        </div>
+
+        <!-- ESTATI / STORY 24H -->
+        <div class="stories-section">
+          <div class="row-flex between">
+            <h4 style="color: var(--gold); font-size: 0.88rem;">⏳ Estati / Story 24h (Efase otomatik apre 24h)</h4>
+            <button class="btn btn-sm btn-gold" onclick="openStoryCreator()">+ Nouvo Story</button>
+          </div>
+
+          <div id="story-creator-box" class="hidden" style="margin-top: 10px; background: var(--bg-dark); padding: 10px; border-radius: 10px; border: 1px solid var(--border);">
+            <input type="text" id="story-text-input" placeholder="Ekri yon estati kout (ap efase apre 24h)..." style="margin: 0 0 6px 0;">
+            <div class="row-flex between" style="flex-wrap: wrap;">
+              <label class="btn btn-sm btn-outline" style="cursor: pointer;">
+                📷 Foto / Videyo Story
+                <input type="file" id="story-media-input" accept="image/*,video/*" hidden onchange="previewStoryMedia(event)">
+              </label>
+              <div class="row-flex">
+                <button class="btn btn-sm btn-gold" onclick="publishStory24h()">Pibliye 24h</button>
+                <button class="btn btn-sm btn-outline" onclick="closeStoryCreator()">Fèmen</button>
+              </div>
+            </div>
+            <div id="story-media-preview" style="margin-top: 6px;"></div>
+          </div>
+
+          <div class="stories-track" id="stories-track"></div>
+        </div>
+
         <div class="banners-carousel">
           <div class="banner-card">
             <span class="banner-tag">🎥 LIVE & BATTLE</span>
@@ -948,7 +1136,7 @@
 
       <!-- FAVORI -->
       <div id="view-favorites" class="hidden">
-        <h3 style="color: var(--gold); margin-bottom: 8px;">⭐ Favori</h3>
+        <h3 style="color: var(--gold); margin-bottom: 8px;">⭐ Sove / Favori</h3>
         <div id="favorites-posts-container"></div>
       </div>
 
@@ -1005,7 +1193,7 @@
             <div class="menu-tile" onclick="openView('marketplace')"><span>🛒</span>Marketplace</div>
             <div class="menu-tile" onclick="openView('pages')"><span>📄</span>Paj</div>
             <div class="menu-tile" onclick="openView('groups')"><span>🏘️</span>Gwoup</div>
-            <div class="menu-tile" onclick="openView('favorites')"><span>⭐</span>Favori</div>
+            <div class="menu-tile" onclick="openView('favorites')"><span>⭐</span>Sove / Favori</div>
             <div class="menu-tile" onclick="openView('settings')"><span>⚙️</span>Paramèt</div>
             <div class="menu-tile hidden" id="menu-admin-tile" onclick="openView('admin')"><span>🛡️</span>Paj Admin</div>
           </div>
@@ -1015,9 +1203,15 @@
     </div>
   </div>
 
+  <!-- MODAL LEKTI STORY 24H -->
+  <div id="story-viewer-modal" class="story-viewer-modal hidden" onclick="if(event.target===this) closeStoryViewer()">
+    <div class="story-viewer-box" id="story-viewer-content"></div>
+  </div>
+
   <script>
     const ADMIN_EMAIL = 'bendjyjerome3@gmail.com';
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const FIFTEEN_MIN_MS = 15 * 60 * 1000;
     const JB_PRICE_HTG = 0.50;
     const MIN_PURCHASE_HTG = 25;
@@ -1093,6 +1287,13 @@
       { id: 50, name: 'Legann JB', icon: '🌟', cost: 5000, anim: 'royal' }
     ];
 
+    const HERO_MESSAGES = [
+      'Byenvini sou JB-SOCIAL! Pataje estati 24h ou, dekouvri pwodwi nan Market, oswa rantre nan Live la.',
+      'Chak estati / story dire 24 èdtan epi li efase otomatikman lè tan an bout.',
+      'Bezwen rechaje Bous JB? 1 JB = 0,50 HTG (Minimòm 25 HTG) ak NatCash & MonCash.',
+      'Klike sou ti ikon Like, Kòmante, Pataje, Sove, oswa Ajoute zanmi / Abòne sou pòs yo.'
+    ];
+
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/[&<>"']/g, m => ({
@@ -1122,6 +1323,7 @@
     let users = safeParse('jbs_users', []);
     let currentUserId = localStorage.getItem('jbs_active_user_id') || null;
     let posts = safeParse('jbs_posts', []);
+    let stories24h = safeParse('jbs_stories_24h', []);
     let shortVideos = safeParse('jbs_shorts', []);
     let pages = safeParse('jbs_pages', []);
     let groups = safeParse('jbs_groups', []);
@@ -1132,6 +1334,10 @@
     let pendingRewards = safeParse('jbs_pending_rewards', []);
     let activeLives = safeParse('jbs_active_lives', []);
     let activeFeedCategory = 'Tout';
+    let heroMsgIndex = 0;
+
+    let storyMediaData = '';
+    let storyMediaType = '';
 
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('jb_social_sync') : null;
     if (syncChannel) {
@@ -1142,12 +1348,15 @@
     function reloadFromStorage() {
       users = safeParse('jbs_users', []);
       posts = safeParse('jbs_posts', []);
+      stories24h = safeParse('jbs_stories_24h', []);
       shortVideos = safeParse('jbs_shorts', []);
       paymentRequests = safeParse('jbs_pay_requests', []);
       notifications = safeParse('jbs_notifs', []);
       activeLives = safeParse('jbs_active_lives', []);
+      cleanupExpiredStories24h();
       if (getCurrentUser()) {
         updateBadges();
+        renderStories24h();
         renderActiveLivesDirectory();
         renderFeed();
         renderPaymentRequests();
@@ -1161,6 +1370,14 @@
     function broadcastSync() {
       if (syncChannel) syncChannel.postMessage({ ts: Date.now() });
     }
+
+    setInterval(() => {
+      heroMsgIndex = (heroMsgIndex + 1) % HERO_MESSAGES.length;
+      const el = document.getElementById('hero-rotator-msg');
+      if (el) el.innerText = HERO_MESSAGES[heroMsgIndex];
+      cleanupExpiredStories24h();
+      renderStories24h();
+    }, 4500);
 
     let tempRegData = {};
     let selectedMedia = null;
@@ -1215,6 +1432,169 @@
       return { blocked: false, msg: '' };
     }
 
+    function cleanupExpiredStories24h() {
+      const now = Date.now();
+      const before = stories24h.length;
+      stories24h = stories24h.filter(st => st.expiresAt && now < st.expiresAt);
+      if (stories24h.length !== before) {
+        safeSetItem('jbs_stories_24h', stories24h);
+      }
+    }
+
+    function formatRemaining24h(expiresAt) {
+      const diffMs = Math.max(0, expiresAt - Date.now());
+      const totalMins = Math.floor(diffMs / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hrs > 0) return `${hrs}h ${mins}m`;
+      return `${mins}m`;
+    }
+
+    function openStoryCreator() {
+      document.getElementById('story-creator-box')?.classList.remove('hidden');
+      document.getElementById('story-text-input')?.focus();
+    }
+
+    function closeStoryCreator() {
+      storyMediaData = '';
+      storyMediaType = '';
+      document.getElementById('story-text-input').value = '';
+      document.getElementById('story-media-input').value = '';
+      document.getElementById('story-media-preview').innerHTML = '';
+      document.getElementById('story-creator-box')?.classList.add('hidden');
+    }
+
+    function previewStoryMedia(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      storyMediaType = file.type.startsWith('video') ? 'video' : 'image';
+      const reader = new FileReader();
+      reader.onload = e => {
+        storyMediaData = e.target.result;
+        document.getElementById('story-media-preview').innerHTML = storyMediaType === 'video'
+          ? `<video src="${storyMediaData}" controls style="max-height:110px; border-radius:8px;"></video>`
+          : `<img src="${storyMediaData}" style="max-height:110px; border-radius:8px;">`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishStory24h() {
+      const me = getCurrentUser();
+      if (!me) return;
+      const text = document.getElementById('story-text-input').value.trim();
+      if (!text && !storyMediaData) return showToast('Ekri yon estati oswa chwazi yon foto/videyo!');
+
+      cleanupExpiredStories24h();
+      const now = Date.now();
+      const prev = [...stories24h];
+      stories24h.unshift({
+        id: 'st_' + now,
+        authorId: me.id,
+        authorName: me.fullName,
+        text,
+        media: storyMediaData,
+        mediaType: storyMediaType,
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        expiresAt: now + TWENTY_FOUR_HOURS_MS
+      });
+
+      if (!safeSetItem('jbs_stories_24h', stories24h)) {
+        stories24h = prev;
+        return;
+      }
+      broadcastSync();
+      closeStoryCreator();
+      renderStories24h();
+      showToast('Estati 24h pibliye! L ap efase otomatikman apre 24h.');
+    }
+
+    function renderStories24h() {
+      cleanupExpiredStories24h();
+      const track = document.getElementById('stories-track');
+      if (!track) return;
+
+      let html = `
+        <div class="story-bubble-card add-story" onclick="openStoryCreator()">
+          <div style="font-size:1.5rem; color:#60a5fa;">➕</div>
+          <div style="font-size:0.74rem; font-weight:700; color:#fff; margin-top:4px;">Mete Story 24h</div>
+        </div>
+      `;
+
+      html += stories24h.map(st => {
+        const rem = formatRemaining24h(st.expiresAt);
+        let bgMedia = '';
+        if (st.media && st.mediaType === 'image') {
+          bgMedia = `<img src="${st.media}" class="story-bg-media">`;
+        } else if (st.media && st.mediaType === 'video') {
+          bgMedia = `<video src="${st.media}" class="story-bg-media" muted></video>`;
+        }
+        return `
+          <div class="story-bubble-card" onclick="openStoryViewer('${st.id}')">
+            ${bgMedia}
+            <div class="story-fg">
+              <span class="story-timer-tag">⏳ ${rem}</span>
+              <div class="story-author-tag">
+                <div>${escapeHTML(st.authorName)}</div>
+                <div style="font-size:0.68rem; color:#fde68a; font-weight:400; margin-top:2px; max-height:36px; overflow:hidden;">
+                  ${escapeHTML(st.text || (st.mediaType === 'video' ? '🎬 Videyo' : '📷 Foto'))}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      track.innerHTML = html;
+    }
+
+    function openStoryViewer(storyId) {
+      cleanupExpiredStories24h();
+      const st = stories24h.find(x => x.id === storyId);
+      if (!st) {
+        renderStories24h();
+        return showToast('Estati 24h sa a deja ekspire epi efase.');
+      }
+      const me = getCurrentUser();
+      const canDelete = me && (me.id === st.authorId || isCurrentUserAdmin());
+      let mediaHtml = '';
+      if (st.media && st.mediaType === 'video') {
+        mediaHtml = `<video src="${st.media}" controls autoplay style="width:100%; max-height:320px; border-radius:10px; margin-top:8px;"></video>`;
+      } else if (st.media) {
+        mediaHtml = `<img src="${st.media}" style="width:100%; max-height:320px; object-fit:cover; border-radius:10px; margin-top:8px;">`;
+      }
+
+      document.getElementById('story-viewer-content').innerHTML = `
+        <div class="row-flex between">
+          <div>
+            <strong style="color:var(--gold);">${escapeHTML(st.authorName)}</strong>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Pibliye ${escapeHTML(st.createdAt)} • Efase nan ${formatRemaining24h(st.expiresAt)}</div>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="closeStoryViewer()">✕</button>
+        </div>
+        ${mediaHtml}
+        ${st.text ? `<p style="margin-top:10px; font-size:0.92rem; line-height:1.45;">${escapeHTML(st.text)}</p>` : ''}
+        <div class="row-flex" style="margin-top:12px; justify-content:flex-end;">
+          ${canDelete ? `<button class="btn btn-sm btn-danger" onclick="deleteStory24h('${st.id}')">🗑️ Efase</button>` : ''}
+          <button class="btn btn-sm btn-gold" onclick="closeStoryViewer()">Fèmen</button>
+        </div>
+      `;
+      document.getElementById('story-viewer-modal')?.classList.remove('hidden');
+    }
+
+    function closeStoryViewer() {
+      document.getElementById('story-viewer-modal')?.classList.add('hidden');
+      document.getElementById('story-viewer-content').innerHTML = '';
+    }
+
+    function deleteStory24h(storyId) {
+      stories24h = stories24h.filter(x => x.id !== storyId);
+      safeSetItem('jbs_stories_24h', stories24h);
+      broadcastSync();
+      closeStoryViewer();
+      renderStories24h();
+      showToast('Estati efase.');
+    }
+
     function cleanupExpiredLiveVideos() {
       const now = Date.now();
       const beforePosts = posts.length;
@@ -1228,6 +1608,8 @@
       const beforeLives = activeLives.length;
       activeLives = activeLives.filter(l => now < l.expiresAt);
       if (activeLives.length !== beforeLives) safeSetItem('jbs_active_lives', activeLives);
+
+      cleanupExpiredStories24h();
     }
 
     function processMaturedRewards() {
@@ -1434,6 +1816,7 @@
         exportedAt: new Date().toISOString(),
         users,
         posts,
+        stories24h,
         shortVideos,
         pages,
         groups,
@@ -1465,12 +1848,14 @@
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.users)) { users = data.users; safeSetItem('jbs_users', users); }
           if (Array.isArray(data.posts)) { posts = data.posts; safeSetItem('jbs_posts', posts); }
+          if (Array.isArray(data.stories24h)) { stories24h = data.stories24h; safeSetItem('jbs_stories_24h', stories24h); }
           if (Array.isArray(data.shortVideos)) { shortVideos = data.shortVideos; safeSetItem('jbs_shorts', shortVideos); }
           if (Array.isArray(data.paymentRequests)) { paymentRequests = data.paymentRequests; safeSetItem('jbs_pay_requests', paymentRequests); }
           if (Array.isArray(data.notifications)) { notifications = data.notifications; safeSetItem('jbs_notifs', notifications); }
           if (Array.isArray(data.activeLives)) { activeLives = data.activeLives; safeSetItem('jbs_active_lives', activeLives); }
           broadcastSync();
           updateBadges();
+          renderStories24h();
           renderAdminDashboard();
           renderActiveLivesDirectory();
           showToast('Done enpòte avèk siksè!');
@@ -1514,6 +1899,7 @@
       changeLanguage(me.lang || 'ht', false);
       updatePostContextDropdown();
       renderGifts50();
+      renderStories24h();
       renderActiveLivesDirectory();
       renderWallet();
       renderFeed();
@@ -1564,6 +1950,7 @@
       });
 
       if (viewName === 'feed') {
+        renderStories24h();
         renderActiveLivesDirectory();
         renderFeed();
       }
@@ -1723,11 +2110,11 @@
           let relButtons = '';
           if (!isMe && me) {
             if (isFriend) {
-              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">Ami(e)</button>`;
+              relButtons += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">✓ Zanmi</button>`;
             } else if (isPro) {
-              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName.replace(/'/g, '')}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
+              relButtons += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName.replace(/'/g, '')}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
             } else {
-              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">Mande zanmi</button>`;
+              relButtons += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName.replace(/'/g, '')}')">➕ Zanmi</button>`;
             }
             relButtons += `<button class="btn btn-sm btn-outline" onclick="startChatWith('${u.id}')">💬 Mesaj</button>`;
           }
@@ -2869,10 +3256,14 @@
 
       let relationBtn = '';
       if (!isMe) {
-        if (isFriend) relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">Ami(e)</button>`;
-        else if (post.isPro) relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${safeAuthorAttr}')">${isSubscribed ? 'Abòne ✓' : 'Abòne'}</button>`;
-        else relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">Demann zanmi</button>`;
-        relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" onclick="toggleAuthorNotif('${post.authorId}', '${safeAuthorAttr}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
+        if (isFriend) {
+          relationBtn = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">✓ Zanmi</button>`;
+        } else if (post.isPro) {
+          relationBtn = `<button class="btn btn-sm ${isSubscribed ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${post.authorId}', '${safeAuthorAttr}')">${isSubscribed ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
+        } else {
+          relationBtn = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${post.authorId}', '${safeAuthorAttr}')">➕ Zanmi</button>`;
+        }
+        relationBtn += `<button class="btn btn-sm ${isNotifOn ? 'btn-gold' : 'btn-outline'}" title="Notifikasyon" onclick="toggleAuthorNotif('${post.authorId}', '${safeAuthorAttr}')">${isNotifOn ? '🔔' : '🔕'}</button>`;
       }
 
       const avatarHTML = post.authorAvatar ? `<img src="${post.authorAvatar}">` : escapeHTML(post.authorName[0].toUpperCase());
@@ -2920,13 +3311,13 @@
           <div style="white-space: pre-wrap; line-height: 1.45;">${escapeHTML(post.text)}</div>
           ${mediaHTML}
           ${contactStripHTML}
-          <div class="post-stats"><span>❤️ ${post.likes.length}</span><span>💬 ${post.comments.length}</span></div>
+          <div class="post-stats"><span>❤️ ${post.likes.length} Like</span><span>💬 ${post.comments.length} Kòmantè</span></div>
           <div class="post-actions">
-            <button class="p-act-btn ${isLiked ? 'active-like' : ''}" onclick="toggleLike('${post.id}')"><span>❤️</span>Like</button>
-            <button class="p-act-btn" onclick="toggleComments('${post.id}')"><span>💬</span>Kòmante</button>
-            <button class="p-act-btn ${isFav ? 'active-fav' : ''}" onclick="toggleFavorite('${post.id}')"><span>⭐</span>Favori</button>
-            <button class="p-act-btn" onclick="sharePost('${post.id}')"><span>🔄</span>Pataje</button>
-            <button class="p-act-btn" onclick="copyPostLink('${post.id}')"><span>🔗</span>Kopye</button>
+            <button class="p-act-btn ${isLiked ? 'active-like' : ''}" onclick="toggleLike('${post.id}')"><span class="act-ico">❤️</span>Like</button>
+            <button class="p-act-btn" onclick="toggleComments('${post.id}')"><span class="act-ico">💬</span>Kòmante</button>
+            <button class="p-act-btn" onclick="sharePost('${post.id}')"><span class="act-ico">🔄</span>Pataje</button>
+            <button class="p-act-btn ${isFav ? 'active-fav' : ''}" onclick="toggleFavorite('${post.id}')"><span class="act-ico">⭐</span>${isFav ? 'Sove ✓' : 'Sove'}</button>
+            <button class="p-act-btn" onclick="copyPostLink('${post.id}')"><span class="act-ico">🔗</span>Lyen</button>
           </div>
           <div class="comments-box" id="cbox_${post.id}">
             ${commentsHTML}
@@ -2985,10 +3376,11 @@
     function toggleFavorite(postId) {
       const me = getCurrentUser();
       const i = me.favorites.indexOf(postId);
-      if (i === -1) { me.favorites.push(postId); showToast('Ajoute nan Favori'); }
+      if (i === -1) { me.favorites.push(postId); showToast('⭐ Sove nan Favori'); }
       else { me.favorites.splice(i, 1); showToast('Retire nan Favori'); }
       saveUsers();
       renderFeed();
+      if (!document.getElementById('view-favorites').classList.contains('hidden')) renderFavorites();
     }
 
     function copyPostLink(postId) {
@@ -3016,7 +3408,7 @@
     function toggleFriend(targetId, targetName) {
       const me = getCurrentUser();
       const i = me.friends.indexOf(targetId);
-      if (i === -1) { me.friends.push(targetId); showToast(`Ami(e) : ${targetName}`); }
+      if (i === -1) { me.friends.push(targetId); showToast(`➕ Zanmi ajoute : ${targetName}`); }
       else { me.friends.splice(i, 1); showToast(`Retire zanmi : ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
@@ -3028,7 +3420,7 @@
     function toggleSubscribe(targetId, targetName) {
       const me = getCurrentUser();
       const i = me.following.indexOf(targetId);
-      if (i === -1) { me.following.push(targetId); showToast(`Abòne ak ${targetName}`); }
+      if (i === -1) { me.following.push(targetId); showToast(`🔔 Abòne ak ${targetName}`); }
       else { me.following.splice(i, 1); showToast(`Dezabonman ${targetName}`); }
       saveUsers(); renderFeed(); renderPeopleList();
       if (viewingUserId === targetId) openOtherProfile(targetId);
@@ -3113,9 +3505,9 @@
         const statusText = u.online ? '🟢 Anliy' : '⚫ Pa anliy';
         const safeName = escapeHTML(u.fullName).replace(/'/g, '');
         let btnHTML = '';
-        if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName}')">Ami(e)</button>`;
-        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
-        else btnHTML = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName}')">Demann zanmi</button>`;
+        if (isFriend) btnHTML = `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${u.id}', '${safeName}')">✓ Zanmi</button>`;
+        else if (isPro) btnHTML = `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${u.id}', '${safeName}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
+        else btnHTML = `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${u.id}', '${safeName}')">➕ Zanmi</button>`;
 
         return `
           <div class="person-item">
@@ -3154,9 +3546,9 @@
       const isPro = target.accountType === 'professional';
       const safeName = escapeHTML(target.fullName).replace(/'/g, '');
       let actHtml = `<button class="btn btn-sm btn-outline" onclick="startChatWith('${target.id}')">💬 Ekri An Prive</button>`;
-      if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${safeName}')">Ami(e)</button>`;
-      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${safeName}')">${isSub ? 'Abòne ✓' : 'Abòne'}</button>`;
-      else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${safeName}')">Demann zanmi</button>`;
+      if (isFriend) actHtml += `<button class="btn btn-sm btn-outline" onclick="toggleFriend('${target.id}', '${safeName}')">✓ Zanmi</button>`;
+      else if (isPro) actHtml += `<button class="btn btn-sm ${isSub ? 'btn-outline' : 'btn-gold'}" onclick="toggleSubscribe('${target.id}', '${safeName}')">${isSub ? '🔔 Abòne' : '🔔 Abòne'}</button>`;
+      else actHtml += `<button class="btn btn-sm btn-gold" onclick="toggleFriend('${target.id}', '${safeName}')">➕ Zanmi</button>`;
       document.getElementById('other-prof-actions').innerHTML = actHtml;
 
       document.getElementById('other-prof-privacy-box').innerHTML = target.profileLocked
@@ -3356,7 +3748,9 @@
     function renderFavorites() {
       const me = getCurrentUser();
       const favs = posts.filter(p => me.favorites.includes(p.id));
-      document.getElementById('favorites-posts-container').innerHTML = favs.map(buildPostHTML).join('');
+      document.getElementById('favorites-posts-container').innerHTML = favs.length
+        ? favs.map(buildPostHTML).join('')
+        : '<div class="card" style="text-align:center;color:var(--text-muted);">Poko gen pòs sove.</div>';
     }
 
     function updateBadges() {
